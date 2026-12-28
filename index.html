@@ -312,6 +312,7 @@
     const setMotion = enabled => {
       motionOn = enabled;
       document.body.classList.toggle('motion-paused', !enabled);
+      document.body.classList.toggle('motion-running', enabled);
       if (motionToggle) {
         motionToggle.setAttribute('aria-pressed', String(enabled));
         motionToggle.textContent = enabled ? 'Pause motion' : 'Play motion';
