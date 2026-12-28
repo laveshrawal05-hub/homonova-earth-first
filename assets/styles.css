@@ -1457,3 +1457,333 @@ body.motion-running .cosmic-meteor {
     display: none;
   }
 }
+
+
+/* HomoNova vision: two distinct paths orbiting a shared centre. */
+.vision-visual {
+  isolation: isolate;
+  perspective: 900px;
+}
+
+.vision-ring {
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.ring-a {
+  width: 330px;
+  height: 330px;
+  border-color: rgba(174,231,176,.34);
+  border-style: solid;
+  box-shadow: 0 0 28px rgba(104,190,145,.055), inset 0 0 22px rgba(104,190,145,.025);
+  animation: vision-orbit-forward 32s linear infinite;
+}
+
+.ring-b {
+  width: 430px;
+  height: 246px;
+  border-color: rgba(116,190,204,.32);
+  border-style: dashed;
+  border-width: 1px;
+  box-shadow: 0 0 30px rgba(87,167,190,.055);
+  animation: vision-orbit-reverse 42s linear infinite;
+}
+
+.ring-c {
+  width: 252px;
+  height: 252px;
+  border-style: dotted;
+  border-color: rgba(212,235,205,.18);
+  animation: vision-orbit-forward 58s linear infinite;
+}
+
+.vision-node {
+  position: absolute;
+  display: block;
+  width: 17px;
+  height: 17px;
+  border: 1px solid rgba(242,255,231,.8);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(172,227,171,.08), 0 0 18px rgba(172,227,171,.7);
+}
+
+.vision-node:after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #dff8ce;
+  box-shadow: 0 0 8px rgba(223,248,206,.8);
+}
+
+.node-human {
+  top: 50%;
+  left: -8px;
+  margin-top: -8px;
+  background: rgba(129,203,137,.3);
+}
+
+.node-ai {
+  top: 50%;
+  right: -8px;
+  margin-top: -8px;
+  border-color: rgba(164,226,235,.85);
+  box-shadow: 0 0 0 5px rgba(104,194,211,.08), 0 0 18px rgba(104,194,211,.65);
+}
+
+.node-ai:after {
+  background: #bceefa;
+  box-shadow: 0 0 8px rgba(188,238,250,.85);
+}
+
+.vision-core {
+  width: 184px;
+  height: 184px;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 22px 18px 29px;
+  border-color: rgba(190,236,188,.58);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(159,222,170,.2), transparent 55%),
+    radial-gradient(circle at 34% 25%, #285c54, #082932 73%);
+  box-shadow:
+    0 0 0 9px rgba(169,216,164,.035),
+    0 0 0 20px rgba(169,216,164,.018),
+    0 0 55px rgba(140,204,155,.19),
+    inset 0 0 30px rgba(179,233,178,.08);
+  animation: vision-core-breathe 6.5s ease-in-out infinite;
+}
+
+.vision-core:before,
+.vision-core:after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border: 1px solid rgba(175,226,173,.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.vision-core:before {
+  animation: vision-halo 4.8s ease-out infinite;
+}
+
+.vision-core:after {
+  inset: 9px;
+  border-color: rgba(175,226,173,.12);
+  box-shadow: inset 0 0 22px rgba(145,218,162,.08);
+}
+
+.core-symbol {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 57px;
+  height: 57px;
+  border: 1px solid rgba(184,229,176,.22);
+  border-radius: 50%;
+  background: rgba(180,225,174,.075);
+  color: #e2f3dc;
+  font: 800 27px/1 var(--display);
+  letter-spacing: -.06em;
+}
+
+.core-ai {
+  color: #c1eced;
+  border-color: rgba(145,218,226,.3);
+  text-shadow: 0 0 16px rgba(145,218,226,.34);
+}
+
+.core-human {
+  color: #d9f0c7;
+  border-color: rgba(169,216,164,.38);
+  text-shadow: 0 0 16px rgba(169,216,164,.32);
+}
+
+.vision-core i {
+  position: relative;
+  z-index: 2;
+  color: #d4efb7;
+  font-size: 25px;
+  animation: vision-link-pulse 3.2s ease-in-out infinite;
+}
+
+.core-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 31px;
+  left: 0;
+  width: 100%;
+  color: #a9c8b7;
+  font: 700 7px/1 var(--sans);
+  letter-spacing: .16em;
+  text-align: center;
+}
+
+.vision-signal {
+  position: absolute;
+  z-index: 3;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e0f4c9;
+  box-shadow: 0 0 12px 3px rgba(184,233,169,.5);
+  pointer-events: none;
+}
+
+.signal-one {
+  top: 18%;
+  right: 24%;
+  animation: vision-signal-float 7s ease-in-out infinite;
+}
+
+.signal-two {
+  bottom: 20%;
+  left: 23%;
+  width: 4px;
+  height: 4px;
+  background: #bdeaf0;
+  box-shadow: 0 0 12px 3px rgba(131,213,226,.45);
+  animation: vision-signal-float 9s ease-in-out infinite reverse;
+}
+
+.vision-visual > p {
+  bottom: -2px;
+  color: #a1c2b4;
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+
+.vision-copy h2 {
+  max-width: 650px;
+  font-size: clamp(40px, 4.5vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+
+.vision-copy h2 em {
+  color: #b6e0a7;
+  text-shadow: 0 0 28px rgba(169,216,164,.13);
+}
+
+.vision-copy > p:not(.eyebrow) {
+  color: #c3d5ce;
+  font-size: 16px;
+  line-height: 1.86;
+}
+
+.vision-copy .callout-text {
+  border-left-width: 3px;
+  border-left-color: #a9d8a4;
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(100deg, rgba(169,216,164,.10), rgba(169,216,164,.025));
+  box-shadow: inset 0 0 28px rgba(169,216,164,.025);
+}
+
+@keyframes vision-orbit-forward {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vision-orbit-reverse {
+  from { transform: rotate(-35deg); }
+  to { transform: rotate(-395deg); }
+}
+
+@keyframes vision-core-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 9px rgba(169,216,164,.035), 0 0 0 20px rgba(169,216,164,.018), 0 0 55px rgba(140,204,155,.19), inset 0 0 30px rgba(179,233,178,.08);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 0 0 12px rgba(169,216,164,.045), 0 0 0 26px rgba(169,216,164,.022), 0 0 72px rgba(140,204,155,.27), inset 0 0 38px rgba(179,233,178,.12);
+  }
+}
+
+@keyframes vision-halo {
+  0% { opacity: .75; transform: scale(.96); }
+  75%, 100% { opacity: 0; transform: scale(1.19); }
+}
+
+@keyframes vision-link-pulse {
+  0%, 100% { opacity: .72; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes vision-signal-float {
+  0%, 100% { opacity: .35; translate: 0 0; }
+  50% { opacity: 1; translate: 0 -12px; }
+}
+
+/* The site-wide pause control also governs this section; reduced-motion visitors
+   can opt into the full effect through the existing Play motion button. */
+body.motion-running .vision-ring.ring-a { animation: vision-orbit-forward 32s linear infinite !important; }
+body.motion-running .vision-ring.ring-b { animation: vision-orbit-reverse 42s linear infinite !important; }
+body.motion-running .vision-ring.ring-c { animation: vision-orbit-forward 58s linear infinite !important; }
+body.motion-running .vision-core { animation: vision-core-breathe 6.5s ease-in-out infinite !important; }
+body.motion-running .vision-core:before { animation: vision-halo 4.8s ease-out infinite !important; }
+body.motion-running .vision-core i { animation: vision-link-pulse 3.2s ease-in-out infinite !important; }
+body.motion-running .vision-signal { animation: vision-signal-float 7s ease-in-out infinite !important; }
+body.motion-running .signal-two { animation: vision-signal-float 9s ease-in-out infinite reverse !important; }
+
+@media (max-width: 700px) {
+  .vision-visual {
+    min-height: 310px;
+    margin-inline: -3px;
+  }
+
+  .ring-a {
+    width: 250px;
+    height: 250px;
+  }
+
+  .ring-b {
+    width: 320px;
+    height: 184px;
+  }
+
+  .ring-c {
+    width: 205px;
+    height: 205px;
+  }
+
+  .vision-core {
+    width: 154px;
+    height: 154px;
+    padding: 17px 12px 24px;
+  }
+
+  .core-symbol {
+    width: 47px;
+    height: 47px;
+    font-size: 22px;
+  }
+
+  .core-caption {
+    bottom: 25px;
+    font-size: 6px;
+  }
+
+  .vision-visual > p {
+    bottom: -4px;
+    font-size: 8px;
+    letter-spacing: .12em;
+  }
+
+  .vision-copy h2 {
+    font-size: clamp(37px, 10vw, 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision-ring,
+  .vision-core,
+  .vision-core:before,
+  .vision-core i,
+  .vision-signal {
+    animation: none !important;
+  }
+}
