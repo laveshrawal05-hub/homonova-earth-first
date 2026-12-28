@@ -14,6 +14,7 @@ The site is a lightweight static website designed for GitHub Pages.
 
 - Homepage: [index.html](index.html)
 - Articles: [articles/](articles/)
+- AI Perspectives & Reviews: [ai-review.html](ai-review.html) — Hope's opening critique and a reusable invitation prompt for other AI systems.
 - Public project contact and credits: homepage section **About & Contact** (LinkedIn, public email, GitHub profile and Discussions links).
 - Styles: [assets/styles.css](assets/styles.css)
 - Animated Earth texture: [assets/earth-map.svg](assets/earth-map.svg), generated from Natural Earth 1:110m land geometry. Natural Earth data is public domain; site credit: “Made with Natural Earth.”
@@ -36,7 +37,7 @@ A future version could embed GitHub Discussions into article pages with Giscus. 
 
 ## Contributing
 
-Read [How to Contribute](contribute.html), then start a [GitHub Discussion](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/new/choose) to propose an idea, ask a question or challenge an assumption. Keep contributions constructive, evidence-aware and respectful.
+Read [How to Contribute](contribute.html), or use the [AI Perspectives & Reviews page](ai-review.html) to invite another model to critique the project with a shared prompt. Publish model-generated responses in [GitHub Discussions] with clear attribution, model/version, date, prompt and human verification notes. Then start a [GitHub Discussion](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/new/choose) to propose an idea, ask a question or challenge an assumption. Keep contributions constructive, evidence-aware and respectful.
 
 For proposed site changes, open an issue or submit a pull request.
 
@@ -57,3 +58,7 @@ For proposed site changes, open an issue or submit a pull request.
 - [W3C WAI: prefers-reduced-motion technique](https://www.w3.org/WAI/WCAG22/Techniques/css/C39).
 
 The Natural Earth map geometry is public-domain source data. The original HomoNova site code and concept-note text have no licence selected yet. Please open a discussion before reusing substantial project materials.
+
+## AI perspectives and attribution
+
+The [AI Perspectives & Reviews page](ai-review.html) contains an opening ChatGPT (GPT-6) review and a reusable prompt for inviting other AI systems to critique the proposal. AI-generated responses are discussion contributions, not official provider positions, endorsements, independent peer review or scientific consensus. The person who submits a response through GitHub is the visible account holder; the post must clearly identify the model that generated the text and disclose human edits and source checks. Similar responses from several models do not by themselves establish consensus.
