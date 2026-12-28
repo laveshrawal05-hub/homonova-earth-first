@@ -528,3 +528,59 @@ body.motion-running .particle-two { animation-delay: -1.5s !important; }
 body.motion-running .hero:before { animation: aurora-drift 22s ease-in-out infinite alternate !important; }
 body.motion-running .orbit-label-top { animation: label-float 8s ease-in-out infinite !important; }
 body.motion-running .orbit-label-bottom { animation: label-float 10s ease-in-out infinite reverse !important; }
+
+/* Clear public participation pathway */
+.community-intro .section-heading { align-items: end; }
+.collaboration-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 0 0 24px; }
+.collaboration-card {
+  position: relative;
+  min-height: 220px;
+  padding: 26px;
+  border: 1px solid rgba(16,43,49,.1);
+  border-radius: 14px;
+  background: #fff;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.collaboration-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(16,43,49,.08); }
+.collaboration-step { position: absolute; top: 19px; right: 20px; color: #9ab0a3; font: 700 10px var(--sans); letter-spacing: .14em; }
+.collaboration-icon { display: grid; place-items: center; width: 39px; height: 39px; margin-bottom: 20px; border-radius: 12px; background: #e4efe2; color: #477c60; font-size: 19px; }
+.collaboration-card h3 { margin-bottom: 9px; font-size: 18px; letter-spacing: -.035em; }
+.collaboration-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+.community-panel-new { margin-top: 28px; }
+.community-direct-link { display: inline-block; margin-top: 25px; color: #c7e5c2; font-size: 11px; font-weight: 700; border-bottom: 1px solid rgba(199,229,194,.38); padding-bottom: 4px; }
+.contribute-hero { padding: 75px 0 65px; background: linear-gradient(115deg,#071b22,#0d3437); color: white; }
+.contribute-hero h1 { max-width: 800px; margin-bottom: 16px; font-size: clamp(42px,6vw,68px); }
+.contribute-hero .hero-lead { max-width: 760px; }
+.contribute-main { background: var(--paper); }
+.contribute-layout { display: grid; grid-template-columns: 1fr .78fr; gap: 34px; align-items: start; }
+.contribute-card { padding: 28px; border: 1px solid var(--line); border-radius: 15px; background: white; }
+.contribute-card h2 { margin-bottom: 14px; font-size: 25px; letter-spacing: -.045em; }
+.contribute-card h3 { margin: 21px 0 8px; font-size: 16px; }
+.contribute-card p, .contribute-card li { color: var(--muted); font-size: 12px; line-height: 1.85; }
+.contribute-steps { display: grid; gap: 14px; margin-top: 24px; }
+.contribute-step { display: grid; grid-template-columns: 35px 1fr; gap: 13px; align-items: start; }
+.contribute-step-number { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #e4efe2; color: #477c60; font: 700 11px var(--sans); }
+.contribute-step h3 { margin: 2px 0 5px; font-size: 14px; }
+.contribute-step p { margin: 0; }
+.idea-template { width: 100%; min-height: 340px; resize: vertical; padding: 17px; border: 1px solid #d1ded3; border-radius: 10px; background: #f7faf6; color: #284440; font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.copy-template-button { margin: 12px 0 0; border: 1px solid #c5d8c8; border-radius: 100px; padding: 10px 15px; background: #e8f1e6; color: #315e48; font: 700 11px var(--sans); cursor: pointer; }
+.copy-template-button:hover { background: #dbead9; }
+.copy-status { min-height: 18px; margin: 7px 0 0 !important; color: #437452 !important; font-size: 10px !important; }
+.contribute-aside { display: grid; gap: 15px; }
+.notice-card { padding: 22px; border-radius: 13px; background: #e6efe4; }
+.notice-card h3 { margin-bottom: 8px; font-size: 16px; }
+.notice-card p { margin: 0; color: #5e746b; font-size: 11px; line-height: 1.8; }
+.notice-card.warning { background: #f4eee1; }
+.notice-card.warning h3 { color: #785a28; }
+.notice-card.warning p { color: #796d59; }
+.category-note { margin-top: 18px; padding: 17px; border-left: 2px solid #78a884; background: #f1f6ef; color: #597064; font-size: 11px; line-height: 1.8; }
+.contribute-final-cta { margin-top: 36px; padding: 30px; border-radius: 15px; background: #0d3437; color: white; }
+.contribute-final-cta h2 { margin-bottom: 8px; font-size: 26px; }
+.contribute-final-cta p { margin-bottom: 20px; color: #bdd0c8; font-size: 12px; }
+.contribute-nav { display:flex; gap:18px; align-items:center; }
+.contribute-footer-links { display:flex; flex-wrap:wrap; gap:15px; }
+@media (max-width: 800px) {
+  .collaboration-grid { grid-template-columns: 1fr; }
+  .collaboration-card { min-height: auto; }
+  .contribute-layout { grid-template-columns: 1fr; }
+}
