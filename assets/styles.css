@@ -1147,3 +1147,196 @@ input:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* Planetary neighbours — decorative depth around the Earth-first hero globe.
+   Bodies are illustrative, not to scale and not an orbital simulation. */
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .65;
+  background-image:
+    radial-gradient(1px 1px at 7% 18%, rgba(226,246,220,.85) 99%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 18% 63%, rgba(210,239,205,.7) 99%, transparent 100%),
+    radial-gradient(1px 1px at 31% 27%, rgba(226,246,220,.75) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 43% 82%, rgba(226,246,220,.7) 99%, transparent 100%),
+    radial-gradient(1px 1px at 59% 13%, rgba(226,246,220,.7) 99%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 73% 72%, rgba(226,246,220,.65) 99%, transparent 100%),
+    radial-gradient(1px 1px at 88% 25%, rgba(226,246,220,.8) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 94% 82%, rgba(226,246,220,.65) 99%, transparent 100%);
+}
+
+.hero-art {
+  isolation: isolate;
+}
+
+.cosmic-body {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 15px rgba(160,210,185,.13));
+  will-change: transform;
+}
+
+.cosmic-name {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  color: rgba(196,220,207,.76);
+  font: 700 7px/1 var(--sans);
+  letter-spacing: .16em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  text-shadow: 0 1px 7px rgba(0,0,0,.6);
+}
+
+.cosmic-jupiter {
+  top: 12%;
+  left: 11%;
+  width: 48px;
+  height: 48px;
+  background:
+    radial-gradient(ellipse at 31% 24%, rgba(255,239,211,.8), transparent 25%),
+    repeating-linear-gradient(0deg, #9a6854 0 5px, #e0bd95 6px 10px, #bd8d6c 11px 14px, #ead1ad 15px 19px);
+  box-shadow: inset -8px -4px 13px rgba(45,24,20,.4), 0 0 22px rgba(205,156,116,.17);
+  animation: cosmic-drift 18s ease-in-out infinite;
+}
+
+.cosmic-jupiter:before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 6px;
+  top: 57%;
+  left: 57%;
+  border-radius: 50%;
+  background: #a75b49;
+  box-shadow: 0 0 5px rgba(105,42,34,.55);
+}
+
+.cosmic-saturn {
+  top: 23%;
+  right: 9%;
+  width: 35px;
+  height: 35px;
+  background: radial-gradient(circle at 30% 26%, #f6e9c4 0 5%, #ceb88e 36%, #8e785e 100%);
+  box-shadow: inset -7px -3px 9px rgba(52,39,29,.34), 0 0 20px rgba(219,194,143,.16);
+  animation: cosmic-drift 21s ease-in-out infinite reverse;
+}
+
+.cosmic-saturn:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -23px;
+  top: 7px;
+  width: 80px;
+  height: 23px;
+  border: 3px solid rgba(211,190,148,.78);
+  border-left-color: rgba(145,124,91,.82);
+  border-right-color: rgba(238,220,177,.8);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  box-shadow: 0 0 8px rgba(210,190,150,.16);
+}
+
+.cosmic-saturn:after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: -22px;
+  top: 13px;
+  width: 78px;
+  height: 10px;
+  border-top: 1px solid rgba(246,229,190,.7);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+
+.cosmic-mars {
+  bottom: 23%;
+  left: 13%;
+  width: 23px;
+  height: 23px;
+  background: radial-gradient(circle at 30% 25%, #f4b18a 0 4%, #c66d50 35%, #663e38 100%);
+  box-shadow: inset -5px -3px 8px rgba(34,17,15,.42), 0 0 18px rgba(206,107,77,.2);
+  animation: cosmic-drift 15s ease-in-out infinite;
+}
+
+.cosmic-neptune {
+  right: 16%;
+  bottom: 20%;
+  width: 25px;
+  height: 25px;
+  background: radial-gradient(circle at 30% 25%, #b2e2ef 0 3%, #397fa9 40%, #122f68 100%);
+  box-shadow: inset -6px -3px 8px rgba(10,20,58,.45), 0 0 19px rgba(74,143,207,.2);
+  animation: cosmic-drift 19s ease-in-out infinite reverse;
+}
+
+.cosmic-star {
+  position: absolute;
+  z-index: 3;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #f0f6df;
+  box-shadow: 0 0 8px 2px rgba(220,244,206,.48);
+  pointer-events: none;
+  animation: star-twinkle 3.7s ease-in-out infinite;
+}
+
+.cosmic-star:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 14px;
+  background: linear-gradient(transparent, rgba(231,247,221,.75), transparent);
+  transform: translate(-50%,-50%);
+}
+
+.cosmic-star-a { top: 28%; left: 27%; }
+.cosmic-star-b { top: 15%; right: 27%; animation-delay: -1.2s; transform: scale(.7); }
+.cosmic-star-c { bottom: 34%; right: 8%; animation-delay: -2s; transform: scale(.8); }
+.cosmic-star-d { bottom: 13%; left: 35%; animation-delay: -.7s; transform: scale(.6); }
+
+@keyframes cosmic-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: .38; scale: .75; }
+  50% { opacity: 1; scale: 1.22; }
+}
+
+/* Let the pause/play button govern every new decorative animation too. */
+body.motion-running .cosmic-jupiter { animation: cosmic-drift 18s ease-in-out infinite !important; }
+body.motion-running .cosmic-saturn { animation: cosmic-drift 21s ease-in-out infinite reverse !important; }
+body.motion-running .cosmic-mars { animation: cosmic-drift 15s ease-in-out infinite !important; }
+body.motion-running .cosmic-neptune { animation: cosmic-drift 19s ease-in-out infinite reverse !important; }
+body.motion-running .cosmic-star { animation: star-twinkle 3.7s ease-in-out infinite !important; }
+
+@media (max-width: 700px) {
+  .cosmic-jupiter { top: 8%; left: 5%; width: 35px; height: 35px; }
+  .cosmic-saturn { top: 19%; right: 4%; width: 28px; height: 28px; }
+  .cosmic-saturn:before { left: -19px; top: 6px; width: 66px; height: 19px; }
+  .cosmic-saturn:after { left: -18px; top: 11px; width: 64px; }
+  .cosmic-mars { bottom: 20%; left: 6%; width: 18px; height: 18px; }
+  .cosmic-neptune { right: 7%; bottom: 17%; width: 19px; height: 19px; }
+  .cosmic-name { font-size: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-body,
+  .cosmic-star {
+    animation: none !important;
+  }
+}
+
