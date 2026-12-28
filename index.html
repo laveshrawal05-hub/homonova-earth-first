@@ -64,6 +64,7 @@
           <span class="cosmic-star cosmic-star-b" aria-hidden="true"></span>
           <span class="cosmic-star cosmic-star-c" aria-hidden="true"></span>
           <span class="cosmic-star cosmic-star-d" aria-hidden="true"></span>
+          <span class="cosmic-meteor" aria-hidden="true"></span>
           <div class="planet" role="img" aria-label="An animated illustration of Earth rotating slowly">
             <div class="earth-map-track" aria-hidden="true">
               <img src="assets/earth-map.svg?v=natural-earth-110m-20261228" alt="" draggable="false">
@@ -404,7 +405,7 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         particles.length = 0;
         // Denser starfield on wide screens; keep the mobile canvas lightweight.
-        const count = width < 700 ? 32 : 64;
+        const count = width < 700 ? 40 : 80;
         for (let i = 0; i < count; i++) particles.push({
           x: Math.random() * width, y: Math.random() * height,
           vx: (Math.random() - .5) * .16, vy: (Math.random() - .5) * .16,
