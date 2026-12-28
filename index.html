@@ -151,14 +151,27 @@
     </section>
     <section id="vision" class="vision-section section-pad">
       <div class="container vision-grid">
-        <div class="vision-visual">
-          <div class="vision-ring ring-a"></div><div class="vision-ring ring-b"></div>
-          <div class="vision-core"><span>AI</span><i>×</i><span>H</span></div>
+        <div class="vision-visual" aria-label="An animated concept diagram showing human and AI intelligence moving along separate paths around a shared collaborative core">
+          <div class="vision-ring ring-a" aria-hidden="true">
+            <span class="vision-node node-human"></span>
+          </div>
+          <div class="vision-ring ring-b" aria-hidden="true">
+            <span class="vision-node node-ai"></span>
+          </div>
+          <div class="vision-ring ring-c" aria-hidden="true"></div>
+          <span class="vision-signal signal-one" aria-hidden="true"></span>
+          <span class="vision-signal signal-two" aria-hidden="true"></span>
+          <div class="vision-core">
+            <span class="core-symbol core-ai">AI</span>
+            <i aria-hidden="true">×</i>
+            <span class="core-symbol core-human">H</span>
+            <span class="core-caption">SHARED INTELLIGENCE</span>
+          </div>
           <p>INTELLIGENCE · EMBODIMENT · CHOICE</p>
         </div>
         <div class="vision-copy">
           <p class="eyebrow">02 / THE LONGER-TERM VISION</p>
-          <h2>HomoNova is more than a robot.</h2>
+          <h2>HomoNova is <em>more than a robot.</em></h2>
           <p>A robot is a physical system: a body, sensors, actuators and control software. AI is the intelligence that may operate through many different interfaces, with or without a humanoid body. They are related, but they are not the same thing.</p>
           <p>HomoNova is a proposed exploration of what could become possible if humans and advanced AI systems were able to develop new forms of collaboration and, one day, voluntary integration or co-evolution.</p>
           <p class="callout-text">No one should be required to take part. People should be free to remain human, AI systems should be developed responsibly, and any future path towards integration must be voluntary and grounded in informed choice.</p>
@@ -371,7 +384,7 @@
     if (motionToggle) motionToggle.addEventListener('click', () => setMotion(!motionOn));
 
     // Subtle reveal-on-scroll: content remains visible if IntersectionObserver is unavailable.
-    const revealTargets = document.querySelectorAll('.section-heading, .mission-card, .research-row, .process-step, .article-card, .about-person, .about-copy, .evidence-card');
+    const revealTargets = document.querySelectorAll('.section-heading, .mission-card, .research-row, .process-step, .article-card, .about-person, .about-copy, .evidence-card, .vision-visual, .vision-copy');
     if (!reduceMotion.matches && 'IntersectionObserver' in window) {
       revealTargets.forEach((el, index) => {
         el.classList.add('reveal');
