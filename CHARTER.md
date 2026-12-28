@@ -32,7 +32,9 @@ Before any work at a real place:
 
 ## Concerns and accountability
 - Anyone can raise a concern about harm, safety or consent. Affected work pauses while a serious concern is checked, and restarts only with written reasons and no unresolved refusal from the partner or community.
-- Raise concerns in GitHub Discussions, which are public, so leave out personal details. For private matters, email lavesh.rawal05@gmail.com.
+- Non-sensitive project concerns may be raised in GitHub Discussions. Discussions are public; do not include personal or sensitive information.
+- The public email address, lavesh.rawal05@gmail.com, is for general project enquiries only. It is not a secure or confidential complaints service.
+- No independent private complaints contact or reporting channel has yet been established. No fieldwork or activity materially affecting a community may begin until an independent complaints contact and an appropriate private reporting route are in place.
 - We will keep a public log of decisions, corrections and conflicts of interest.
 
 ## Money, reuse and name
