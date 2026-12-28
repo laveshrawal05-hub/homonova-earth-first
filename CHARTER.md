@@ -48,7 +48,7 @@ Before any work at a real place:
 - Work restarts only with written reasons and no unresolved refusal from the partner or community.
 
 ## Independent complaints contact
-No independent complaints contact or private reporting route exists yet. Before any field activity, or any work that could materially affect a community, we name an independent person to receive complaints about the founder and set up an appropriate private route to reach them. This person must not be a rubber stamp: they must be free to raise concerns and recommend a pause. Without this person, route and a working process, the activity does not go ahead.
+No independent complaints contact or private reporting route exists yet. Before any field activity, or any work that could materially affect a community, we name an independent person to receive complaints about the founder and set up an appropriate private route to reach them. This person must not be a rubber stamp: they must be free to raise concerns and recommend a pause. Without the person, the private route and a working process, the activity does not go ahead.
 
 ## Money
 We accept, hold and manage no donations, grants or project funds until there is an appropriate legal entity or accountable host organisation, with written financial rules, record keeping and disclosure. We can collaborate with existing organisations without holding funds.
