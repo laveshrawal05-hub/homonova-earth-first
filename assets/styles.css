@@ -1340,3 +1340,120 @@ body.motion-running .cosmic-star { animation: star-twinkle 3.7s ease-in-out infi
   }
 }
 
+
+
+/* Last-mile hero composition: keep the mission labels clear of Earth's edge. */
+.orbit-label {
+  z-index: 10;
+  padding: 9px 13px;
+  border-color: rgba(183,225,186,.32);
+  background: rgba(4,20,27,.94);
+  color: #d0e5d4;
+  font-size: 9px;
+  letter-spacing: .13em;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28), 0 0 18px rgba(169,216,164,.06);
+}
+
+.orbit-label-top {
+  top: 3%;
+  right: 1%;
+  left: auto;
+  bottom: auto;
+}
+
+.orbit-label-bottom {
+  bottom: 5%;
+  right: 1%;
+  left: auto;
+  top: auto;
+}
+
+.hero:after {
+  opacity: .86;
+  background-image:
+    radial-gradient(ellipse at 12% 22%, rgba(54,119,111,.11), transparent 26%),
+    radial-gradient(ellipse at 84% 78%, rgba(42,93,116,.10), transparent 25%),
+    radial-gradient(1px 1px at 4% 13%, rgba(235,248,222,.82) 99%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 9% 57%, rgba(210,239,205,.78) 99%, transparent 100%),
+    radial-gradient(1px 1px at 13% 82%, rgba(226,246,220,.78) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 17% 31%, rgba(226,246,220,.75) 99%, transparent 100%),
+    radial-gradient(1px 1px at 21% 11%, rgba(226,246,220,.78) 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 25% 72%, rgba(210,239,205,.72) 99%, transparent 100%),
+    radial-gradient(1px 1px at 29% 43%, rgba(226,246,220,.8) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 33% 17%, rgba(226,246,220,.72) 99%, transparent 100%),
+    radial-gradient(1px 1px at 37% 88%, rgba(226,246,220,.76) 99%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 41% 58%, rgba(210,239,205,.72) 99%, transparent 100%),
+    radial-gradient(1px 1px at 46% 8%, rgba(226,246,220,.82) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 50% 34%, rgba(226,246,220,.75) 99%, transparent 100%),
+    radial-gradient(1px 1px at 54% 79%, rgba(226,246,220,.78) 99%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 58% 19%, rgba(210,239,205,.8) 99%, transparent 100%),
+    radial-gradient(1px 1px at 62% 51%, rgba(226,246,220,.74) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 66% 91%, rgba(226,246,220,.8) 99%, transparent 100%),
+    radial-gradient(1px 1px at 70% 29%, rgba(226,246,220,.74) 99%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 74% 66%, rgba(210,239,205,.74) 99%, transparent 100%),
+    radial-gradient(1px 1px at 78% 12%, rgba(226,246,220,.82) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 82% 46%, rgba(226,246,220,.78) 99%, transparent 100%),
+    radial-gradient(1px 1px at 86% 87%, rgba(226,246,220,.75) 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 32%, rgba(210,239,205,.8) 99%, transparent 100%),
+    radial-gradient(1px 1px at 95% 61%, rgba(226,246,220,.78) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 98% 16%, rgba(226,246,220,.8) 99%, transparent 100%);
+}
+
+/* A rare meteor adds a little life without turning the hero into a screensaver. */
+.cosmic-meteor {
+  position: absolute;
+  z-index: 4;
+  top: 10%;
+  left: 51%;
+  width: 88px;
+  height: 2px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(208,237,207,.18) 28%, rgba(238,248,220,.95));
+  box-shadow: 0 0 9px rgba(220,245,215,.42);
+  transform: rotate(-35deg);
+  animation: meteor-glide 14s ease-in-out infinite;
+}
+
+@keyframes meteor-glide {
+  0%, 62%, 100% { opacity: 0; transform: translate3d(85px,-55px,0) rotate(-35deg); }
+  66% { opacity: .95; }
+  74% { opacity: 0; transform: translate3d(-35px,55px,0) rotate(-35deg); }
+}
+
+body.motion-running .cosmic-meteor {
+  animation: meteor-glide 14s ease-in-out infinite !important;
+}
+
+@media (max-width: 700px) {
+  .orbit-label {
+    padding: 7px 9px;
+    font-size: 7px;
+    letter-spacing: .1em;
+  }
+
+  .orbit-label-top {
+    top: 1%;
+    right: 2%;
+  }
+
+  .orbit-label-bottom {
+    bottom: 5%;
+    right: 2%;
+    left: auto;
+  }
+
+  .cosmic-meteor {
+    top: 7%;
+    left: 55%;
+    width: 62px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-meteor {
+    animation: none !important;
+    display: none;
+  }
+}
