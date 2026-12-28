@@ -6,7 +6,7 @@ An independent, early-stage proposal exploring:
 - Research into AI, embodiment and the longer-term possibility of voluntary human–AI co-evolution.
 - Transparent public discussion, scientific review and accountable research.
 
-**This repository is a concept and community project. It is not an established institution, funded research programme, scientific consensus or officially endorsed initiative.** The articles are discussion documents, not peer-reviewed papers.
+**This repository is an independent concept and community project. HomoNova currently has no funding and has not secured a research budget. It is not an established institution, active research programme, scientific consensus or officially endorsed initiative.** The articles are discussion documents, not peer-reviewed papers.
 
 ## Website
 
