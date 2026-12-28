@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://laveshrawal05-hub.github.io/homonova-earth-first/sitemap.xml
