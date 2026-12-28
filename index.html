@@ -35,6 +35,7 @@
 
   <main id="main">
     <section class="hero">
+      <canvas class="hero-particles" id="hero-particles" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> An independent, early-stage global proposal</p>
@@ -46,14 +47,15 @@
           </div>
           <div class="hero-note"><span class="status-dot"></span> A proposal open to questions, critique and contribution.</div>
         </div>
-        <div class="hero-art" aria-label="Stylised illustration of planet Earth surrounded by connected points">
+        <div class="hero-art" aria-label="Animated globe showing geographically accurate continent outlines and orbital elements">
           <div class="orbit orbit-one"></div>
           <div class="orbit orbit-two"></div>
           <div class="planet" role="img" aria-label="An animated illustration of Earth rotating slowly">
             <div class="earth-map-track" aria-hidden="true">
-              <img src="assets/earth-map.svg?v=20261228-earth-motion-2" alt="" draggable="false">
-              <img src="assets/earth-map.svg?v=20261228-earth-motion-2" alt="" draggable="false">
+              <img src="assets/earth-map.svg?v=natural-earth-110m-20261228" alt="" draggable="false">
+              <img src="assets/earth-map.svg?v=natural-earth-110m-20261228" alt="" draggable="false">
             </div>
+            <span class="globe-grid" aria-hidden="true"></span>
             <span class="planet-glow" aria-hidden="true"></span>
           </div>
           <span class="orbit-point point-one"></span><span class="orbit-point point-two"></span><span class="orbit-point point-three"></span>
@@ -61,8 +63,10 @@
           <span class="satellite satellite-two" aria-hidden="true"></span>
           <span class="star-particle particle-one" aria-hidden="true"></span>
           <span class="star-particle particle-two" aria-hidden="true"></span>
+          <div class="orbit-label orbit-label-top"><span>01</span> EARTH RESTORATION</div>
+          <div class="orbit-label orbit-label-bottom"><span>02</span> SHARED INTELLIGENCE</div>
           <div class="art-caption"><span class="caption-line"></span><span>ONE PLANET · SHARED FUTURE</span></div>
-          <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Play globe animation</button>
+          <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true">Pause motion</button>
         </div>
       </div>
       <div class="hero-bottom container">
@@ -84,7 +88,7 @@
       <div class="container">
         <div class="section-heading">
           <div><p class="eyebrow">01 / OUR FIRST PRIORITY</p><h2>Earth first.</h2></div>
-          <p class="section-side-note">Before looking further into the universe, we should deepen our understanding of the living world that sustains us.</p>
+          <p class="section-side-note">Before looking further into the universe, we should deepen our understanding of the living world that sustains us—with local knowledge, measurable goals and long-term monitoring.</p>
         </div>
         <div class="mission-grid">
           <article class="mission-card mission-card-feature">
@@ -110,6 +114,26 @@
       </div>
     </section>
 
+
+    <section class="evidence-section section-pad">
+      <div class="container evidence-grid">
+        <div class="evidence-copy">
+          <p class="eyebrow">A REAL-WORLD RESEARCH SIGNAL</p>
+          <h2>AI is already helping us <em>see ecosystems differently.</em></h2>
+          <p>In December 2026, UNEP and partners announced Global Wetland Watch, a portal using AI and machine learning with open satellite observations to map and monitor wetlands worldwide. It is an example of today's practical human–AI environmental research—not a HomoNova project.</p>
+          <a class="text-link" href="https://www.unep.org/en/news-and-stories/press-release/un-partners-launch-high-res-portal-track-changing-wetlands-worldwide" target="_blank" rel="noopener">Read the UNEP announcement ↗</a>
+        </div>
+        <div class="evidence-card">
+          <div class="evidence-topline"><span class="evidence-pulse"></span> GLOBAL WETLAND WATCH · UNEP / PARTNERS</div>
+          <div class="evidence-stats">
+            <div><strong>10<span>m</span></strong><small>mapping resolution</small></div>
+            <div><strong>21</strong><small>wetland types</small></div>
+            <div><strong>13<span>M</span></strong><small>km² mapped globally</small></div>
+          </div>
+          <p>Reported by UNEP on 4 December 2026. Figures describe the portal announced by UNEP and partners.</p>
+        </div>
+      </div>
+    </section>
     <section id="vision" class="vision-section section-pad">
       <div class="container vision-grid">
         <div class="vision-visual">
@@ -189,6 +213,13 @@
             <p>A proposed process for turning public ideas into reviewed, testable and monitored research.</p>
             <a class="text-link" href="articles/global-research-network.html">Read concept note ↗</a>
           </article>
+          <article class="article-card">
+            <div class="article-art art-observation"><span>04</span><i>⌖</i></div>
+            <p class="article-meta">RESEARCH BRIEF · EARTH OBSERVATION</p>
+            <h3>AI and the living planet</h3>
+            <p>A look at real-world satellite monitoring and what it may teach future restoration research.</p>
+            <a class="text-link" href="articles/ai-earth-observation.html">Read research brief ↗</a>
+          </article>
         </div>
         <p class="article-disclaimer">These starter articles are discussion documents, not peer-reviewed scientific papers or claims of demonstrated technology.</p>
       </div>
@@ -241,7 +272,7 @@
             <div><strong>Get in touch</strong><p>For project questions, ideas or collaboration proposals, contact Lavesh through the public GitHub profile or start a community discussion.</p></div>
           </div>
           <a class="button button-dark" href="https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/new" target="_blank" rel="noopener">Contact / propose a collaboration ↗</a>
-          <p class="public-email-note">Email and LinkedIn are listed as public contact channels at the project owner's request. Publishing an email address can attract spam.</p>
+          <p class="public-email-note">Email and LinkedIn are public contact channels listed at the project owner's request.</p>
         </div>
       </div>
     </section>
@@ -255,7 +286,7 @@
     </div>
     <div class="container footer-bottom">
       <p>HomoNova is an independent, early-stage proposal. It is not an established institution, scientific consensus, or officially endorsed programme.</p>
-      <p class="footer-credit">Concept &amp; direction: Lavesh Rawal · Website built by Lavesh Rawal with Hope (GPT).</p>
+      <p class="footer-credit">Concept &amp; direction: Lavesh Rawal · Website built by Lavesh Rawal with Hope (GPT). Map data: Made with Natural Earth (public domain).</p>
       <p>© <span id="year">2026</span> HomoNova · <a href="https://github.com/laveshrawal05-hub/homonova-earth-first" target="_blank" rel="noopener">Open-source project on GitHub ↗</a></p>
     </div>
   </footer>
@@ -273,21 +304,96 @@
         nav.classList.remove('is-open');
       }));
     }
+
+    // Respect the visitor's system motion preference and provide a visible pause control.
     const motionToggle = document.querySelector('#motion-toggle');
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motionToggle) {
-      if (motionQuery.matches) {
-        motionToggle.hidden = false;
-        document.body.classList.remove('motion-enabled');
-        motionToggle.setAttribute('aria-pressed', 'false');
-        motionToggle.textContent = 'Play globe animation';
-      }
-      motionToggle.addEventListener('click', () => {
-        const enabled = document.body.classList.toggle('motion-enabled');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let motionOn = !reduceMotion.matches;
+    const setMotion = enabled => {
+      motionOn = enabled;
+      document.body.classList.toggle('motion-paused', !enabled);
+      if (motionToggle) {
         motionToggle.setAttribute('aria-pressed', String(enabled));
-        motionToggle.textContent = enabled ? 'Pause globe animation' : 'Play globe animation';
+        motionToggle.textContent = enabled ? 'Pause motion' : 'Play motion';
+      }
+      if (window.setHeroParticlesRunning) window.setHeroParticlesRunning(enabled);
+    };
+    setMotion(motionOn);
+    if (motionToggle) motionToggle.addEventListener('click', () => setMotion(!motionOn));
+
+    // Subtle reveal-on-scroll: content remains visible if IntersectionObserver is unavailable.
+    const revealTargets = document.querySelectorAll('.section-heading, .mission-card, .research-row, .process-step, .article-card, .about-person, .about-copy, .evidence-card');
+    if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+      revealTargets.forEach((el, index) => {
+        el.classList.add('reveal');
+        el.style.setProperty('--reveal-delay', (index % 5) * 70 + 'ms');
       });
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach(el => revealObserver.observe(el));
     }
+
+    // Lightweight ambient particle network in the hero; pauses with the globe.
+    (() => {
+      const canvas = document.querySelector('#hero-particles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      let width = 0, height = 0, frame = 0, running = motionOn;
+      const particles = [];
+      const count = 42;
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+        width = rect.width; height = rect.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        particles.length = 0;
+        for (let i = 0; i < count; i++) particles.push({
+          x: Math.random() * width, y: Math.random() * height,
+          vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18,
+          r: .7 + Math.random() * 1.2
+        });
+        draw();
+      };
+      const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (running) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+          }
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(185,225,184,.55)'; ctx.fill();
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j], dx = p.x - q.x, dy = p.y - q.y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < 105) {
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = 'rgba(169,216,164,' + (0.11 * (1 - distance / 105)) + ')';
+              ctx.lineWidth = .7; ctx.stroke();
+            }
+          }
+        }
+      };
+      const tick = () => { if (!running) return; draw(); frame = requestAnimationFrame(tick); };
+      const start = () => { if (!running) { running = true; tick(); } };
+      const stop = () => { running = false; cancelAnimationFrame(frame); draw(); };
+      window.setHeroParticlesRunning = enabled => enabled ? start() : stop();
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      if (running) tick();
+    })();
+
     document.querySelector('#year').textContent = new Date().getFullYear();
   </script>
 </body>
