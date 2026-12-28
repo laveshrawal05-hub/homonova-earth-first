@@ -200,3 +200,145 @@ h1 em, h2 em { color: #a9d8a4; font-family: var(--serif); font-weight: 400; lett
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Animated Earth, orbital details and project credits */
+.planet {
+  isolation: isolate;
+  background: radial-gradient(circle at 32% 28%, #2f8c79 0, #145c61 48%, #082d39 78%);
+  box-shadow: inset -34px -18px 48px rgba(0,0,0,.5), inset 12px 8px 28px rgba(202,242,190,.22), 0 0 0 8px rgba(169,216,164,.035), 0 0 85px rgba(108,198,159,.27);
+}
+.earth-map-track {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 400%;
+  background-image: url("earth-map.svg");
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  opacity: .98;
+  animation: earth-rotation 54s linear infinite;
+  will-change: transform;
+}
+.planet:before {
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 24% 19%, rgba(255,255,255,.32), transparent 34%), linear-gradient(105deg, rgba(4,30,39,.02) 25%, rgba(3,22,31,.52) 100%);
+}
+.planet:after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 70% 50%, transparent 35%, rgba(0,13,22,.32) 100%);
+  box-shadow: inset -20px -8px 35px rgba(0,12,19,.35);
+}
+.planet-glow { z-index: 4; border-color: rgba(205,241,193,.58); }
+.orbit-one { animation: orbit-rotate-one 42s linear infinite; }
+.orbit-two { animation: orbit-rotate-two 58s linear infinite; }
+.orbit-point { animation: point-pulse 3.8s ease-in-out infinite; }
+.point-two { animation-delay: -1.2s; }
+.point-three { animation-delay: -2.2s; }
+.satellite {
+  position: absolute;
+  z-index: 5;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e2f6ce;
+  box-shadow: 0 0 8px 3px rgba(185,235,176,.4), 0 0 22px rgba(185,235,176,.65);
+}
+.satellite-one { top: 24%; right: 15%; animation: satellite-float-one 13s ease-in-out infinite; }
+.satellite-two { bottom: 19%; left: 15%; width: 6px; height: 6px; animation: satellite-float-two 17s ease-in-out infinite; }
+.star-particle {
+  position: absolute;
+  z-index: 1;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e2f6ce;
+  box-shadow: 0 0 12px 2px rgba(185,235,176,.5);
+  animation: twinkle 3s ease-in-out infinite;
+}
+.particle-one { top: 14%; right: 27%; }
+.particle-two { bottom: 23%; right: 19%; animation-delay: -1.5s; }
+@keyframes earth-rotation {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes orbit-rotate-one {
+  from { transform: rotate(-28deg); }
+  to { transform: rotate(332deg); }
+}
+@keyframes orbit-rotate-two {
+  from { transform: rotate(31deg); }
+  to { transform: rotate(-329deg); }
+}
+@keyframes point-pulse {
+  0%, 100% { opacity: .72; box-shadow: 0 0 10px rgba(179,236,170,.55); }
+  50% { opacity: 1; box-shadow: 0 0 22px 5px rgba(179,236,170,.38); }
+}
+@keyframes satellite-float-one {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-25px, 18px); }
+}
+@keyframes satellite-float-two {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(27px, -15px); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .35; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+.about-section { background: #eaf0e8; }
+.about-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(45px, 8vw, 110px); align-items: start; }
+.about-person {
+  padding: 30px;
+  border: 1px solid rgba(16,43,49,.11);
+  border-radius: 16px;
+  background: rgba(255,255,255,.72);
+}
+.profile-monogram {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 24px 0 20px;
+  border-radius: 24px 24px 24px 7px;
+  background: linear-gradient(145deg, #a9d8a4, #548f76);
+  color: #0a2b30;
+  font: 800 27px var(--display);
+  box-shadow: 0 12px 28px rgba(31,94,72,.16);
+}
+.about-person h3 { margin-bottom: 4px; font-size: 25px; letter-spacing: -.05em; }
+.profile-role { margin-bottom: 15px; color: #46775f; font-size: 11px; font-weight: 700; }
+.profile-bio { color: var(--muted); font-size: 12px; line-height: 1.85; }
+.profile-link { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); color: #397459; font-size: 11px; font-weight: 700; }
+.about-copy h2 { margin-bottom: 24px; font-size: clamp(36px, 4.3vw, 54px); line-height: 1.08; letter-spacing: -.06em; }
+.about-copy h2 em { color: #528a6d; }
+.about-copy > p:not(.eyebrow) { color: #596f70; font-size: 13px; line-height: 1.9; }
+.credit-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 26px 0; padding: 22px; border-radius: 12px; background: #dce9da; }
+.credit-label { grid-column: 1 / -1; color: #61836e; font-size: 9px; font-weight: 700; letter-spacing: .18em; }
+.credit-panel p { margin: 0; color: #5a716a; font-size: 11px; line-height: 1.8; }
+.credit-panel strong { color: #183e36; }
+.contact-note { display: flex; gap: 14px; align-items: flex-start; margin: 25px 0; }
+.contact-icon { display: grid; flex: 0 0 38px; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #dce9da; color: #397459; }
+.contact-note strong { font: 700 13px var(--display); }
+.contact-note p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.button-dark { background: #123b38; color: white; }
+.button-dark:hover { background: #1b5b4a; }
+.public-email-note { margin-top: 12px !important; color: #758985 !important; font-size: 10px !important; }
+.footer-credit { flex-basis: 100%; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.08); color: #9eb6aa; }
+@media (max-width: 700px) {
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-person { padding: 24px; }
+  .credit-panel { grid-template-columns: 1fr; }
+  .credit-label { grid-column: auto; }
+  .satellite-one { right: 8%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .earth-map-track, .orbit-one, .orbit-two, .orbit-point, .satellite, .star-particle { animation: none !important; }
+}
