@@ -14,9 +14,9 @@ The site is a lightweight static website designed for GitHub Pages.
 
 - Homepage: [index.html](index.html)
 - Articles: [articles/](articles/)
-- Public project contact and credits: homepage section **About & Contact** (GitHub profile and Discussions links; no private email is published).
+- Public project contact and credits: homepage section **About & Contact** (LinkedIn, public email, GitHub profile and Discussions links).
 - Styles: [assets/styles.css](assets/styles.css)
-- Animated Earth texture: [assets/earth-map.svg](assets/earth-map.svg)
+- Animated Earth texture: [assets/earth-map.svg](assets/earth-map.svg), generated from Natural Earth 1:110m land geometry. Natural Earth data is public domain; site credit: “Made with Natural Earth.”
 
 ### Publish with GitHub Pages
 
@@ -49,6 +49,11 @@ For proposed site changes, open an issue or submit a pull request.
 - Respect for affected communities, privacy and safety.
 - Voluntary participation in any future human–AI integration.
 
-## Licence
+## Research references
 
-No software or content licence has been selected yet. Please open a discussion before reusing substantial project materials.
+- [UN Decade: Standards of practice to guide ecosystem restoration](https://www.decadeonrestoration.org/publications/standards-practice-guide-ecosystem-restoration) (2024).
+- [UN Decade: Ecosystem restoration with Indigenous Peoples and local communities](https://www.decadeonrestoration.org/publications/ecosystem-restoration-indigenous-peoples-and-local-communities-practical-guide).
+- [UNEP: Global Wetland Watch launch announcement](https://www.unep.org/en/news-and-stories/press-release/un-partners-launch-high-res-portal-track-changing-wetlands-worldwide) (4 December 2026).
+- [W3C WAI: prefers-reduced-motion technique](https://www.w3.org/WAI/WCAG22/Techniques/css/C39).
+
+The Natural Earth map geometry is public-domain source data. The original HomoNova site code and concept-note text have no licence selected yet. Please open a discussion before reusing substantial project materials.
