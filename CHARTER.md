@@ -1,6 +1,6 @@
 # HomoNova Charter
 
-**Draft 0.1, 28 December 2026. Not adopted.** Nothing here applies until the founder adopts it.
+**Draft 0.2, 28 December 2026. Not adopted.** Nothing here applies until the founder adopts it.
 
 ## What we are
 HomoNova is an independent, early-stage proposal started by Lavesh Rawal and developed in public with AI assistance. It is a place to examine ideas and, in time, to support one small, useful piece of environmental work.
@@ -9,17 +9,27 @@ HomoNova is an independent, early-stage proposal started by Lavesh Rawal and dev
 We are not an established institution, company, laboratory or active research programme. We have no funding, research budget, staff, institutional partner, field permission or field operation. Citing an organisation does not mean it supports us.
 
 ## Our priority
-Earth comes first: understanding and restoring living systems. Before starting anything, we ask whether an existing group already does it better. If so, we support or join that work.
+Earth comes first: understanding and restoring living systems. Before launching an activity, we check whether an established environmental organisation has the expertise, trust and infrastructure to do it better. We prefer collaboration to creating a parallel organisation.
 
 Human–AI integration is a long-range, speculative idea. It is not part of any current work, and nobody has to accept it to take part.
 
 ## Our commitments
-- Taking part is voluntary. Anyone may leave, and nobody loses a right or service by refusing.
-- We run no medical, bodily or psychological experiments on people.
-- Interviews and surveys need informed consent, which can be withdrawn. Work affecting a community also needs that community's agreement. Where Indigenous Peoples are affected, free, prior and informed consent is required.
+- Taking part is voluntary, and nobody loses a right or service by refusing or withdrawing.
 - We collect as little personal data as possible and do not publish locations that could put people or wildlife at risk.
-- Children take part only with a guardian's consent and written safeguarding rules.
 - AI may help draft and analyse. It does not decide, and a person checks factual claims before we rely on them.
+
+## No experiments on people
+We conduct:
+- no medical or clinical experiments;
+- no bodily, neurological or psychological interventions;
+- no experiments involving human–AI integration.
+
+Interviews and surveys, if ever needed, are voluntary consultation with informed consent, not a route to experimentation. If answers will be analysed or published as research, they also need independent ethics review first.
+
+Changing this boundary requires a separate charter amendment and independent ethical review.
+
+## Children
+We do not recruit children or directly involve them in research or project activities. Any future involvement needs more than a guardian's consent: appropriate safeguards, the child's age-appropriate assent and independent expert review must be in place first.
 
 ## Who decides
 Today the founder makes all project decisions and nobody else holds a role. This is a known weakness.
@@ -27,18 +37,31 @@ Today the founder makes all project decisions and nobody else holds a role. This
 Before any work at a real place:
 - a local partner agrees in writing;
 - a named adviser with relevant expertise reviews the method;
-- an independent person is named to receive complaints about the founder;
-- the partner and the affected community can each refuse or stop the work at any time, without giving a reason.
+- the community agrees through legitimate representatives, and legal and customary rights-holders take part in the decision. Where Indigenous Peoples are affected, free, prior and informed consent is required.
 
-## Concerns and accountability
-- Anyone can raise a concern about harm, safety or consent. Affected work pauses while a serious concern is checked, and restarts only with written reasons and no unresolved refusal from the partner or community.
-- Non-sensitive project concerns may be raised in GitHub Discussions. Discussions are public; do not include personal or sensitive information.
-- The public email address, lavesh.rawal05@gmail.com, is for general project enquiries only. It is not a secure or confidential complaints service.
-- No independent private complaints contact or reporting channel has yet been established. No fieldwork or activity materially affecting a community may begin until an independent complaints contact and an appropriate private reporting route are in place.
-- We will keep a public log of decisions, corrections and conflicts of interest.
+**Affected people** are those whose land, water, livelihood, safety or personal information the work touches. **Community representatives** are chosen through the community's own recognised process, not by HomoNova.
 
-## Money, reuse and name
-We accept no money until there is a legal body and written rules for handling it. No licence has been selected for the project's text or code. The project name is under review.
+## Stopping work
+- Any participant can withdraw from their own participation at any time.
+- The local partner, or the affected community through its representatives, can stop the agreed work at any time, without giving a reason. Nobody is pressured to continue.
+- Any affected person, whether or not represented, can raise a concern about harm, safety or consent. Affected work pauses while a serious concern is checked.
+- Work restarts only with written reasons and no unresolved refusal from the partner or community.
+
+## Independent complaints contact
+No independent complaints contact or private reporting route exists yet. Before any field activity, or any work that could materially affect a community, we name an independent person to receive complaints about the founder and set up an appropriate private route to reach them. This person must not be a rubber stamp: they must be free to raise concerns and recommend a pause. Without this person, route and a working process, the activity does not go ahead.
+
+## Money
+We accept, hold and manage no donations, grants or project funds until there is an appropriate legal entity or accountable host organisation, with written financial rules, record keeping and disclosure. We can collaborate with existing organisations without holding funds.
+
+## Contact and records
+Direct project contact: lavesh.rawal05@gmail.com. This is a general contact channel, not a secure or confidential complaints service. Please do not send sensitive personal information.
+
+Non-sensitive project concerns may be raised in GitHub Discussions. Discussions are public, so do not include personal or sensitive information.
+
+We will keep a public log of decisions, corrections and conflicts of interest, without sensitive personal details.
+
+## Reuse and name
+No licence has been selected for the project's text or code. The project name is under review.
 
 ## Review
 This charter is reviewed every six months and before any work at a real place.
