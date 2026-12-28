@@ -30,13 +30,13 @@ GitHub Pages is available for public repositories on GitHub Free. The site is pu
 
 ## Community and comments
 
-Community discussion is hosted by [GitHub Discussions](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions). The website links to the forum and to the new-discussion page. A GitHub account is required to post or comment.
+Community discussion is hosted by [GitHub Discussions](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions). The website's [How to Contribute guide](contribute.html) explains the flow. Visitors click through to GitHub's category chooser, select a category, write a title and body, and publish. A GitHub account is required to post or comment. Posts and replies are public. The website itself does not collect or store submissions.
 
 A future version could embed GitHub Discussions into article pages with Giscus. The current site links directly to Discussions; embedded comments require enabling GitHub Discussions and configuring the Giscus app and category IDs.
 
 ## Contributing
 
-Start with a [GitHub Discussion](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/new) to propose an idea, ask a question or challenge an assumption. Keep contributions constructive, evidence-aware and respectful.
+Read [How to Contribute](contribute.html), then start a [GitHub Discussion](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/new/choose) to propose an idea, ask a question or challenge an assumption. Keep contributions constructive, evidence-aware and respectful.
 
 For proposed site changes, open an issue or submit a pull request.
 
