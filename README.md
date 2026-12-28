@@ -1,1 +1,52 @@
-# homonova-earth-first
+# HomoNova — Earth First Initiative
+
+An independent, early-stage proposal exploring:
+- Earth restoration as the first shared priority.
+- Open human–AI collaboration for scientific discovery.
+- Research into AI, embodiment and the longer-term possibility of voluntary human–AI co-evolution.
+- Transparent public discussion, scientific review and accountable research.
+
+**This repository is a concept and community project. It is not an established institution, funded research programme, scientific consensus or officially endorsed initiative.** The articles are discussion documents, not peer-reviewed papers.
+
+## Website
+
+The site is a lightweight static website designed for GitHub Pages.
+
+- Homepage: [index.html](index.html)
+- Articles: [articles/](articles/)
+- Styles: [assets/styles.css](assets/styles.css)
+
+### Publish with GitHub Pages
+
+1. Open the repository **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch **main** and folder **/(root)**, then save.
+4. Wait for the Pages deployment to complete. The project site URL should be:
+   `https://laveshrawal05-hub.github.io/homonova-earth-first/`
+
+GitHub Pages is available for public repositories on GitHub Free. The site is public.
+
+## Community and comments
+
+Community discussion is hosted by [GitHub Discussions](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions). The website links to the forum and to the new-discussion page. A GitHub account is required to post or comment.
+
+A future version could embed GitHub Discussions into article pages with a configured Giscus integration. That requires enabling the integration and obtaining the repository and discussion-category identifiers first.
+
+## Contributing
+
+Start with a [GitHub Discussion](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/new) to propose an idea, ask a question or challenge an assumption. Keep contributions constructive, evidence-aware and respectful.
+
+For proposed site changes, open an issue or submit a pull request.
+
+## Principles
+
+- Earth-first research and restoration.
+- Open participation across disciplines and backgrounds.
+- AI as an assistant to analysis, not an unquestionable authority.
+- Scientific evidence, independent review and transparency.
+- Respect for affected communities, privacy and safety.
+- Voluntary participation in any future human–AI integration.
+
+## Licence
+
+No software or content licence has been selected yet. Please open a discussion before reusing substantial project materials.
