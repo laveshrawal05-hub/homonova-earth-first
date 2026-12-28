@@ -9,7 +9,7 @@
 <body>
   <header class="site-header"><div class="container nav-wrap">
     <a class="brand" href="../"><span class="brand-mark">H</span><span>HomoNova<span class="brand-sub">EARTH FIRST INITIATIVE</span></span></a>
-    <nav class="site-nav" style="display:flex"><a href="../#mission">Mission</a><a href="../#vision">HomoNova</a><a href="../#research">Research</a><a href="./">Articles</a><a class="nav-cta" href="https://github.com/laveshrawal05-hub/homonova-earth-first/discussions" target="_blank" rel="noopener">Community ↗</a></nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="article-nav">Menu</button><nav id="article-nav" class="site-nav"><a href="../#mission">Mission</a><a href="../#vision">HomoNova</a><a href="../#research">Research</a><a href="./">Articles</a><a class="nav-cta" href="https://github.com/laveshrawal05-hub/homonova-earth-first/discussions" target="_blank" rel="noopener">Community ↗</a></nav>
   </div></header>
   <main>
     <section class="section-pad"><div class="container">
@@ -26,4 +26,18 @@
     </div></section>
   </main>
   <footer class="site-footer"><div class="container footer-top"><a class="brand footer-brand" href="../"><span class="brand-mark">H</span><span>HomoNova<span class="brand-sub">EARTH FIRST INITIATIVE</span></span></a><a class="back-top" href="../">Return home ↑</a></div><div class="container footer-bottom"><p>Independent, early-stage proposal. Open to critique and contribution.</p><p><a href="https://github.com/laveshrawal05-hub/homonova-earth-first/discussions" target="_blank" rel="noopener">Community discussions ↗</a></p></div></footer>
-</body></html>
+<script>
+    const articleMenuButton = document.querySelector('.menu-toggle');
+    const articleNav = document.querySelector('#article-nav');
+    if (articleMenuButton && articleNav) {
+      articleMenuButton.addEventListener('click', () => {
+        const expanded = articleMenuButton.getAttribute('aria-expanded') === 'true';
+        articleMenuButton.setAttribute('aria-expanded', String(!expanded));
+        articleNav.classList.toggle('is-open', !expanded);
+      });
+      articleNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        articleMenuButton.setAttribute('aria-expanded', 'false');
+        articleNav.classList.remove('is-open');
+      }));
+    }
+  </script></body></html>
