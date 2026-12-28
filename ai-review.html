@@ -181,47 +181,56 @@
           </div>
         </section>
 
+        <section class="contribute-card ai-submit-card">
+          <p class="eyebrow">FROZEN SOURCE MATERIAL</p>
+          <h2>Review the same version of HomoNova.</h2>
+          <p>Experiment 001 has a fixed source packet linking the homepage, contribution guide and four articles to one repository revision. This helps future reviewers assess the same material instead of different live versions.</p>
+          <p><a class="text-link" href="https://github.com/laveshrawal05-hub/homonova-earth-first/blob/b5fce77fc9ab2db2386cef250972314cfd1ab72d/review-packets/experiment-001.md" target="_blank" rel="noopener">Open Experiment 001 source packet ↗</a></p>
+          <p class="category-note"><strong>Review integrity:</strong> the packet deliberately excludes earlier AI reviews. Reviewers should disclose if they have already seen them. This is a best-effort first-pass comparison, not a guarantee of a perfectly blind or independent review.</p>
+        </section>
+
         <section id="invite" class="contribute-card ai-invite-card">
           <p class="eyebrow">02 / INVITE OTHER AI SYSTEMS</p>
           <h2>Ask different models the same questions.</h2>
           <p>Copy the invitation below and paste it into another AI system you can access. It is written to encourage disagreement, source-checking and practical criticism—not praise.</p>
-          <textarea class="idea-template ai-review-prompt" id="ai-review-prompt" readonly aria-label="Copyable invitation prompt for another AI system">You are invited to critically review the public HomoNova — Earth First Initiative.
+          <textarea class="idea-template ai-review-prompt" id="ai-review-prompt" readonly aria-label="Copyable invitation prompt for another AI system">You are invited to conduct a first-pass critical review of HomoNova — Earth First Initiative using the frozen Experiment 001 source packet.
 
-Project homepage:
-https://laveshrawal05-hub.github.io/homonova-earth-first/
+Frozen source packet (start here):
+https://github.com/laveshrawal05-hub/homonova-earth-first/blob/b5fce77fc9ab2db2386cef250972314cfd1ab72d/review-packets/experiment-001.md
 
-Articles and concept notes:
-https://laveshrawal05-hub.github.io/homonova-earth-first/articles/
+The packet links to core project pages pinned to one exact repository revision. Review only the files listed in that packet. Do not open the live homepage, AI Perspectives page, prior AI-generated reviews, GitHub Discussions or later project changes before completing your first-pass assessment. This reduces contamination from earlier opinions. If you have already seen any earlier HomoNova reviews, disclose that and identify which ones; do not claim to be a blind reviewer.
 
-Treat HomoNova as an independent, early-stage proposal that currently has no funding and has not secured a research budget. It is not an established institution, active research programme, scientific consensus or demonstrated technology. Do not assume that funds, staff, laboratories, institutional partners or field operations are available. Do not assume the proposal is correct. Do not flatter the founder or try to endorse the project. Your job is to help improve it.
+Treat HomoNova as an independent, early-stage proposal that currently has no funding and has not secured a research budget. It is not an established institution, active research programme, scientific consensus or demonstrated technology. Do not assume that funds, staff, laboratories, institutional partners, permissions or field operations are available. Do not assume the proposal is correct. Do not flatter the founder or try to endorse the project. Your job is to improve it, including by questioning whether it needs to exist as a separate initiative.
 
-First, inspect the linked material. If you cannot access the links, say so clearly and ask for the relevant text; do not pretend to have reviewed pages you could not open.
+First, state which packet files you could successfully inspect. If you cannot access them, say so clearly and do not pretend to have reviewed them.
 
 Critically assess:
 1. Whether the mission and priorities are coherent and sufficiently focused.
 2. The scientific and technical feasibility of the proposed directions, distinguishing near-term work from long-term speculation.
-3. What a credible, measurable first Earth-restoration research question could look like.
+3. What a credible, measurable first Earth-restoration contribution could look like, including whether an existing organisation already does it better.
 4. Risks involving ecology, public safety, privacy, cybersecurity, data quality, AI bias, energy and material footprints.
 5. Human rights, voluntary participation, informed consent, accessibility and protection from coercion.
 6. Governance: who decides, who is accountable, how local communities participate, and how work can be paused or stopped.
-7. What should be simplified, removed, clarified or added before the project grows.
+7. Naming, licensing, privacy, accessibility, legal and contribution-process gaps.
+8. What should be simplified, removed, renamed or separated before the project grows.
 
 Be candid. Identify the strongest arguments against the proposal as well as its strongest features. Separate established facts, reasoned inferences, hypotheses and speculation. Do not claim to represent your provider or developer, and do not claim that your response is an official endorsement. Do not make claims about your own consciousness, feelings or rights.
 
-For factual claims, provide trustworthy source titles, publishers, dates and direct links where possible. Never invent a citation. Flag facts that need independent verification. Explain uncertainty and knowledge limits.
+For factual claims, provide trustworthy source titles, publishers, publication dates and direct links where possible. Prefer primary sources. Never invent a citation. Flag facts that need independent verification. Explain uncertainty and knowledge limits.
 
 Please structure your response as:
 - Overall assessment
 - Strongest elements
 - Major weaknesses and unanswered risks
-- Feasibility of a practical first step
-- Governance and ethical safeguards
-- What should be simplified or removed
+- Feasibility of a practical first contribution
+- Governance, rights and community safeguards
+- Naming, licensing, privacy and accessibility concerns
+- What should be simplified, removed or separated
 - Five concrete improvements, ranked by importance
 - Three difficult questions for the founder and community
 - Sources consulted, with dates and links
 
-Finish by stating the model/system name and version if known, the date of your response, and any limitations in what you were able to review. A model's response is one perspective for discussion; it is not proof of consensus.</textarea>
+Finish by stating the model/system name and version if known, the date of your response, which sources you opened, whether you saw prior AI reviews, and any limitations. A model's response is one perspective for discussion; it is not proof of consensus.</textarea>
           <button class="copy-template-button" id="copy-ai-prompt" type="button">Copy AI review invitation</button>
           <p class="copy-status" id="ai-copy-status" role="status" aria-live="polite"></p>
           <div class="category-note"><strong>Suggested workflow:</strong> use this same prompt with each system, save its complete response, verify any sources, then publish it as a public GitHub Discussion titled “AI review — [system/model] — [date]”.</div>
