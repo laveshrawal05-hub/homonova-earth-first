@@ -339,6 +339,48 @@ h1 em, h2 em { color: #a9d8a4; font-family: var(--serif); font-weight: 400; lett
   .credit-label { grid-column: auto; }
   .satellite-one { right: 8%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .earth-map-track, .orbit-one, .orbit-two, .orbit-point, .satellite, .star-particle { animation: none !important; }
+.earth-map-track {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 400%;
+  display: flex;
+  align-items: stretch;
+  animation: earth-rotation 54s linear infinite;
+  will-change: transform;
+  pointer-events: none;
 }
+.earth-map-track img {
+  display: block;
+  flex: 0 0 50%;
+  width: 50%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .earth-map-track, .orbit-one, .orbit-two, .orbit-point, .satellite, .star-particle { animation-play-state: paused; }
+}
+.motion-enabled .earth-map-track,
+.motion-enabled .orbit-one,
+.motion-enabled .orbit-two,
+.motion-enabled .orbit-point,
+.motion-enabled .satellite,
+.motion-enabled .star-particle { animation-play-state: running; }
+.motion-toggle {
+  position: absolute;
+  z-index: 8;
+  right: 2%;
+  bottom: 0;
+  border: 1px solid rgba(169,216,164,.42);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(7,27,34,.78);
+  color: #cfe6c7;
+  font: 600 10px var(--sans);
+  cursor: pointer;
+}
+.motion-toggle[hidden] { display: none; }
