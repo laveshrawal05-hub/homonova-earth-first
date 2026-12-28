@@ -513,3 +513,18 @@ body.motion-paused .reveal { opacity: 1; transform: none; transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .article-card, .mission-card, .research-row { transition: none; }
 }
+
+/* A visitor can explicitly opt back into movement even when their OS asks for reduced motion. */
+body.motion-running .earth-map-track { animation: earth-rotation 48s linear infinite !important; }
+body.motion-running .orbit-one { animation: orbit-rotate-one 38s linear infinite !important; }
+body.motion-running .orbit-two { animation: orbit-rotate-two 52s linear infinite !important; }
+body.motion-running .orbit-point { animation: point-pulse 3.8s ease-in-out infinite !important; }
+body.motion-running .point-two { animation-delay: -1.2s !important; }
+body.motion-running .point-three { animation-delay: -2.2s !important; }
+body.motion-running .satellite-one { animation: satellite-float-one 13s ease-in-out infinite !important; }
+body.motion-running .satellite-two { animation: satellite-float-two 17s ease-in-out infinite !important; }
+body.motion-running .star-particle { animation: twinkle 3s ease-in-out infinite !important; }
+body.motion-running .particle-two { animation-delay: -1.5s !important; }
+body.motion-running .hero:before { animation: aurora-drift 22s ease-in-out infinite alternate !important; }
+body.motion-running .orbit-label-top { animation: label-float 8s ease-in-out infinite !important; }
+body.motion-running .orbit-label-bottom { animation: label-float 10s ease-in-out infinite reverse !important; }
