@@ -14,7 +14,9 @@ The site is a lightweight static website designed for GitHub Pages.
 
 - Homepage: [index.html](index.html)
 - Articles: [articles/](articles/)
+- Public project contact and credits: homepage section **About & Contact** (GitHub profile and Discussions links; no private email is published).
 - Styles: [assets/styles.css](assets/styles.css)
+- Animated Earth texture: [assets/earth-map.svg](assets/earth-map.svg)
 
 ### Publish with GitHub Pages
 
@@ -30,7 +32,7 @@ GitHub Pages is available for public repositories on GitHub Free. The site is pu
 
 Community discussion is hosted by [GitHub Discussions](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions). The website links to the forum and to the new-discussion page. A GitHub account is required to post or comment.
 
-A future version could embed GitHub Discussions into article pages with a configured Giscus integration. That requires enabling the integration and obtaining the repository and discussion-category identifiers first.
+A future version could embed GitHub Discussions into article pages with Giscus. The current site links directly to Discussions; embedded comments require enabling GitHub Discussions and configuring the Giscus app and category IDs.
 
 ## Contributing
 
