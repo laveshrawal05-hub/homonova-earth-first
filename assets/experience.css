@@ -1,0 +1,118 @@
+
+/* HomoNova experience components. All rules are scoped to avoid changing existing site pages. */
+.experience-page{--people:#b96b30;--ai:#08788c;}
+.experience-hero{position:relative;overflow:hidden;padding:68px 0 44px;background:linear-gradient(112deg,#071b22 0%,#0b2a30 58%,#123d3c 100%);color:#fff}
+.experience-hero:before{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(ellipse at 78% 32%,rgba(61,133,109,.22),transparent 32%),radial-gradient(ellipse at 16% 88%,rgba(25,83,91,.32),transparent 38%)}
+.experience-hero .container{position:relative;z-index:1}
+.experience-hero h1{max-width:850px;margin-bottom:18px;font-size:clamp(48px,6vw,79px)}
+.experience-hero .hero-lead{max-width:700px}
+.experience-kicker{margin:0 0 13px;color:#b4d9b0;font:700 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.experience-main{padding-bottom:30px}
+.experience-section{padding:76px 0;background:var(--paper);color:var(--ink)}
+.experience-section-alt{background:#eaf0e8}
+.experience-section-dark{background:var(--deep);color:#eef6ee}
+.experience-section-dark .eyebrow{color:var(--green)}
+.experience-section-dark .section-heading h2{color:#fff}
+.experience-section-dark .section-side-note{color:#a9c2bb}
+.experience-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:30px;align-items:center}
+.experience-card{padding:24px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 35px rgba(7,27,34,.045)}
+.experience-card-dark{background:#0e3036;border-color:rgba(169,216,164,.2);color:#eef6ee}
+.experience-card p:last-child{margin-bottom:0}
+.experience-muted{color:var(--muted);font-size:13px;line-height:1.8}
+.experience-card-dark .experience-muted{color:#b1c4bd}
+.experience-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.experience-control{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border:1px solid rgba(16,43,49,.25);border-radius:999px;background:transparent;color:inherit;font:700 11px var(--sans);cursor:pointer}
+.experience-control-primary{background:var(--green);border-color:var(--green);color:#102c2c}
+.experience-section-dark .experience-control{border-color:rgba(169,216,164,.45);color:#eaf5ec}
+.experience-section-dark .experience-control-primary{background:var(--green);border-color:var(--green);color:#102c2c}
+.experience-control:disabled{opacity:.48;cursor:not-allowed}
+.experience-control[aria-pressed=true]{background:var(--deep-2);color:#fff}
+.experience-range{display:grid;gap:8px;min-width:min(100%,240px);font:600 11px var(--sans);color:inherit}
+.experience-range input{width:100%;accent-color:#a9d8a4}
+.brain-map-frame{position:relative;overflow:hidden;min-width:0;border:1px solid rgba(169,216,164,.22);border-radius:16px;background:radial-gradient(ellipse at 50% 48%,#123b48 0%,#081e2a 52%,#061520 100%);box-shadow:0 24px 70px rgba(0,0,0,.24)}
+.brain-map-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 34%,rgba(0,0,0,.16))}
+.brain-map-canvas{display:block;width:100%;height:350px;max-width:100%;touch-action:pan-y;cursor:grab}
+.brain-map-canvas:active{cursor:grabbing}
+.brain-map-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid rgba(169,216,164,.18);background:rgba(4,17,27,.72)}
+.brain-map-caption{display:flex;justify-content:space-between;gap:12px;padding:0 16px 13px;color:#9eb8b4;font:700 9px var(--sans);letter-spacing:.16em}
+.brain-map-caption span:first-child{color:#ffb36b}.brain-map-caption span:last-child{color:#6fe3f2}
+.brain-map-status{min-height:1.5em;margin:8px 0 0;color:#b1c4bd;font-size:12px}
+.experience-link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.experience-link-card{display:flex;flex-direction:column;min-height:190px;padding:22px;border:1px solid rgba(169,216,164,.18);border-radius:13px;background:rgba(255,255,255,.045);color:#eef6ee;text-decoration:none;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.experience-link-card:hover{transform:translateY(-3px);border-color:rgba(169,216,164,.5);background:rgba(255,255,255,.075)}
+.experience-link-card small{color:#a9d8a4;font:700 9px var(--sans);letter-spacing:.16em}
+.experience-link-card strong{margin:14px 0 8px;font:700 19px var(--display)}
+.experience-link-card span{color:#b1c4bd;font-size:12px;line-height:1.7}
+.experience-link-card em{margin-top:auto;padding-top:15px;color:#a9d8a4;font:700 11px var(--sans);font-style:normal}
+.quiz-question{margin:10px 0 20px;font:700 clamp(20px,3vw,28px)/1.35 var(--display);letter-spacing:-.035em}
+.quiz-options{display:flex;flex-wrap:wrap;gap:10px}
+.quiz-feedback{min-height:2em;margin:16px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
+.quiz-progress{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.experience-meter{height:7px;overflow:hidden;border-radius:99px;background:#dce7dd}
+.experience-meter span{display:block;height:100%;width:0;border-radius:inherit;background:#4c9878;transition:width .25s ease}
+.draw-canvas{display:block;width:100%;height:300px;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+.draw-legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:11px}
+.draw-legend span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#b96b30}
+.draw-legend span+span:before{background:#08788c}
+.inline-video{position:relative;display:grid;place-items:center;min-height:170px;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#071b22,#17444a);color:#fff}
+.inline-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.arena-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.arena-score{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.arena-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:min(100%,390px);padding:10px;border-radius:13px;background:#0b3944}
+.arena-board button{min-width:0;min-height:0;aspect-ratio:1;padding:0;border:2px solid rgba(210,238,236,.22);border-radius:50%;background:#e4ece6}
+.arena-board button.you{background:#e99a51;border-color:#ffbf83}
+.arena-board button.ai{background:#3d9ab6;border-color:#8bdaf0}
+.arena-board button.hint{outline:3px dashed #e99a51;outline-offset:1px}
+.arena-status{min-height:2.8em;color:var(--muted);font-size:13px}
+.experience-note{margin-top:16px;padding:14px 16px;border-left:2px solid #a9d8a4;background:rgba(169,216,164,.08);color:var(--muted);font-size:12px;line-height:1.8}
+@keyframes station-orbit{from{transform:translate(-50%,-50%) rotate(-18deg)}to{transform:translate(-50%,-50%) rotate(342deg)}}
+@keyframes station-glint{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes satellite-orbit{from{transform:translate(-50%,-50%) rotate(34deg)}to{transform:translate(-50%,-50%) rotate(394deg)}}
+.space-orbit{position:absolute;z-index:4;left:50%;top:50%;width:500px;height:222px;border:1px solid rgba(147,218,194,.2);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotate(-18deg)}
+.space-orbit-station{animation:station-orbit 34s linear infinite}.space-orbit-station .spacecraft{width:142px;height:64px;left:50%;top:0;transform:translate(-50%,-50%) rotate(-14deg)}
+.space-orbit-satellite{width:560px;height:295px;border-color:rgba(119,195,217,.16);transform:translate(-50%,-50%) rotate(34deg);animation:satellite-orbit 48s linear infinite}.space-orbit-satellite .spacecraft{left:50%;top:100%;transform:translate(-50%,-50%) rotate(14deg)}
+.spacecraft{position:absolute;top:50%;left:0;display:block;width:110px;height:54px;transform:translate(-50%,-50%) rotate(-14deg);filter:drop-shadow(0 0 12px rgba(141,231,225,.4))}
+.spacecraft-small{width:72px;height:40px;filter:drop-shadow(0 0 9px rgba(141,231,225,.4))}
+.hero-satellite-glint{position:absolute;top:20%;right:18%;width:5px;height:5px;border-radius:50%;background:#e4f6cd;box-shadow:0 0 15px 4px rgba(188,238,193,.6);animation:station-glint 3s ease-in-out infinite}
+body.motion-paused .space-orbit,body.motion-paused .hero-satellite-glint{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.space-orbit,.hero-satellite-glint,.experience-link-card{animation:none!important;transition:none!important}}
+@media(max-width:900px){
+ .hero-art .space-orbit-station{width:410px;height:182px}
+ .hero-art .space-orbit-satellite{width:450px;height:230px}
+ .hero-art .space-orbit-satellite .spacecraft{left:50%;top:100%;transform:translate(-50%,-50%) rotate(14deg)}
+ .experience-grid{grid-template-columns:1fr}
+ .arena-game-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .hero-art .space-orbit-station{width:340px;height:155px}
+ .hero-art .space-orbit-satellite{width:380px;height:200px}
+ .hero-art .space-orbit-station .spacecraft{width:100px;height:46px;left:50%;top:0;transform:translate(-50%,-50%) rotate(-14deg)}
+ .hero-art .space-orbit-satellite .spacecraft{width:60px;height:34px;left:50%;top:100%;transform:translate(-50%,-50%) rotate(14deg)}
+ .experience-hero{padding:52px 0 34px}
+ .experience-hero h1{font-size:clamp(42px,11vw,60px)}
+ .experience-section{padding:58px 0}
+ .brain-map-canvas{height:300px}
+ .brain-map-controls{gap:9px}
+ .experience-link-grid{grid-template-columns:1fr}
+ .experience-link-card{min-height:150px}
+ .draw-canvas{height:250px}
+ .brain-map-caption{font-size:8px}
+ .experience-card{padding:18px}
+}
+
+
+/* Homepage feature: bring the interactive network directly below the Earth hero
+   and let the illustration use the full content width. */
+.home-brain-section .home-brain-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+.home-brain-section .home-brain-map-frame { width:100%; min-width:0; }
+.home-brain-section .home-brain-map-frame .brain-map-canvas { height:clamp(340px, 39vw, 510px); }
+.home-brain-section .home-brain-copy { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:12px; color:#eef6ee; }
+.home-brain-section .home-brain-copy > div { max-width:780px; }
+.home-brain-section .home-brain-copy .eyebrow { color:#a9d8a4; margin-bottom:10px; }
+.home-brain-section .home-brain-copy h3 { margin-bottom:10px; color:#fff; font-size:clamp(24px,3vw,34px); }
+.home-brain-section .home-brain-copy p:last-child { margin-bottom:0; color:#b1c4bd; font-size:13px; line-height:1.9; }
+.home-brain-section .home-brain-copy .button { flex:0 0 auto; }
+@media(max-width:700px) {
+  .home-brain-section .home-brain-map-frame .brain-map-canvas { height:280px; }
+  .home-brain-section .home-brain-copy { align-items:flex-start; flex-direction:column; gap:16px; }
+}

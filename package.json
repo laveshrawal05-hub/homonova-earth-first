@@ -1,0 +1,12 @@
+{
+  "name": "homonova-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "HomoNova static site browser smoke tests",
+  "scripts": {
+    "test:browser": "node .github/scripts/browser-smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

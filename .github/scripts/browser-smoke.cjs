@@ -1,0 +1,258 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { chromium } = require('playwright');
+
+const BASE = 'http://127.0.0.1:4173';
+const ROUTES = ['/', '/play.html', '/brain.html', '/arena.html', '/ai-review.html', '/contribute.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
+const errors = [];
+
+async function waitForServer() {
+  for (let i = 0; i < 40; i++) {
+    try {
+      const res = await fetch(BASE);
+      if (res.ok) return;
+    } catch {}
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  throw new Error('Local preview server did not start.');
+}
+
+async function checkNoLayoutOverlaps(page, route, width) {
+  const overlaps = await page.evaluate(() => {
+    const containers = [...document.querySelectorAll('body *')].filter(parent => {
+      const display = getComputedStyle(parent).display;
+      return (display === 'grid' || display === 'inline-grid' || display === 'flex' || display === 'inline-flex')
+        && parent.children.length > 1;
+    });
+    const found = [];
+    for (const parent of containers) {
+      const children = [...parent.children].filter(child => {
+        const style = getComputedStyle(child);
+        if (style.display === 'none' || style.visibility === 'hidden' || style.position === 'absolute' || style.position === 'fixed') return false;
+        const r = child.getBoundingClientRect();
+        return r.width > 2 && r.height > 2;
+      });
+      for (let i = 0; i < children.length; i++) {
+        for (let j = i + 1; j < children.length; j++) {
+          const a = children[i].getBoundingClientRect(), b = children[j].getBoundingClientRect();
+          const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (overlapX > 3 && overlapY > 3) {
+            found.push({
+              parent: parent.className?.baseVal || parent.className || parent.tagName.toLowerCase(),
+              first: children[i].className?.baseVal || children[i].className || children[i].tagName.toLowerCase(),
+              second: children[j].className?.baseVal || children[j].className || children[j].tagName.toLowerCase(),
+              overlap: [Math.round(overlapX), Math.round(overlapY)]
+            });
+          }
+        }
+      }
+    }
+    return found.slice(0, 10);
+  });
+  assert.deepEqual(overlaps, [], route + ' has overlapping grid/flex items at ' + width + 'px: ' + JSON.stringify(overlaps));
+}
+
+async function checkHeroDecorations(page, width) {
+  const overlaps = await page.evaluate(() => {
+    const copy = document.querySelector('.hero-copy')?.getBoundingClientRect();
+    if (!copy) return [];
+    return [...document.querySelectorAll('.hero-art .spacecraft')].filter(el => {
+      const r = el.getBoundingClientRect();
+      return Math.min(copy.right, r.right) - Math.max(copy.left, r.left) > 2
+        && Math.min(copy.bottom, r.bottom) - Math.max(copy.top, r.top) > 2;
+    }).map(el => el.className.baseVal);
+  });
+  assert.deepEqual(overlaps, [], 'hero spacecraft overlaps headline/copy at ' + width + 'px: ' + overlaps.join(', '));
+}
+
+async function checkNoHorizontalOverflow(page, route) {
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(80);
+    const metrics = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth
+    }));
+    assert(
+      metrics.document <= metrics.viewport + 1 && metrics.body <= metrics.viewport + 1,
+      route + ' overflows at ' + width + 'px: ' + JSON.stringify(metrics)
+    );
+    await checkNoLayoutOverlaps(page, route, width);
+    if (route === '/') await checkHeroDecorations(page, width);
+  }
+}
+
+(async () => {
+  // Mirror the GitHub Pages repository prefix locally so 404.html's absolute asset paths resolve.
+  const pagesAlias = path.join(process.cwd(), 'homonova-earth-first');
+  if (!fs.existsSync(pagesAlias)) fs.symlinkSync(process.cwd(), pagesAlias, 'dir');
+  const server = spawn('python3', ['-m', 'http.server', '4173', '--bind', '127.0.0.1'], {
+    stdio: 'ignore'
+  });
+  let browser;
+  try {
+    await waitForServer();
+    browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    page.on('pageerror', error => errors.push(error.message));
+
+    // Shared navigation, brand fonts, responsive layout and no cross-page style drift.
+    for (const route of ROUTES) {
+      await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+      assert(await page.locator('.site-header .brand').isVisible(), route + ' missing shared HomoNova header');
+      const navLabels = await page.locator('#site-nav a').evaluateAll(links => links.map(link => link.textContent.trim()));
+      assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Play', 'AI Review', 'Contribute', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
+      assert(await page.locator('#site-nav').evaluate(el => getComputedStyle(el).display === 'flex'), route + ' desktop navigation is hidden');
+      const fontFamilies = await page.locator('h1').first().evaluate(el => getComputedStyle(el).fontFamily);
+      assert(fontFamilies.includes('Manrope'), route + ' heading font drifted: ' + fontFamilies);
+      const theme = await page.evaluate(() => ({
+        bodyFont: getComputedStyle(document.body).fontFamily,
+        headerBackground: getComputedStyle(document.querySelector('.site-header')).backgroundColor
+      }));
+      assert(theme.bodyFont.includes('DM Sans'), route + ' body font drifted: ' + theme.bodyFont);
+      assert(theme.headerBackground !== 'rgba(0, 0, 0, 0)' && theme.headerBackground !== 'transparent', route + ' header theme is missing');
+      await checkNoHorizontalOverflow(page, route);
+    }
+
+    // Mobile navigation stays consistent on every page and keeps its tabs open
+    // after same-page section jumps on the homepage.
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const route of ROUTES) {
+      await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+      assert(await page.locator('.menu-toggle').isVisible(), route + ' missing mobile menu button');
+      await page.locator('.menu-toggle').click();
+      assert(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open')), route + ' mobile menu did not open');
+      assert(await page.locator('#site-nav a[href*="play.html"]').isVisible(), route + ' mobile Play tab is missing');
+      assert(await page.locator('#site-nav a[href*="ai-review.html"]').isVisible(), route + ' mobile AI Review tab is missing');
+      await page.keyboard.press('Escape');
+      assert(!(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open'))), route + ' Escape did not close mobile menu');
+    }
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await page.locator('.menu-toggle').click();
+    await page.locator('#site-nav a[href="#principles"]').click();
+    assert(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open')), 'same-page Principles tab unexpectedly hid the remaining mobile navigation tabs');
+    assert(await page.locator('#site-nav a[href="play.html"]').isVisible(), 'Play tab disappeared after selecting Principles');
+    assert(await page.locator('#site-nav a[href="ai-review.html"]').isVisible(), 'AI Review tab disappeared after selecting Principles');
+    await page.locator('#site-nav a[href="play.html"]').click();
+    await page.waitForURL('**/play.html');
+    assert(new URL(page.url()).pathname.endsWith('/play.html'), 'Play navigation did not open the Play page');
+    const headerFlow = await page.evaluate(() => {
+      const h = document.querySelector('.site-header').getBoundingClientRect();
+      const m = document.querySelector('main').getBoundingClientRect();
+      return h.bottom <= m.top + 1;
+    });
+    assert(headerFlow, 'mobile menu/header overlaps the page content');
+
+    // Homepage: the map track and orbiting spacecraft must be present, plus an embedded brain map.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    assert(await page.locator('.earth-map-track img').count() === 2, 'hero Earth map track is missing');
+    assert(await page.locator('.space-orbit-station').count() === 1, 'hero space station is missing');
+    assert(await page.locator('.space-orbit-satellite').count() === 1, 'hero satellite is missing');
+    assert(await page.locator('[data-brain-map]').isVisible(), 'homepage brain map is missing');
+    assert(await page.locator('.hero').evaluate(el => el.nextElementSibling?.id === 'experience'), 'homepage brain map is not directly below the Earth hero');
+    const brainMapWidth = await page.locator('.home-brain-map-frame').evaluate(el => el.getBoundingClientRect().width);
+    const containerWidth = await page.locator('#experience .container').evaluate(el => el.getBoundingClientRect().width);
+    assert(brainMapWidth >= containerWidth - 4, 'homepage brain map does not use the full content width');
+    assert(await page.locator('[data-brain-distance]').isVisible(), 'homepage brain map distance control is missing');
+    await page.locator('[data-brain-distance]').fill('85');
+    await page.locator('[data-brain-reset]').click();
+    assert(await page.locator('[data-brain-distance]').inputValue() === '0', 'brain map reset did not restore distance');
+    await page.locator('[data-brain-toggle]').click();
+    assert(await page.locator('[data-brain-toggle]').getAttribute('aria-pressed') === 'false', 'brain map motion did not pause');
+    await page.locator('[data-brain-map]').focus();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+
+    // Full brain page reuses the same shared component and supports reduced-motion defaults.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(BASE + '/brain.html', { waitUntil: 'domcontentloaded' });
+    assert(await page.locator('[data-brain-map]').isVisible(), 'full brain map is not visible');
+    assert((await page.locator('[data-brain-toggle]').textContent()).includes('Play motion'), 'reduced-motion default should be paused');
+    await page.locator('[data-brain-toggle]').click();
+    assert((await page.locator('[data-brain-toggle]').textContent()).includes('Pause motion'), 'user could not explicitly start brain-map motion');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+
+    // Quiz: answer all four findings, advance, reset and verify evidence links.
+    await page.goto(BASE + '/play.html', { waitUntil: 'domcontentloaded' });
+    const answers = ['Grew', 'Shrank', 'Grew', 'It depends'];
+    for (let i = 0; i < answers.length; i++) {
+      await page.getByRole('button', { name: answers[i], exact: true }).click();
+      assert((await page.locator('#quiz-answer').textContent()).trim().length > 40, 'quiz feedback missing for finding ' + (i + 1));
+      assert(await page.locator('#quiz-answer a').count() >= 1, 'quiz source link missing for finding ' + (i + 1));
+      await page.locator('#quiz-next').click();
+    }
+    await page.getByRole('button', { name: 'Start again' }).click();
+    assert((await page.locator('#quiz-count').textContent()).includes('Finding 1'), 'quiz reset failed');
+
+    await page.getByRole('button', { name: 'Plain chat' }).click();
+    assert((await page.locator('#tutor-result').textContent()).includes('48%'), 'plain tutor comparison is missing study figures');
+    await page.getByRole('button', { name: 'Tutor that gives hints' }).click();
+    assert((await page.locator('#tutor-result').textContent()).includes('127%'), 'hint tutor comparison is missing study figures');
+
+    // Drawing: program continuation, clear and PNG download.
+    const drawing = page.locator('#draw-pad');
+    const box = await drawing.boundingBox();
+    await page.mouse.move(box.x + 35, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 120, box.y + box.height / 2 - 25, { steps: 8 });
+    await page.mouse.up();
+    await page.getByRole('button', { name: 'Let it start' }).click();
+    await page.waitForTimeout(100);
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Save PNG' }).click();
+    const download = await downloadPromise;
+    assert(download.suggestedFilename().endsWith('.png'), 'drawing download is not a PNG');
+    await page.getByRole('button', { name: 'Clear' }).click();
+
+    // Game arena: RPS updates, Connect Four responds, hints and reset work.
+    await page.goto(BASE + '/arena.html', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('button', { name: 'Rock', exact: true }).click();
+    assert((await page.locator('#rps-status').textContent()).includes('Program chose'), 'RPS did not respond');
+    await page.getByRole('button', { name: 'Reset scores' }).click();
+    assert((await page.locator('#rps-you').textContent()).includes('0'), 'RPS scores did not reset');
+    await page.locator('#connect-board button[data-col="3"]').first().click();
+    await page.waitForFunction(() => document.querySelectorAll('#connect-board button.ai').length === 1, null, { timeout: 5000 });
+    assert(await page.locator('#connect-board button.you').count() === 1, 'Connect Four human move was not drawn');
+    await page.getByRole('button', { name: 'Give me a hint' }).click();
+    assert((await page.locator('#connect-hint-status').textContent()).includes('Suggestion'), 'Connect Four hint did not appear');
+    await page.getByRole('button', { name: 'New game' }).click();
+    assert(await page.locator('#connect-board button.you').count() === 0, 'Connect Four reset failed');
+
+    // Save visual snapshots for human review alongside the automated checks.
+    fs.mkdirSync('test-artifacts', { recursive: true });
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await page.screenshot({ path: 'test-artifacts/home-hero-desktop.png' });
+    await page.locator('#experience').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: 'test-artifacts/home-brain-map-desktop.png' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await page.screenshot({ path: 'test-artifacts/home-hero-mobile.png' });
+    await page.goto(BASE + '/brain.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-brain-map]').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: 'test-artifacts/brain-map-mobile.png' });
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(BASE + '/play.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#findings').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: 'test-artifacts/play-quiz-desktop.png' });
+    await page.goto(BASE + '/arena.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#games').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: 'test-artifacts/game-arena-desktop.png' });
+
+    assert.deepEqual(errors, [], 'browser runtime errors: ' + errors.join(' | '));
+    console.log('Browser smoke tests passed: homepage, shared layout, 4 responsive widths, menu, Earth map, satellite/station, brain map, reduced motion, quiz, tutor comparison, drawing download, RPS and Connect Four.');
+  } finally {
+    if (browser) await browser.close();
+    server.kill('SIGTERM');
+    const pagesAlias = path.join(process.cwd(), 'homonova-earth-first');
+    try { if (fs.existsSync(pagesAlias)) fs.unlinkSync(pagesAlias); } catch {}
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
