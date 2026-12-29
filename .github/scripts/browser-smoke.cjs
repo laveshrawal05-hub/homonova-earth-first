@@ -190,7 +190,8 @@ async function checkNoHorizontalOverflow(page, route) {
 
     // The public project log distinguishes a shipped website change from research approval.
     await page.goto(BASE + '/updates.html', { waitUntil: 'domcontentloaded' });
-    assert(await page.locator('.update-record').count() === 3, 'project changelog should show all three documented site changes');
+    assert(await page.locator('.update-record').count() === 4, 'project changelog should show all four documented site changes');
+    assert(await page.locator('a[href*="/pull/12"]').count() >= 1, 'scope and discovery update should link to its source pull request');
     assert((await page.locator('.update-status').first().textContent()).includes('Merged & deployed'), 'project update deployment status is missing');
     assert(await page.locator('a[href*="/pull/9"]').count() >= 1, 'project update should link to its source pull request');
     assert(await page.locator('a[href*="/pull/11"]').count() >= 1, 'contribution register milestone should link to its source pull request');
