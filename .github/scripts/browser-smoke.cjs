@@ -3,7 +3,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const BASE = 'http://127.0.0.1:4173';
-const ROUTES = ['/', '/play.html', '/brain.html', '/arena.html'];
+const ROUTES = ['/', '/play.html', '/brain.html', '/arena.html', '/ai-review.html', '/contribute.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html'];
 const errors = [];
 
 async function waitForServer() {
