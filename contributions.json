@@ -35,5 +35,19 @@
       "description": "Not included in the current direction; the reason is recorded."
     }
   ],
-  "entries": []
+  "entries": [],
+  "entry_fields": {
+    "id": "Unique public record identifier.",
+    "title": "Short descriptive title for the contribution.",
+    "type": "Optional contribution type such as idea, critique or document correction.",
+    "submitted_on": "Date the public GitHub Discussion was submitted, in YYYY-MM-DD format.",
+    "status_updated_on": "Date the register status was last changed, in YYYY-MM-DD format.",
+    "status": "One of the status_definitions IDs.",
+    "summary": "Short public summary of the contribution.",
+    "discussion_url": "Public GitHub Discussion URL; required for a public register entry.",
+    "credit_preference": "none, public-name or github-handle. Public attribution requires explicit opt-in.",
+    "contributor_credit": "Optional display label, shown only when credit_preference is public-name or github-handle.",
+    "outcome": "Current outcome or reason, especially for incorporated, deferred or not-adopted entries.",
+    "change_url": "Optional link to a resulting public documentation, site or code change."
+  }
 }

@@ -195,7 +195,7 @@
      const badge=node('span','status-guide-pill '+entry.status,statusInfo?.label||entry.status);
      top.append(title,badge);
      card.append(top);
-     const meta=node('p','contribution-entry-meta',(entry.id||'Contribution')+' · Submitted '+(entry.submitted_on||'date not recorded'));
+     const meta=node('p','contribution-entry-meta',(entry.id||'Contribution')+' · Submitted '+(entry.submitted_on||'date not recorded')+' · Status updated '+(entry.status_updated_on||'date not recorded'));
      card.append(meta);
      if(entry.summary)card.append(node('p','contribution-summary',entry.summary));
      if(entry.credit_preference==='public-name'&&entry.contributor_credit){
@@ -220,7 +220,7 @@
      statuses=data.status_definitions.filter(status=>status&&typeof status.id==='string'&&/^[a-z-]+$/.test(status.id)&&typeof status.label==='string'&&typeof status.description==='string');
      if(!statuses.length)throw new Error('Register has no recognised statuses');
      const knownStatuses=new Set(statuses.map(status=>status.id));
-     entries=data.entries.filter(entry=>entry&&typeof entry.id==='string'&&typeof entry.title==='string'&&typeof entry.submitted_on==='string'&&knownStatuses.has(entry.status)&&Boolean(safeGithubUrl(entry.discussion_url)));
+     entries=data.entries.filter(entry=>entry&&typeof entry.id==='string'&&typeof entry.title==='string'&&typeof entry.submitted_on==='string'&&typeof entry.status_updated_on==='string'&&knownStatuses.has(entry.status)&&Boolean(safeGithubUrl(entry.discussion_url)));
      updated.dateTime=data.last_updated||'';
      updated.textContent=data.last_updated||'Not recorded';
      renderGuide();

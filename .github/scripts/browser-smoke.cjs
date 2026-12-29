@@ -179,6 +179,7 @@ async function checkNoHorizontalOverflow(page, route) {
     assert(await page.locator('[data-template-choice]').count() === 3, 'contribution page should expose three clear entry paths');
     await page.locator('[data-template-choice="idea"]').click();
     assert((await page.locator('#idea-template').inputValue()).includes('Contribution type: New idea'), 'idea template did not load');
+    assert((await page.locator('#idea-template').inputValue()).includes('No public attribution'), 'idea template must expose the public-credit choice');
     assert((await page.locator('#copy-status').textContent()).toLowerCase().includes('template'), 'idea template copy feedback is missing');
     await page.locator('[data-template-choice="challenge"]').click();
     assert((await page.locator('#idea-template').inputValue()).includes('Challenge an assumption'), 'critique template did not load');
@@ -188,7 +189,7 @@ async function checkNoHorizontalOverflow(page, route) {
 
     // The public project log distinguishes a shipped website change from research approval.
     await page.goto(BASE + '/updates.html', { waitUntil: 'domcontentloaded' });
-    assert(await page.locator('.update-record').count() === 1, 'project updates page should show the current documented site update');
+    assert(await page.locator('.update-record').count() === 2, 'project changelog should show both documented site changes');
     assert((await page.locator('.update-status').textContent()).includes('Merged & deployed'), 'project update deployment status is missing');
     assert(await page.locator('a[href*="/pull/9"]').count() >= 1, 'project update should link to its source pull request');
     assert((await page.locator('body').textContent()).includes('not an automated ticket tracker'), 'project log should explain its manual maintenance boundary');
@@ -215,8 +216,8 @@ async function checkNoHorizontalOverflow(page, route) {
           {id:'not-adopted',label:'Not adopted',description:'Not included.'}
         ],
         entries: [
-          {id:'TEST-001',title:'Fixture under review',submitted_on:'2026-12-29',status:'under-review',summary:'Safe text <img src=x onerror=alert(1)>',discussion_url:'https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/1',credit_preference:'public-name',contributor_credit:'Opt-in contributor',outcome:'Awaiting review',change_url:''},
-          {id:'TEST-002',title:'Fixture incorporated',submitted_on:'2026-12-29',status:'incorporated',summary:'Documentation change only.',discussion_url:'https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/2',credit_preference:'none',contributor_credit:'Must not be shown',outcome:'Clarification added.',change_url:'https://github.com/laveshrawal05-hub/homonova-earth-first/pull/10'}
+          {id:'TEST-001',title:'Fixture under review',submitted_on:'2026-12-29',status_updated_on:'2026-12-29',status:'under-review',summary:'Safe text <img src=x onerror=alert(1)>',discussion_url:'https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/1',credit_preference:'public-name',contributor_credit:'Opt-in contributor',outcome:'Awaiting review',change_url:''},
+          {id:'TEST-002',title:'Fixture incorporated',submitted_on:'2026-12-29',status_updated_on:'2026-12-29',status:'incorporated',summary:'Documentation change only.',discussion_url:'https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/2',credit_preference:'none',contributor_credit:'Must not be shown',outcome:'Clarification added.',change_url:'https://github.com/laveshrawal05-hub/homonova-earth-first/pull/10'}
         ]
       })
     }));
@@ -225,6 +226,7 @@ async function checkNoHorizontalOverflow(page, route) {
     assert(await page.locator('.contribution-register-item').count() === 2, 'fixture register entries did not render');
     assert(await page.locator('.contribution-credit').count() === 1, 'public attribution must be opt-in');
     assert((await page.locator('.contribution-credit').first().textContent()).includes('Opt-in contributor'), 'opt-in credit label did not render');
+    assert((await page.locator('.contribution-entry-meta').first().textContent()).includes('Status updated 2026-12-29'), 'status update date was not displayed');
     assert(await page.locator('.contribution-summary img').count() === 0, 'register data must be rendered as text, not executable HTML');
     await page.locator('#contribution-status-filter').selectOption('incorporated');
     assert(await page.locator('.contribution-register-item').count() === 1, 'status filter did not narrow the register');

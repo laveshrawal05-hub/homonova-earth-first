@@ -32,7 +32,7 @@ The project site is a static GitHub Pages website:
 - Contribution guide: [contribute.html](contribute.html)
 - Project updates: [updates.html](updates.html) — a maintainer-updated record of selected changes and documented outcomes.
 - Plain-text project brief: [llms.txt](llms.txt) — a concise summary of the mission, current scope and public links.
-- Contribution register data: [contributions.json](contributions.json) — the public status and outcome records; empty until a community submission is logged.
+- Contribution register data: [contributions.json](contributions.json) — the public status and outcome records; empty until a community submission is logged. Each record includes its discussion source, submission date, last status-update date, status and outcome.
 - Styles: [assets/styles.css](assets/styles.css)
 
 Site URL: https://laveshrawal05-hub.github.io/homonova-earth-first/
