@@ -93,7 +93,7 @@ No new departments, independent programmes, tools or platforms should be added u
 
 A proposed amendment must be published with its rationale and supporting evidence for at least 30 days of public comment before a decision is recorded. The project initiator currently administers the project and records the decision; this is not independent oversight or a democratic governance system.
 
-The baseline protections against coercion, direct involvement of children in project research or activities, retaliation against people raising concerns, and founder-overridable safety pauses may not be waived or weakened by the founder acting alone. Until an appropriate independent governance arrangement exists, no proposal to weaken those protections may take effect.
+The baseline protections on non-coercion, the boundary on direct involvement of children in project research or activities, non-retaliation against people raising concerns, and safety pauses that the founder cannot override may not be waived or weakened by the founder acting alone. Until an appropriate independent governance arrangement exists, no proposal to weaken those protections may take effect.
 
 ## 9. Relationship to the charter
 

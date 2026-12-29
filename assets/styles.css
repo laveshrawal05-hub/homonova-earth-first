@@ -70,7 +70,7 @@ h1 em, h2 em { color: #a9d8a4; font-family: var(--serif); font-weight: 400; lett
 .intro-grid { display: grid; grid-template-columns: .35fr 1fr; gap: 45px; }
 .intro h2 { max-width: 850px; margin-bottom: 22px; font-size: clamp(31px, 4vw, 49px); line-height: 1.2; letter-spacing: -.055em; }
 .intro h2 em { color: #417e65; }
-.body-large { max-width: 750px; margin-bottom: 0; color: #5d7170; font-size: 16px; line-height: 1.9; }
+.body-large { max-width: 750px; margin-bottom: 0; color: #526665; font-size: 16px; line-height: 1.9; }
 .mission-section { background: var(--paper); }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 43px; }
 .section-heading h2 { margin: 0; font-size: clamp(36px, 4.4vw, 57px); line-height: 1.08; letter-spacing: -.06em; }
@@ -79,7 +79,7 @@ h1 em, h2 em { color: #a9d8a4; font-family: var(--serif); font-weight: 400; lett
 .mission-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 15px; }
 .mission-card { min-height: 300px; padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 .mission-card-feature { background: #e7f0e5; border-color: transparent; }
-.card-index { color: #72918a; font-size: 9px; font-weight: 700; letter-spacing: .18em; }
+.card-index { color: #476862; font-size: 9px; font-weight: 700; letter-spacing: .18em; }
 .card-icon { margin: 24px 0 15px; color: #528b6b; font-size: 28px; }
 .mission-card h3 { margin-bottom: 11px; font-size: 19px; letter-spacing: -.04em; }
 .mission-card p { color: var(--muted); font-size: 12px; line-height: 1.85; }
@@ -103,14 +103,14 @@ h1 em, h2 em { color: #a9d8a4; font-family: var(--serif); font-weight: 400; lett
 .research-section { background: #eaf0e8; }
 .research-list { border-top: 1px solid rgba(16,43,49,.18); }
 .research-row { display: grid; grid-template-columns: 60px 1fr 30px; align-items: center; gap: 22px; padding: 24px 4px; border-bottom: 1px solid rgba(16,43,49,.14); }
-.research-number { color: #69917e; font-size: 11px; font-weight: 700; }
+.research-number { color: #3f6b55; font-size: 11px; font-weight: 700; }
 .research-row h3 { margin: 0 0 5px; font-size: 18px; letter-spacing: -.035em; }
 .research-row p { margin: 0; color: var(--muted); font-size: 12px; }
 .research-symbol { color: #6b9680; font-size: 17px; }
 .process-section { background: var(--paper); }
 .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .process-step { min-height: 180px; padding: 22px 18px; border: 1px solid var(--line); border-radius: 12px; background: white; }
-.process-step > span { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 22px; border-radius: 50%; background: #e4efe2; color: #44785e; font-size: 10px; font-weight: 700; }
+.process-step > span { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 22px; border-radius: 50%; background: #e4efe2; color: #3a6b52; font-size: 10px; font-weight: 700; }
 .process-step h3 { margin-bottom: 8px; font-size: 16px; }
 .process-step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
 .process-footnote { max-width: 850px; margin-top: 22px; color: var(--muted); font-size: 11px; }
@@ -328,7 +328,7 @@ h1 em, h2 em { color: #a9d8a4; font-family: var(--serif); font-weight: 400; lett
 .about-copy h2 em { color: #528a6d; }
 .about-copy > p:not(.eyebrow) { color: #596f70; font-size: 13px; line-height: 1.9; }
 .credit-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 26px 0; padding: 22px; border-radius: 12px; background: #dce9da; }
-.credit-label { grid-column: 1 / -1; color: #61836e; font-size: 9px; font-weight: 700; letter-spacing: .18em; }
+.credit-label { grid-column: 1 / -1; color: #3f6b55; font-size: 9px; font-weight: 700; letter-spacing: .18em; }
 .credit-panel p { margin: 0; color: #5a716a; font-size: 11px; line-height: 1.8; }
 .credit-panel strong { color: #183e36; }
 .contact-note { display: flex; gap: 14px; align-items: flex-start; margin: 25px 0; }
@@ -540,7 +540,7 @@ body.motion-running .orbit-label-bottom { animation: label-float 10s ease-in-out
   transition: transform .25s ease, box-shadow .25s ease;
 }
 .collaboration-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(16,43,49,.08); }
-.collaboration-step { position: absolute; top: 19px; right: 20px; color: #9ab0a3; font: 700 10px var(--sans); letter-spacing: .14em; }
+.collaboration-step { position: absolute; top: 19px; right: 20px; color: #4f6f5e; font: 700 10px var(--sans); letter-spacing: .14em; }
 .collaboration-icon { display: grid; place-items: center; width: 39px; height: 39px; margin-bottom: 20px; border-radius: 12px; background: #e4efe2; color: #477c60; font-size: 19px; }
 .collaboration-card h3 { margin-bottom: 9px; font-size: 18px; letter-spacing: -.035em; }
 .collaboration-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
