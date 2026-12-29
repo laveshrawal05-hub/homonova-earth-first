@@ -23,6 +23,10 @@ This is a concept and public discussion project. It is not an established instit
 
 These are project drafts, not statutes or substitutes for applicable law.
 
+## Proposed Elysia direction
+
+Elysia is a proposed conceptual and digital civilization sandbox within the single Human–AI Co-evolution mission. It explores freedom, dignity independent of productivity, mutual aid, pluralism, due process and ecological responsibility, aiming to identify lessons that could improve life on Earth. It is not a separate active programme, physical settlement or authorised pilot. See [ELYSIA-PROTOTYPE.md](ELYSIA-PROTOTYPE.md) and [the Elysia page](elysia.html).
+
 ## Website
 
 The project site is a static GitHub Pages website:
