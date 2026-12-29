@@ -1,3 +1,7 @@
+# ARCHIVED / SUPERSEDED — HomoNova Experiment 001 Review Packet
+
+> This packet belongs to the former Earth-first direction. It is preserved for historical reference only; it is not a current review brief, an active study or an authorised research proposal. The active project scope is Human–AI Co-evolution only. See [SCOPE.md](../SCOPE.md).
+
 # HomoNova — Experiment 001 Review Packet
 
 **Snapshot date:** 28 December 2026  

@@ -2020,3 +2020,9 @@ body.motion-running .cosmic-asteroid { animation-play-state: running !important;
 /* Research areas are informative, not links; use the full text width without a false arrow column. */
 .research-row { grid-template-columns: 60px minmax(0, 1fr); }
 @media (max-width: 700px) { .research-row { grid-template-columns: 33px minmax(0, 1fr); } }
+
+
+/* PR #6 audit corrections — roadmap contains three stages. */
+.process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 800px) { .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .process-grid { grid-template-columns: 1fr; } }
