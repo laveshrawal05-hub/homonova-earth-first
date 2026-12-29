@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b22">
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=20261229-site-quality-1">
+  <title>Page not found | HomoNova</title>
+  <meta name="description" content="The page you requested could not be found. Return to HomoNova Earth First or explore the research articles.">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="./" aria-label="HomoNova home"><span class="brand-mark" aria-hidden="true">H</span><span>HomoNova<span class="brand-sub">EARTH FIRST INITIATIVE</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="./#mission">Mission</a>
+        <a href="./#vision">HomoNova</a>
+        <a href="./#research">Research</a>
+        <a href="articles/">Articles</a>
+        <a href="contribute.html">Contribute</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section-pad">
+      <div class="container" style="max-width:760px;text-align:center">
+        <p class="eyebrow">404 · PAGE NOT FOUND</p>
+        <h1 style="font-size:clamp(48px,8vw,88px)">This page drifted <em>off course.</em></h1>
+        <p class="body-large" style="max-width:600px;margin:0 auto 28px">The address may have changed, or the page may no longer exist. The wider horizon is still here.</p>
+        <div class="community-actions" style="justify-content:center">
+          <a class="button button-primary" href="./">Return to HomoNova</a>
+          <a class="button button-ghost" style="background:#0b2a30" href="articles/">Explore articles</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <a class="brand footer-brand" href="./"><span class="brand-mark">H</span><span>HomoNova<span class="brand-sub">EARTH FIRST INITIATIVE</span></span></a>
+      <a class="back-top" href="./">Return home ↑</a>
+    </div>
+    <div class="container footer-bottom"><p>Independent, early-stage proposal. Open to critique and contribution.</p></div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('#site-nav');
+    if (menuButton && menu) {
+      menuButton.addEventListener('click', () => {
+        const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!expanded));
+        menu.classList.toggle('is-open', !expanded);
+      });
+      menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        menuButton.setAttribute('aria-expanded', 'false');
+        menu.classList.remove('is-open');
+      }));
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !menu.classList.contains('is-open')) return;
+        menu.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.focus();
+      });
+    }
+  </script>
+</body>
+</html>
