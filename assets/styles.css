@@ -2376,3 +2376,6 @@ body.motion-running .cosmic-asteroid { animation-play-state: running !important;
   .status-guide-grid { grid-template-columns: 1fr; }
   .contribution-entry-top { align-items: flex-start; flex-direction: column; }
 }
+
+/* Respect the native hidden state for the optional empty-register filter. */
+.register-controls label[hidden] { display: none !important; }
