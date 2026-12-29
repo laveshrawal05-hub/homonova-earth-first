@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const BASE = 'http://127.0.0.1:4173';
-const ROUTES = ['/', '/play.html', '/brain.html', '/arena.html', '/ai-review.html', '/contribute.html', '/updates.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
+const ROUTES = ['/', '/explore.html', '/play.html', '/brain.html', '/ai-review.html', '/contribute.html', '/updates.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
 const errors = [];
 
 async function waitForServer() {
@@ -105,7 +105,8 @@ async function checkNoHorizontalOverflow(page, route) {
       await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
       assert(await page.locator('.site-header .brand').isVisible(), route + ' missing shared HomoNova header');
       const navLabels = await page.locator('#site-nav a').evaluateAll(links => links.map(link => link.textContent.trim()));
-      assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Play', 'AI Review', 'Contribute', 'Updates', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
+      assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Explore', 'AI Review', 'Contribute', 'Updates', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
+      assert(await page.locator('a[href*="arena.html"]').count() === 0, route + ' still links to the removed game arena');
       assert(await page.locator('#site-nav').evaluate(el => getComputedStyle(el).display === 'flex'), route + ' desktop navigation is hidden');
       const fontFamilies = await page.locator('h1').first().evaluate(el => getComputedStyle(el).fontFamily);
       assert(fontFamilies.includes('Manrope'), route + ' heading font drifted: ' + fontFamilies);
@@ -126,7 +127,7 @@ async function checkNoHorizontalOverflow(page, route) {
       assert(await page.locator('.menu-toggle').isVisible(), route + ' missing mobile menu button');
       await page.locator('.menu-toggle').click();
       assert(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open')), route + ' mobile menu did not open');
-      assert(await page.locator('#site-nav a[href*="play.html"]').isVisible(), route + ' mobile Play tab is missing');
+      assert(await page.locator('#site-nav a[href*="explore.html"]').isVisible(), route + ' mobile Explore tab is missing');
       assert(await page.locator('#site-nav a[href*="ai-review.html"]').isVisible(), route + ' mobile AI Review tab is missing');
       assert(await page.locator('#site-nav a[href*="updates.html"]').isVisible(), route + ' mobile Updates tab is missing');
       await page.keyboard.press('Escape');
@@ -136,11 +137,11 @@ async function checkNoHorizontalOverflow(page, route) {
     await page.locator('.menu-toggle').click();
     await page.locator('#site-nav a[href="#principles"]').click();
     assert(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open')), 'same-page Principles tab unexpectedly hid the remaining mobile navigation tabs');
-    assert(await page.locator('#site-nav a[href="play.html"]').isVisible(), 'Play tab disappeared after selecting Principles');
+    assert(await page.locator('#site-nav a[href="explore.html"]').isVisible(), 'Explore tab disappeared after selecting Principles');
     assert(await page.locator('#site-nav a[href="ai-review.html"]').isVisible(), 'AI Review tab disappeared after selecting Principles');
-    await page.locator('#site-nav a[href="play.html"]').click();
-    await page.waitForURL('**/play.html');
-    assert(new URL(page.url()).pathname.endsWith('/play.html'), 'Play navigation did not open the Play page');
+    await page.locator('#site-nav a[href="explore.html"]').click();
+    await page.waitForURL('**/explore.html');
+    assert(new URL(page.url()).pathname.endsWith('/explore.html'), 'Explore navigation did not open the Explore page');
     const headerFlow = await page.evaluate(() => {
       const h = document.querySelector('.site-header').getBoundingClientRect();
       const m = document.querySelector('main').getBoundingClientRect();
@@ -189,7 +190,8 @@ async function checkNoHorizontalOverflow(page, route) {
 
     // The public project log distinguishes a shipped website change from research approval.
     await page.goto(BASE + '/updates.html', { waitUntil: 'domcontentloaded' });
-    assert(await page.locator('.update-record').count() === 3, 'project changelog should show all three documented site changes');
+    assert(await page.locator('.update-record').count() === 4, 'project changelog should show all four documented site changes');
+    assert(await page.locator('a[href*="/pull/12"]').count() >= 1, 'scope and discovery update should link to its source pull request');
     assert((await page.locator('.update-status').first().textContent()).includes('Merged & deployed'), 'project update deployment status is missing');
     assert(await page.locator('a[href*="/pull/9"]').count() >= 1, 'project update should link to its source pull request');
     assert(await page.locator('a[href*="/pull/11"]').count() >= 1, 'contribution register milestone should link to its source pull request');
@@ -249,8 +251,10 @@ async function checkNoHorizontalOverflow(page, route) {
     assert((await page.locator('[data-brain-toggle]').textContent()).includes('Pause motion'), 'user could not explicitly start brain-map motion');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
 
-    // Quiz: answer all four findings, advance, reset and verify evidence links.
-    await page.goto(BASE + '/play.html', { waitUntil: 'domcontentloaded' });
+    // Explore quiz: answer all four findings, advance, reset and verify evidence links.
+    await page.goto(BASE + '/explore.html', { waitUntil: 'domcontentloaded' });
+    assert((await page.title()).includes('Explore evidence'), 'Explore page title is missing');
+    assert(await page.locator('a[href*="arena.html"]').count() === 0, 'Explore page still links to the removed game arena');
     const answers = ['Grew', 'Shrank', 'Grew', 'It depends'];
     for (let i = 0; i < answers.length; i++) {
       await page.getByRole('button', { name: answers[i], exact: true }).click();
@@ -266,7 +270,7 @@ async function checkNoHorizontalOverflow(page, route) {
     await page.getByRole('button', { name: 'Tutor that gives hints' }).click();
     assert((await page.locator('#tutor-result').textContent()).includes('127%'), 'hint tutor comparison is missing study figures');
 
-    // Drawing: program continuation, clear and PNG download.
+    // Drawing: clearly labelled rule-based continuation, clear and PNG download.
     const drawing = page.locator('#draw-pad');
     const box = await drawing.boundingBox();
     await page.mouse.move(box.x + 35, box.y + box.height / 2);
@@ -280,20 +284,6 @@ async function checkNoHorizontalOverflow(page, route) {
     const download = await downloadPromise;
     assert(download.suggestedFilename().endsWith('.png'), 'drawing download is not a PNG');
     await page.getByRole('button', { name: 'Clear' }).click();
-
-    // Game arena: RPS updates, Connect Four responds, hints and reset work.
-    await page.goto(BASE + '/arena.html', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: 'Rock', exact: true }).click();
-    assert((await page.locator('#rps-status').textContent()).includes('Program chose'), 'RPS did not respond');
-    await page.getByRole('button', { name: 'Reset scores' }).click();
-    assert((await page.locator('#rps-you').textContent()).includes('0'), 'RPS scores did not reset');
-    await page.locator('#connect-board button[data-col="3"]').first().click();
-    await page.waitForFunction(() => document.querySelectorAll('#connect-board button.ai').length === 1, null, { timeout: 5000 });
-    assert(await page.locator('#connect-board button.you').count() === 1, 'Connect Four human move was not drawn');
-    await page.getByRole('button', { name: 'Give me a hint' }).click();
-    assert((await page.locator('#connect-hint-status').textContent()).includes('Suggestion'), 'Connect Four hint did not appear');
-    await page.getByRole('button', { name: 'New game' }).click();
-    assert(await page.locator('#connect-board button.you').count() === 0, 'Connect Four reset failed');
 
     // Save visual snapshots for human review alongside the automated checks.
     fs.mkdirSync('test-artifacts', { recursive: true });
@@ -309,15 +299,12 @@ async function checkNoHorizontalOverflow(page, route) {
     await page.locator('[data-brain-map]').scrollIntoViewIfNeeded();
     await page.screenshot({ path: 'test-artifacts/brain-map-mobile.png' });
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.goto(BASE + '/play.html', { waitUntil: 'domcontentloaded' });
+    await page.goto(BASE + '/explore.html', { waitUntil: 'domcontentloaded' });
     await page.locator('#findings').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: 'test-artifacts/play-quiz-desktop.png' });
-    await page.goto(BASE + '/arena.html', { waitUntil: 'domcontentloaded' });
-    await page.locator('#games').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: 'test-artifacts/game-arena-desktop.png' });
+    await page.screenshot({ path: 'test-artifacts/explore-research-desktop.png' });
 
     assert.deepEqual(errors, [], 'browser runtime errors: ' + errors.join(' | '));
-    console.log('Browser smoke tests passed: homepage, shared layout, 4 responsive widths, menu, Earth map, satellite/station, brain map full-overlap bridges and propagating signal waves, reduced motion, quiz, tutor comparison, drawing download, RPS and Connect Four.');
+    console.log('Browser smoke tests passed: homepage, shared layout, 4 responsive widths, menu, Earth map, satellite/station, brain map full-overlap bridges and propagating signal waves, reduced motion, Explore redirect, quiz, tutor comparison and rule-based drawing download.');
   } finally {
     if (browser) await browser.close();
     server.kill('SIGTERM');
