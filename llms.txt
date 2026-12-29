@@ -17,6 +17,10 @@ Stage 1 is limited to foundations and public discussion:
 - Discussing autonomy, rights, safety, privacy and accountability.
 - Publishing concept notes and inviting evidence-led public criticism.
 
+## Proposed Elysia concept
+
+Elysia is a conceptual and digital sandbox within HomoNova’s single Human–AI Co-evolution mission. It explores freedom, dignity independent of productivity, mutual aid, pluralism, due process and ecological responsibility to identify lessons that could improve life on Earth. It is not a separate mission, physical settlement or authorised pilot. Details: https://laveshrawal05-hub.github.io/homonova-earth-first/elysia.html and https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/ELYSIA-PROTOTYPE.md
+
 ## Important boundaries
 
 HomoNova is an independent, early-stage vision. It is not an established institution, company, laboratory, funded research programme or scientific consensus.
