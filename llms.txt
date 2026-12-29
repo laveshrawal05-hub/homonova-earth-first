@@ -37,6 +37,7 @@ The project does not assume that present-day AI systems are conscious, have subj
 - Project updates and contribution register: https://laveshrawal05-hub.github.io/homonova-earth-first/updates.html
 - Public contribution register data (JSON): https://laveshrawal05-hub.github.io/homonova-earth-first/contributions.json
 - Articles: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/
+- Questions, criticism and working answers: https://laveshrawal05-hub.github.io/homonova-earth-first/questions.html
 - AI review guide: https://laveshrawal05-hub.github.io/homonova-earth-first/ai-review.html
 - Public GitHub Discussions: https://github.com/laveshrawal05-hub/homonova-earth-first/discussions
 - Repository and source documents: https://github.com/laveshrawal05-hub/homonova-earth-first
