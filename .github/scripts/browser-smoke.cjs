@@ -189,9 +189,10 @@ async function checkNoHorizontalOverflow(page, route) {
 
     // The public project log distinguishes a shipped website change from research approval.
     await page.goto(BASE + '/updates.html', { waitUntil: 'domcontentloaded' });
-    assert(await page.locator('.update-record').count() === 2, 'project changelog should show both documented site changes');
+    assert(await page.locator('.update-record').count() === 3, 'project changelog should show all three documented site changes');
     assert((await page.locator('.update-status').first().textContent()).includes('Merged & deployed'), 'project update deployment status is missing');
     assert(await page.locator('a[href*="/pull/9"]').count() >= 1, 'project update should link to its source pull request');
+    assert(await page.locator('a[href*="/pull/11"]').count() >= 1, 'contribution register milestone should link to its source pull request');
     assert((await page.locator('body').textContent()).includes('not synchronised automatically'), 'project log should explain its manual maintenance boundary');
     assert(await page.locator('a[href="llms.txt"]').count() === 1, 'project updates should link to the plain-text project brief');
     await page.waitForFunction(() => document.querySelector('#contribution-list')?.getAttribute('aria-busy') === 'false');
