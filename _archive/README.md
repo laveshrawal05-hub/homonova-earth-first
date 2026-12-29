@@ -23,6 +23,6 @@ HomoNova focuses on **Human–AI Co-evolution**: coexistence, mutual development
 
 ## Preservation note
 
-The archived HTML files are original source snapshots, not current public website pages. The public Jekyll build excludes this directory. They are retained to preserve their original context; the previous homepage is pinned to the exact base commit above and copied here for convenient reference. The old review packet is marked superseded.
+The archived HTML files are historical source copies, not current public website pages. They carry a visible archive notice, noindex/nofollow metadata and no live canonical URL. The public Jekyll build excludes this directory. The previous homepage copy is based on the exact base commit above and includes the same archive notice. The old review packet and the 0.3 governance drafts are marked superseded.
 
 These documents are historical project material, not current commitments, approved programmes, active research, partnerships or claims of completed work. They may be reconsidered only if a future scope review establishes a direct and useful connection to the single core mission.

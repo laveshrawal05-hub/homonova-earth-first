@@ -1,6 +1,6 @@
 # HomoNova Fieldwork and Ethics
 
-**Draft 0.3, 28 December 2026. Not adopted.** No fieldwork is planned or permitted. The [Archived Charter draft 0.3](CHARTER-draft-0.3.md) takes priority over this document.
+**Draft 0.3, 28 December 2026. Not adopted. SUPERSEDED.** This is a historical draft from the former Earth-first direction, not current policy. No fieldwork is planned or permitted under the current proposed scope. See proposed [Human–AI Ethics & Safeguards 1.1](../HUMAN-AI-ETHICS.md) and [Scope v1.0](../SCOPE.md). The [Archived Charter draft 0.3](CHARTER-draft-0.3.md) takes priority over this document.
 
 ## Which work this covers
 **Low-risk desk research** uses only public information, collects nothing about people, and publishes nothing that identifies a person, a sensitive site, or land whose use or ownership could be disputed. It needs stated sources and a human check of claims.

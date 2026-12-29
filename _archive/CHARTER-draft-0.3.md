@@ -1,6 +1,6 @@
 # HomoNova Charter
 
-**Draft 0.3, 28 December 2026. Not adopted.** Nothing here applies until the founder adopts it.
+**Draft 0.3, 28 December 2026. Not adopted. SUPERSEDED.** This is a historical draft from the former Earth-first direction. It is not operative and must not be merged or treated as the current project charter. See the proposed [Charter 1.1](../CHARTER.md) and [Scope v1.0](../SCOPE.md).
 
 **HomoNova must never become more important than the people and ecosystems it intends to help.**
 
