@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add('js');</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071b22">
@@ -13,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261228-comets-asteroids-5">
+  <link rel="stylesheet" href="assets/styles.css?v=20261229-site-audit-1">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <title>HomoNova | Earth Restoration &amp; Human–AI Research</title>
   <meta name="description" content="HomoNova is an independent, early-stage proposal for Earth restoration, open human–AI collaboration and responsible scientific research across disciplines.">
@@ -68,7 +69,7 @@
           </div>
           <div class="hero-note"><span class="status-dot"></span> A proposal open to questions, critique and contribution.</div>
         </div>
-        <div class="hero-art" aria-label="Animated globe showing geographically accurate continent outlines and orbital elements">
+        <div class="hero-art" aria-label="Animated globe showing simplified world land outlines and orbital elements">
           <div class="orbit orbit-one"></div>
           <div class="orbit orbit-two"></div>
           <span class="cosmic-body cosmic-jupiter" aria-hidden="true"><span class="cosmic-name">JUPITER</span></span>
@@ -101,7 +102,7 @@
           <div class="orbit-label orbit-label-top"><span>01</span> EARTH RESTORATION</div>
           <div class="orbit-label orbit-label-bottom"><span>02</span> SHARED INTELLIGENCE</div>
           <div class="art-caption"><span class="caption-line"></span><span>ONE PLANET · SHARED FUTURE</span></div>
-          <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true">Pause motion</button>
+          <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true" hidden>Pause motion</button>
         </div>
       </div>
       <div class="hero-bottom container">
@@ -216,7 +217,7 @@
         <div style="margin-top:30px;padding:26px;background:#e7f0e5;border-radius:14px">
           <p class="eyebrow">FIRST OPEN RESEARCH CHALLENGE</p>
           <h3 style="font-size:24px;color:#102b31">Can satellites and human-reviewed AI help restore drylands?</h3>
-          <p style="color:#61777a">Research Challenge 001 proposes a careful, evidence-led way to explore open satellite imagery, rainfall context and ecological ground validation.</p>
+          <p style="color:#506965">Research Challenge 001 proposes a careful, evidence-led way to explore open satellite imagery, rainfall context and ecological ground validation.</p>
           <a class="text-link" href="articles/research-challenge-001.html">Explore the first research challenge ↗</a>
         </div>
       </div>
@@ -392,22 +393,43 @@
       }));
     }
 
-    // Respect the visitor's system motion preference and provide a visible pause control.
+    // Respect system preferences, remember the visitor's choice, and pause work off-screen.
     const motionToggle = document.querySelector('#motion-toggle');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let motionOn = !reduceMotion.matches;
+    let motionOn = false;
+    try {
+      const savedMotion = window.localStorage.getItem('homonova-motion');
+      motionOn = savedMotion === null ? !reduceMotion.matches : savedMotion === 'on';
+    } catch (error) {
+      motionOn = !reduceMotion.matches;
+    }
+    let heroVisible = true;
+    const applyMotion = () => {
+      const shouldRun = motionOn && heroVisible;
+      document.body.classList.toggle('motion-paused', !shouldRun);
+      document.body.classList.toggle('motion-running', shouldRun);
+      if (motionToggle) {
+        motionToggle.hidden = false;
+        motionToggle.setAttribute('aria-pressed', String(motionOn));
+        motionToggle.textContent = motionOn ? 'Pause motion' : 'Play motion';
+      }
+      if (window.setHeroParticlesRunning) window.setHeroParticlesRunning(shouldRun);
+    };
     const setMotion = enabled => {
       motionOn = enabled;
-      document.body.classList.toggle('motion-paused', !enabled);
-      document.body.classList.toggle('motion-running', enabled);
-      if (motionToggle) {
-        motionToggle.setAttribute('aria-pressed', String(enabled));
-        motionToggle.textContent = enabled ? 'Pause motion' : 'Play motion';
-      }
-      if (window.setHeroParticlesRunning) window.setHeroParticlesRunning(enabled);
+      try { window.localStorage.setItem('homonova-motion', enabled ? 'on' : 'off'); } catch (error) {}
+      applyMotion();
     };
-    setMotion(motionOn);
+    applyMotion();
     if (motionToggle) motionToggle.addEventListener('click', () => setMotion(!motionOn));
+    const heroSection = document.querySelector('.hero');
+    if (heroSection && 'IntersectionObserver' in window) {
+      const heroVisibilityObserver = new IntersectionObserver(entries => {
+        heroVisible = entries[0].isIntersecting;
+        applyMotion();
+      }, { threshold: 0.05 });
+      heroVisibilityObserver.observe(heroSection);
+    }
 
     // Subtle reveal-on-scroll: content remains visible if IntersectionObserver is unavailable.
     const revealTargets = document.querySelectorAll('.section-heading, .mission-card, .research-row, .process-step, .article-card, .about-person, .about-copy, .evidence-card, .vision-visual, .vision-copy');
@@ -489,5 +511,20 @@
 
     document.querySelector('#year').textContent = new Date().getFullYear();
   </script>
+
+<script>
+/* HOMONOVA_MENU_ESCAPE: close the mobile menu with Escape and restore focus. */
+(() => {
+  const menuButton = document.querySelector('.menu-toggle');
+  const menu = document.querySelector('nav.site-nav');
+  if (!menuButton || !menu) return;
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.classList.contains('is-open')) return;
+    menu.classList.remove('is-open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.focus();
+  });
+})();
+</script>
 </body>
 </html>

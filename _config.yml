@@ -1,0 +1,6 @@
+# Keep internal review materials and repository documentation out of the public Pages build.
+exclude:
+  - README.md
+  - review-packets/
+  - CHARTER.md
+  - FIELDWORK-AND-ETHICS.md

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add('js');</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071b22">
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261228-comets-asteroids-5">
+  <link rel="stylesheet" href="assets/styles.css?v=20261229-site-audit-1">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <title>AI Perspectives on HomoNova | Critical Reviews &amp; Debate</title>
   <meta name="description" content="Explore critical reviews of HomoNova and compare perspectives on Earth restoration, human–AI collaboration, research governance and long-term risks.">
@@ -312,5 +313,20 @@ Finish by stating the model/system name and version if known, the date of your r
       siteNav?.classList.remove('is-open');
     }));
   </script>
+
+<script>
+/* HOMONOVA_MENU_ESCAPE: close the mobile menu with Escape and restore focus. */
+(() => {
+  const menuButton = document.querySelector('.menu-toggle');
+  const menu = document.querySelector('nav.site-nav');
+  if (!menuButton || !menu) return;
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.classList.contains('is-open')) return;
+    menu.classList.remove('is-open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.focus();
+  });
+})();
+</script>
 </body>
 </html>
