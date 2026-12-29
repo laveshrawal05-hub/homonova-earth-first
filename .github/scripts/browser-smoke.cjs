@@ -4,7 +4,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const BASE = 'http://127.0.0.1:4173';
-const ROUTES = ['/', '/play.html', '/brain.html', '/arena.html', '/ai-review.html', '/contribute.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html'];
+const ROUTES = ['/', '/play.html', '/brain.html', '/arena.html', '/ai-review.html', '/contribute.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/404.html'];
 const errors = [];
 
 async function waitForServer() {
@@ -100,20 +100,42 @@ async function checkNoHorizontalOverflow(page, route) {
     for (const route of ROUTES) {
       await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
       assert(await page.locator('.site-header .brand').isVisible(), route + ' missing shared HomoNova header');
-      assert(await page.locator('#site-nav a').count() >= 6, route + ' missing shared navigation');
+      const navLabels = await page.locator('#site-nav a').evaluateAll(links => links.map(link => link.textContent.trim().replace(/\\s+/g, ' ')));
+      assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Play', 'AI Review', 'Contribute', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
+      assert(await page.locator('#site-nav').evaluate(el => getComputedStyle(el).display === 'flex'), route + ' desktop navigation is hidden');
       const fontFamilies = await page.locator('h1').first().evaluate(el => getComputedStyle(el).fontFamily);
       assert(fontFamilies.includes('Manrope'), route + ' heading font drifted: ' + fontFamilies);
+      const theme = await page.evaluate(() => ({
+        bodyFont: getComputedStyle(document.body).fontFamily,
+        headerBackground: getComputedStyle(document.querySelector('.site-header')).backgroundColor
+      }));
+      assert(theme.bodyFont.includes('DM Sans'), route + ' body font drifted: ' + theme.bodyFont);
+      assert(theme.headerBackground !== 'rgba(0, 0, 0, 0)' && theme.headerBackground !== 'transparent', route + ' header theme is missing');
       await checkNoHorizontalOverflow(page, route);
     }
 
-    // Mobile menu must expand within the header and close with Escape.
+    // Mobile navigation stays consistent on every page and keeps its tabs open
+    // after same-page section jumps on the homepage.
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(BASE + '/play.html', { waitUntil: 'domcontentloaded' });
+    for (const route of ROUTES) {
+      await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+      assert(await page.locator('.menu-toggle').isVisible(), route + ' missing mobile menu button');
+      await page.locator('.menu-toggle').click();
+      assert(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open')), route + ' mobile menu did not open');
+      assert(await page.locator('#site-nav a[href*="play.html"]').isVisible(), route + ' mobile Play tab is missing');
+      assert(await page.locator('#site-nav a[href*="ai-review.html"]').isVisible(), route + ' mobile AI Review tab is missing');
+      await page.keyboard.press('Escape');
+      assert(!(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open'))), route + ' Escape did not close mobile menu');
+    }
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
     await page.locator('.menu-toggle').click();
-    assert(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open')), 'mobile menu did not open');
-    await checkNoLayoutOverlaps(page, '/play.html (open menu)', 390);
-    await page.keyboard.press('Escape');
-    assert(!(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open'))), 'Escape did not close mobile menu');
+    await page.locator('#site-nav a[href="#principles"]').click();
+    assert(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open')), 'same-page Principles tab unexpectedly hid the remaining mobile navigation tabs');
+    assert(await page.locator('#site-nav a[href="play.html"]').isVisible(), 'Play tab disappeared after selecting Principles');
+    assert(await page.locator('#site-nav a[href="ai-review.html"]').isVisible(), 'AI Review tab disappeared after selecting Principles');
+    await page.locator('#site-nav a[href="play.html"]').click();
+    await page.waitForURL('**/play.html');
+    assert(new URL(page.url()).pathname.endsWith('/play.html'), 'Play navigation did not open the Play page');
     const headerFlow = await page.evaluate(() => {
       const h = document.querySelector('.site-header').getBoundingClientRect();
       const m = document.querySelector('main').getBoundingClientRect();
@@ -128,6 +150,10 @@ async function checkNoHorizontalOverflow(page, route) {
     assert(await page.locator('.space-orbit-station').count() === 1, 'hero space station is missing');
     assert(await page.locator('.space-orbit-satellite').count() === 1, 'hero satellite is missing');
     assert(await page.locator('[data-brain-map]').isVisible(), 'homepage brain map is missing');
+    assert(await page.locator('.hero').evaluate(el => el.nextElementSibling?.id === 'experience'), 'homepage brain map is not directly below the Earth hero');
+    const brainMapWidth = await page.locator('.home-brain-map-frame').evaluate(el => el.getBoundingClientRect().width);
+    const containerWidth = await page.locator('#experience .container').evaluate(el => el.getBoundingClientRect().width);
+    assert(brainMapWidth >= containerWidth - 4, 'homepage brain map does not use the full content width');
     assert(await page.locator('[data-brain-distance]').isVisible(), 'homepage brain map distance control is missing');
     await page.locator('[data-brain-distance]').fill('85');
     await page.locator('[data-brain-reset]').click();
