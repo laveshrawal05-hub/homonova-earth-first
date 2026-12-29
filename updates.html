@@ -217,8 +217,10 @@
    .then(response=>{if(!response.ok)throw new Error('Register data unavailable');return response.json();})
    .then(data=>{
      if(data.schema_version!==1||!Array.isArray(data.entries)||!Array.isArray(data.status_definitions))throw new Error('Register format is not recognised');
-     entries=data.entries.filter(entry=>entry&&typeof entry.title==='string'&&statuses.length>=0);
-     statuses=data.status_definitions.filter(status=>status&&typeof status.id==='string'&&typeof status.label==='string'&&typeof status.description==='string');
+     statuses=data.status_definitions.filter(status=>status&&typeof status.id==='string'&&/^[a-z-]+$/.test(status.id)&&typeof status.label==='string'&&typeof status.description==='string');
+     if(!statuses.length)throw new Error('Register has no recognised statuses');
+     const knownStatuses=new Set(statuses.map(status=>status.id));
+     entries=data.entries.filter(entry=>entry&&typeof entry.id==='string'&&typeof entry.title==='string'&&typeof entry.submitted_on==='string'&&knownStatuses.has(entry.status)&&Boolean(safeGithubUrl(entry.discussion_url)));
      updated.dateTime=data.last_updated||'';
      updated.textContent=data.last_updated||'Not recorded';
      renderGuide();
