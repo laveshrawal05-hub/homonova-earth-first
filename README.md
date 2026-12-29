@@ -28,6 +28,7 @@ These are project drafts, not statutes or substitutes for applicable law.
 The project site is a static GitHub Pages website:
 - Homepage: [index.html](index.html)
 - Articles: [articles/](articles/)
+- Explore: [explore.html](explore.html) — source-linked research findings, an AI tutoring comparison and a clearly labelled rule-based drawing illustration.
 - AI review guide: [ai-review.html](ai-review.html)
 - Contribution guide: [contribute.html](contribute.html)
 - Project updates: [updates.html](updates.html) — a maintainer-updated record of selected changes and documented outcomes.
