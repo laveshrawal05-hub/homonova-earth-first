@@ -2026,3 +2026,12 @@ body.motion-running .cosmic-asteroid { animation-play-state: running !important;
 .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 800px) { .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .process-grid { grid-template-columns: 1fr; } }
+
+
+/* Accessibility refinements from the independent PR audit. */
+.contribute-hero .eyebrow { color: #bfe3c0; }
+.evidence-stats strong span { color: #315c48; }
+.evidence-stats small { color: #344c44; }
+.evidence-card > p { color: #3f584f; }
+.motion-toggle { top: 4px; right: auto; bottom: auto; left: 5%; }
+@media (max-width: 700px) { .motion-toggle { left: 2%; } }
