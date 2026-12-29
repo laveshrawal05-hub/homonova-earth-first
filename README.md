@@ -33,6 +33,7 @@ The project site is a static GitHub Pages website:
 - Homepage: [index.html](index.html)
 - Articles: [articles/](articles/)
 - Explore: [explore.html](explore.html) — source-linked research findings, an AI tutoring comparison and a clearly labelled rule-based drawing illustration.
+- Questions, criticism and working answers: [questions.html](questions.html) — a revisable explanation of AI capability, forecasts, human value, authority, risk and coexistence.
 - AI review guide: [ai-review.html](ai-review.html)
 - Contribution guide: [contribute.html](contribute.html)
 - Project updates: [updates.html](updates.html) — a maintainer-updated record of selected changes and documented outcomes.
