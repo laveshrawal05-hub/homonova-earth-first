@@ -67,11 +67,17 @@ Draft and review definitions, principles, scope, ethics and safeguards. Maintain
 
 ### Stage 2 — Understanding
 
-If the foundations are coherent, undertake desk-based review of credible public research on AI capabilities, human–AI interaction, collaboration, cognition, interfaces, embodiment, safety and governance. This stage does not authorise human-participant research, sensitive-data collection, prototype testing or deployment.
+Stage 2 may begin only after the Stage 1 foundations are published and internally consistent: the mission and working definition are clear; the scope, Charter and Ethics drafts state their status and boundaries; material high-severity scope and safety concerns have a recorded disposition; and public comments and independent critiques received have been considered in a published response. The project initiator records the decision and rationale after at least 30 days of public comment.
+
+Stage 2 consists of desk-based review of credible public research on AI capabilities, human–AI interaction, collaboration, cognition, interfaces, embodiment, safety and governance. It does not authorise human-participant research, sensitive-data collection, prototype testing or deployment.
+
+Stage 2 is complete only when a dated public synthesis identifies the sources reviewed, the strength and limits of the evidence, major disagreements, unresolved questions and research gaps. HomoNova should invite at least one external critical review of that synthesis; this is not formal peer review or institutional approval.
 
 ### Stage 3 — Future possibilities
 
-Long-term possibilities may be discussed as hypotheses at any stage, provided they are clearly labelled as speculative. Moving to this roadmap stage would not authorise practical development, experimentation, recruitment, data collection or deployment. Any such proposal would require a separate written scope amendment, public rationale, relevant legal assessment, independent technical and ethics review, suitable institutional oversight and specific approval before any activity begins.
+Long-term possibilities may be discussed as hypotheses at any stage, provided they are clearly labelled as speculative. Stage 3 is a discussion and planning designation only. It would require a published Stage 2 synthesis, an external critical review or a clear record of attempts to obtain one, a response to material public comments, and a written decision with rationale after at least 30 days of public comment.
+
+Moving to Stage 3 would not authorise practical development, experimentation, recruitment, data collection or deployment. Any such proposal would require a separate written scope amendment, public rationale, relevant legal assessment, independent technical and ethics review, suitable institutional oversight and specific approval before any activity begins.
 
 A stage change must be recorded publicly with its evidence and rationale by the project initiator after public comment. A stage change is a planning decision only; it is not a safety approval or permission to begin an activity.
 

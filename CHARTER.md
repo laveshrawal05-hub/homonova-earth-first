@@ -79,6 +79,15 @@ HomoNova must not imply that it has funding, staff, partners, approvals, facilit
 
 The current proposed scope is defined in [HomoNova Scope v1.0](SCOPE.md). No separate programme, department, tool or platform may be presented as active unless a written scope amendment demonstrates its direct connection to Human–AI Co-evolution and is reviewed before publication.
 
+### Disposition of protections and provisions in archived Charter draft 0.3
+
+- **No human experiments and the children rule:** retained and made explicit in the current Scope, Charter and Ethics drafts.
+- **Non-retaliation:** retained and expanded to protect people who refuse, withdraw or raise concerns.
+- **Automatic pause:** retained and strengthened. A concern triggers a pause, and the founder cannot override it; if no independent contact is available, the affected activity remains paused.
+- **Six-month review:** retained. This Charter and the Ethics safeguards are proposed to be reviewed at least every six months, as well as before any material scope change or activity proposal.
+- **Project-name-under-review note:** not carried forward. “HomoNova” remains the current working project name; this does not claim that the name is legally cleared or trademark-protected.
+- **Earth-first fieldwork and community/partner procedures:** not carried forward as active programmes or permissions. They belong to the superseded Earth-first direction and cannot authorise activity under the current Human–AI Co-evolution scope.
+
 Any proposed amendment must be versioned, dated, explained and open to public comment for at least 30 days before a decision is recorded. The founder currently records project decisions, but may not act alone to remove or weaken the baseline protections in this charter, including non-coercion, the current boundary on direct involvement of children, non-retaliation and the non-overridable pause rule. Such protections cannot be waived by a founder's private decision or by a change in website wording.
 
-This is a self-imposed project commitment. It has no external enforcement mechanism at this stage and does not replace formal legal or institutional protections. The draft must be reviewed alongside [Human–AI Ethics & Safeguards](HUMAN-AI-ETHICS.md). It remains NOT ADOPTED until an explicit recorded adoption decision is made.
+This is a self-imposed project commitment. It has no external enforcement mechanism at this stage and does not replace formal legal or institutional protections. This Charter is proposed for review at least every six months and before a material scope change or any activity proposal. It must be reviewed alongside [Human–AI Ethics & Safeguards](HUMAN-AI-ETHICS.md). It remains NOT ADOPTED until an explicit recorded adoption decision is made.

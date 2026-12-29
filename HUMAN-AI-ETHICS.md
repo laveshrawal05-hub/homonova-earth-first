@@ -92,4 +92,4 @@ The present project has no independent complaints officer or confidential report
 
 Proposed changes to these safeguards must be versioned, dated, explained and open to public comment for at least 30 days before a decision is recorded. The founder currently administers the project but may not act alone to remove or weaken the baseline protections on coercion, children, non-retaliation or non-overridable safety pauses. Until an appropriate independent governance arrangement exists, no proposal to weaken those safeguards may take effect.
 
-These are self-imposed project commitments, not an external enforcement mechanism or a substitute for legal rights. Review this document when the scope changes, before any proposal involving people or sensitive data, and at least annually if the project becomes active.
+These are self-imposed project commitments, not an external enforcement mechanism or a substitute for legal rights. Review this document at least every six months, when the scope changes, and before any proposal involving people or sensitive data.
