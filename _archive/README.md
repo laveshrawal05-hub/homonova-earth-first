@@ -13,4 +13,4 @@ HomoNova focuses on **Human–AI Co-evolution**: coexistence, mutual development
 
 These documents are historical project material, not current commitments, approved programmes, active research, partnerships or claims of completed work. They may be reconsidered only if a future scope review establishes a direct and useful connection to the core mission.
 
-The archived copies are retained unchanged to preserve their original context. The live website and governing documents will be separately revised to reflect the single current mission. The existing draft charter remains unadopted and must not be treated as current law.
+The archived concept pages and prior governance drafts are retained unchanged to preserve their original context. The public website has been refocused on the single current mission. The earlier Charter draft 0.3, Fieldwork and Ethics draft 0.3, and original AI review page are also preserved here. The replacement Charter 1.0 and Human–AI Ethics & Safeguards 1.0 remain proposed drafts and are not adopted.
