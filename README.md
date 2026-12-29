@@ -30,6 +30,8 @@ The project site is a static GitHub Pages website:
 - Articles: [articles/](articles/)
 - AI review guide: [ai-review.html](ai-review.html)
 - Contribution guide: [contribute.html](contribute.html)
+- Project updates: [updates.html](updates.html) — a maintainer-updated record of selected changes and documented outcomes.
+- Plain-text project brief: [llms.txt](llms.txt) — a concise summary of the mission, current scope and public links.
 - Styles: [assets/styles.css](assets/styles.css)
 
 Site URL: https://laveshrawal05-hub.github.io/homonova-earth-first/
@@ -40,7 +42,7 @@ Earlier concepts—including Earth restoration as a standalone programme, the Gl
 
 ## Community and contributions
 
-Public discussion takes place through [GitHub Discussions](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions). Posts and replies are public and require a GitHub account. Do not share sensitive personal information there.
+Public discussion takes place through [GitHub Discussions](https://github.com/laveshrawal05-hub/homonova-earth-first/discussions). Posts and replies are public and require a GitHub account. Do not share sensitive personal information there. Selected project changes and documented outcomes are recorded in the [Project Updates log](updates.html). That log is maintained manually; it is not an automated contribution tracker or a response-time commitment.
 
 For proposed site changes, open an issue or submit a pull request. AI-generated reviews must be attributed to the model and date, and must not be described as independent peer review or scientific consensus.
 

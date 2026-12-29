@@ -2035,3 +2035,191 @@ body.motion-running .cosmic-asteroid { animation-play-state: running !important;
 .evidence-card > p { color: #3f584f; }
 .motion-toggle { top: 4px; right: auto; bottom: auto; left: 5%; }
 @media (max-width: 700px) { .motion-toggle { left: 2%; } }
+
+
+/* Community and contribution pathway — December 2026. */
+.site-nav { gap: clamp(12px, 1.2vw, 16px); font-size: 11px; }
+.site-nav a { white-space: nowrap; }
+.site-nav .nav-cta { padding: 10px 13px; }
+
+.hero-update-link {
+  display: inline-flex;
+  margin: 17px 0 0 7px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(190,229,202,.42);
+  color: #c6e5d0;
+  font-size: 11px;
+  font-weight: 700;
+}
+.hero-update-link:hover { color: #fff; }
+
+.community-section {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 85% 15%, rgba(51,112,100,.3), transparent 42%), #071b22;
+  color: #fff;
+}
+.community-panel {
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  gap: 42px;
+  align-items: center;
+  padding: clamp(28px, 4.5vw, 58px);
+  border: 1px solid rgba(183,222,202,.2);
+  border-radius: 22px;
+  background: linear-gradient(120deg, rgba(17,57,58,.88), rgba(9,35,43,.92));
+  box-shadow: 0 22px 70px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.035);
+}
+.community-panel h2 {
+  max-width: 690px;
+  margin: 0 0 18px;
+  font-size: clamp(34px, 4.3vw, 55px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+.community-panel h2 em { color: #b9e2ad; }
+.community-panel p:not(.eyebrow) {
+  max-width: 650px;
+  margin-bottom: 0;
+  color: #c3d5ce;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.community-panel-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.community-panel-actions .button { min-width: 215px; }
+.community-panel-actions .community-note {
+  max-width: 360px;
+  margin-top: 5px;
+  color: #a9c0b9 !important;
+  font-size: 11px !important;
+}
+
+.contribution-route-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.contribution-route-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100%;
+}
+.contribution-route-card .route-kicker {
+  margin-bottom: 12px;
+  color: #4d8068;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.contribution-route-card h2 { min-height: 2.1em; }
+.contribution-route-card p { flex: 1; }
+.contribution-route-card .button {
+  margin: 12px 0 14px;
+  padding: 11px 16px;
+  border: 0;
+  cursor: pointer;
+}
+.route-link {
+  color: #477c60;
+  font-size: 11px;
+  font-weight: 800;
+}
+.contribution-template-card,
+.contribution-tracking-card,
+.contribution-privacy-card,
+.contribution-status-card,
+.update-process-card,
+.update-sources-card { margin-top: 26px; }
+.contribution-template-card { margin-bottom: 30px; }
+.contribution-template-card .idea-template {
+  min-height: 220px;
+  font: 500 12px/1.8 var(--sans);
+}
+.template-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 12px;
+}
+.template-action-row p { margin: 0; }
+.template-action-row .button,
+.contribution-tracking-card > .button { border: 0; cursor: pointer; }
+.contribution-detail-heading { margin-top: 54px; }
+.update-maintenance-note {
+  margin: 24px 0 18px;
+  padding: 15px 17px;
+  border-left: 3px solid #8dbf91;
+  border-radius: 0 9px 9px 0;
+  background: #eff5ec;
+  color: #465f54 !important;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.update-record-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.update-record-top .eyebrow { margin: 0; }
+.update-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid #b8d9bd;
+  border-radius: 99px;
+  background: #eef7ed;
+  color: #356b4b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.update-record h2 { line-height: 1.2; }
+.update-record .review-list { margin-bottom: 20px; }
+.update-commit {
+  margin: 12px 0 0;
+  color: #61746c;
+  font-size: 11px;
+}
+.update-commit code {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #edf2ed;
+  color: #305744;
+}
+.update-scope-card { align-self: start; }
+.update-scope-card .button { margin-top: 10px; border: 0; }
+.update-process-card { margin-top: 30px; }
+.update-process-card .contribute-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px; }
+.update-process-card .contribute-step { grid-template-columns: 35px minmax(0, 1fr); }
+.update-process-card .contribute-step p { font-size: 12px; }
+.update-sources-card .hero-actions { flex-wrap: wrap; }
+.update-sources-card .button-ghost {
+  border-color: #c5d6ca;
+  color: #426653;
+}
+.update-sources-card .button-ghost:hover { border-color: #679b7c; }
+
+@media (max-width: 900px) {
+  .community-panel { grid-template-columns: 1fr; gap: 28px; }
+  .contribution-route-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .community-panel { padding: 25px 21px; border-radius: 16px; }
+  .community-panel h2 { font-size: clamp(33px, 9vw, 44px); }
+  .contribution-route-grid { grid-template-columns: 1fr; }
+  .contribution-route-card h2 { min-height: 0; }
+  .template-action-row { align-items: flex-start; flex-direction: column; }
+  .template-action-row .button { width: 100%; }
+  .update-process-card .contribute-steps { grid-template-columns: 1fr; }
+  .update-record-top { align-items: flex-start; flex-direction: column; }
+}

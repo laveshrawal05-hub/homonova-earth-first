@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const BASE = 'http://127.0.0.1:4173';
-const ROUTES = ['/', '/play.html', '/brain.html', '/arena.html', '/ai-review.html', '/contribute.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
+const ROUTES = ['/', '/play.html', '/brain.html', '/arena.html', '/ai-review.html', '/contribute.html', '/updates.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
 const errors = [];
 
 async function waitForServer() {
@@ -105,7 +105,7 @@ async function checkNoHorizontalOverflow(page, route) {
       await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
       assert(await page.locator('.site-header .brand').isVisible(), route + ' missing shared HomoNova header');
       const navLabels = await page.locator('#site-nav a').evaluateAll(links => links.map(link => link.textContent.trim()));
-      assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Play', 'AI Review', 'Contribute', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
+      assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Play', 'AI Review', 'Contribute', 'Updates', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
       assert(await page.locator('#site-nav').evaluate(el => getComputedStyle(el).display === 'flex'), route + ' desktop navigation is hidden');
       const fontFamilies = await page.locator('h1').first().evaluate(el => getComputedStyle(el).fontFamily);
       assert(fontFamilies.includes('Manrope'), route + ' heading font drifted: ' + fontFamilies);
@@ -128,6 +128,7 @@ async function checkNoHorizontalOverflow(page, route) {
       assert(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open')), route + ' mobile menu did not open');
       assert(await page.locator('#site-nav a[href*="play.html"]').isVisible(), route + ' mobile Play tab is missing');
       assert(await page.locator('#site-nav a[href*="ai-review.html"]').isVisible(), route + ' mobile AI Review tab is missing');
+      assert(await page.locator('#site-nav a[href*="updates.html"]').isVisible(), route + ' mobile Updates tab is missing');
       await page.keyboard.press('Escape');
       assert(!(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open'))), route + ' Escape did not close mobile menu');
     }
@@ -172,6 +173,26 @@ async function checkNoHorizontalOverflow(page, route) {
     await page.locator('[data-brain-map]').focus();
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Enter');
+
+    // Contribution routes load focused templates and lead into public discussions.
+    await page.goto(BASE + '/contribute.html', { waitUntil: 'domcontentloaded' });
+    assert(await page.locator('[data-template-choice]').count() === 3, 'contribution page should expose three clear entry paths');
+    await page.locator('[data-template-choice="idea"]').click();
+    assert((await page.locator('#idea-template').inputValue()).includes('Contribution type: New idea'), 'idea template did not load');
+    assert((await page.locator('#copy-status').textContent()).toLowerCase().includes('template'), 'idea template copy feedback is missing');
+    await page.locator('[data-template-choice="challenge"]').click();
+    assert((await page.locator('#idea-template').inputValue()).includes('Challenge an assumption'), 'critique template did not load');
+    await page.locator('[data-template-choice="improve"]').click();
+    assert((await page.locator('#idea-template').inputValue()).includes('Improve a project document'), 'document-improvement template did not load');
+    assert(await page.locator('a[href*="/discussions/new/choose"]').count() === 3, 'each contribution path should link to GitHub Discussions');
+
+    // The public project log distinguishes a shipped website change from research approval.
+    await page.goto(BASE + '/updates.html', { waitUntil: 'domcontentloaded' });
+    assert(await page.locator('.update-record').count() === 1, 'project updates page should show the current documented site update');
+    assert((await page.locator('.update-status').textContent()).includes('Merged & deployed'), 'project update deployment status is missing');
+    assert(await page.locator('a[href*="/pull/9"]').count() >= 1, 'project update should link to its source pull request');
+    assert((await page.locator('body').textContent()).includes('not an automated ticket tracker'), 'project log should explain its manual maintenance boundary');
+    assert(await page.locator('a[href="llms.txt"]').count() === 1, 'project updates should link to the plain-text project brief');
 
     // Full brain page reuses the same shared component and supports reduced-motion defaults.
     await page.emulateMedia({ reducedMotion: 'reduce' });
