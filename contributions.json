@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-12-29",
+  "maintenance": "Maintainer-updated static register. A contribution is included only when a public GitHub Discussion source exists. No automatic synchronisation or response-time promise.",
+  "attribution": "Contributor identity is published only when the contributor explicitly chooses public-name or GitHub-handle credit. Use credit_preference none for no public attribution; never infer or publish identity from a GitHub username without that opt-in.",
+  "status_definitions": [
+    {
+      "id": "submitted",
+      "label": "Submitted",
+      "description": "Received through a public discussion. Not yet assessed."
+    },
+    {
+      "id": "in-discussion",
+      "label": "In discussion",
+      "description": "Questions, evidence and counterarguments are being explored."
+    },
+    {
+      "id": "under-review",
+      "label": "Under review",
+      "description": "A maintainer is checking relevance, evidence, risks and Stage 1 scope."
+    },
+    {
+      "id": "incorporated",
+      "label": "Incorporated",
+      "description": "A documented project or website change has been made and linked."
+    },
+    {
+      "id": "deferred",
+      "label": "Deferred",
+      "description": "Kept for possible later consideration, with the reason recorded."
+    },
+    {
+      "id": "not-adopted",
+      "label": "Not adopted",
+      "description": "Not included in the current direction; the reason is recorded."
+    }
+  ],
+  "entries": []
+}

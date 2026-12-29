@@ -193,6 +193,45 @@ async function checkNoHorizontalOverflow(page, route) {
     assert(await page.locator('a[href*="/pull/9"]').count() >= 1, 'project update should link to its source pull request');
     assert((await page.locator('body').textContent()).includes('not an automated ticket tracker'), 'project log should explain its manual maintenance boundary');
     assert(await page.locator('a[href="llms.txt"]').count() === 1, 'project updates should link to the plain-text project brief');
+    await page.waitForFunction(() => document.querySelector('#contribution-list')?.getAttribute('aria-busy') === 'false');
+    assert(await page.locator('.contribution-register-empty').count() === 1, 'empty contribution register should clearly state that no entries exist');
+    assert((await page.locator('.contribution-register-empty').textContent()).includes('No public community submissions'), 'empty register should not fabricate contribution records');
+    assert(await page.locator('#contribution-status-guide .status-guide-item').count() === 6, 'all six contribution statuses should be explained');
+    assert(await page.locator('#contribution-filter-wrap').isHidden(), 'status filter should remain hidden until there are actual entries');
+
+    // Mock records verify filters, opt-in credit visibility and safe text rendering.
+    await page.route('**/contributions.json', route => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        schema_version: 1,
+        last_updated: '2026-12-29',
+        status_definitions: [
+          {id:'submitted',label:'Submitted',description:'Received.'},
+          {id:'in-discussion',label:'In discussion',description:'Discussed.'},
+          {id:'under-review',label:'Under review',description:'Reviewed.'},
+          {id:'incorporated',label:'Incorporated',description:'Documented.'},
+          {id:'deferred',label:'Deferred',description:'Later.'},
+          {id:'not-adopted',label:'Not adopted',description:'Not included.'}
+        ],
+        entries: [
+          {id:'TEST-001',title:'Fixture under review',submitted_on:'2026-12-29',status:'under-review',summary:'Safe text <img src=x onerror=alert(1)>',discussion_url:'https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/1',credit_preference:'public-name',contributor_credit:'Opt-in contributor',outcome:'Awaiting review',change_url:''},
+          {id:'TEST-002',title:'Fixture incorporated',submitted_on:'2026-12-29',status:'incorporated',summary:'Documentation change only.',discussion_url:'https://github.com/laveshrawal05-hub/homonova-earth-first/discussions/2',credit_preference:'none',contributor_credit:'Must not be shown',outcome:'Clarification added.',change_url:'https://github.com/laveshrawal05-hub/homonova-earth-first/pull/10'}
+        ]
+      })
+    }));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('#contribution-list')?.getAttribute('aria-busy') === 'false');
+    assert(await page.locator('.contribution-register-item').count() === 2, 'fixture register entries did not render');
+    assert(await page.locator('.contribution-credit').count() === 1, 'public attribution must be opt-in');
+    assert((await page.locator('.contribution-credit').first().textContent()).includes('Opt-in contributor'), 'opt-in credit label did not render');
+    assert(await page.locator('.contribution-summary img').count() === 0, 'register data must be rendered as text, not executable HTML');
+    await page.locator('#contribution-status-filter').selectOption('incorporated');
+    assert(await page.locator('.contribution-register-item').count() === 1, 'status filter did not narrow the register');
+    assert((await page.locator('.contribution-register-item h3').textContent()).includes('Fixture incorporated'), 'status filter returned the wrong entry');
+    assert(await page.locator('.contribution-credit').count() === 0, 'non-opt-in credit must not be displayed');
+    await page.unroute('**/contributions.json');
+
 
     // Full brain page reuses the same shared component and supports reduced-motion defaults.
     await page.emulateMedia({ reducedMotion: 'reduce' });
