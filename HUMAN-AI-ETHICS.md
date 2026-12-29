@@ -1,69 +1,95 @@
 # Human–AI Ethics & Safeguards
 
-**Draft 1.0 — proposed 29 December 2026. NOT ADOPTED.**
-This project policy draft does not replace applicable law, professional standards, institutional review or regulatory approval.
+**Draft 1.1 — proposed 29 December 2026. NOT ADOPTED.**  
+This proposed project policy does not replace applicable law, professional standards, institutional review or regulatory approval. Publication or merge does not by itself adopt it or authorise activity.
 
-## 1. Purpose
+## 1. Purpose and present status
 
-This document sets proposed safeguards for HomoNova's current Human–AI Co-evolution scope. It applies to project writing, research review, concept development, software, public discussion and any future activity proposed under the HomoNova name.
+These safeguards apply to HomoNova project writing, research review, website and editorial development, public discussion and any activity later proposed under the HomoNova name.
 
-## 2. No human experimentation in the current scope
+HomoNova is currently at Stage 1 — Foundations. Work is limited to drafting definitions and safeguards, maintaining the informational website and receiving public discussion. This document does not authorise experiments, participant recruitment, sensitive-data collection, prototype development or deployment.
+
+## 2. No human experimentation or direct participant research in the current scope
 
 The current project does not conduct or authorise:
 - clinical or medical research or treatment;
 - bodily, neurological or psychological intervention or experimentation;
 - implants, invasive brain–computer interfaces or experimental neural stimulation;
 - human–AI integration trials or experiments;
-- recruitment of people, including children, as research subjects.
+- recruitment or direct involvement of people as research participants, including children;
+- interviews, surveys or usability testing conducted as human-participant research.
 
-A public discussion, survey, interview or usability test must not be treated as automatically exempt from review. Any future activity involving human participants or identifiable personal information requires a separate written protocol, legal assessment, appropriate independent ethics review and required institutional or regulatory approvals before recruitment or data collection. This draft itself grants no permission.
+The project will not recruit children or directly involve them in research, testing, interviews, surveys, data collection or other project activities under the current scope. Passive access to public website material is not direct involvement. Any future proposal involving children would require a separate scope amendment, child-safeguarding expertise, applicable legal assessment, independent expert and ethics review, appropriate guardian permission where required, and the child's age-appropriate assent. This draft grants no permission for such activity.
 
-## 3. Consent, autonomy and withdrawal
+## 3. Public discussion and the research-data boundary
 
-No one should be coerced, manipulated, deceived or penalised for refusing or withdrawing from a project activity. Consent, where relevant in a future approved activity, must be informed, specific, freely given, understandable and revocable within clearly explained limits. A person's refusal must not affect access to unrelated services, rights or opportunities.
+Ordinary public comments, questions and criticism on GitHub Discussions are public discussion, not automatically research data. They must not be described as a consent process or as recruitment.
 
-## 4. Present AI capabilities and uncertainty
+If HomoNova later systematically collects, codes, analyses or publishes public contributions for a research purpose, that becomes a separate proposal. It requires a written protocol, privacy and data assessment, applicable legal review and appropriate independent ethics review before the collection or analysis begins. Public availability does not remove privacy, consent or research-ethics responsibilities.
 
-Do not claim that current AI systems are conscious, sentient, possess subjective experience or have independent agency unless strong, relevant evidence supports the claim. Equally, do not pretend that unresolved questions about future AI systems have already been settled. Clearly separate observable capability, system design, philosophical interpretation and speculation.
+## 4. Consent, autonomy and withdrawal
 
-An AI-generated statement is not an independent review, verified fact, institutional endorsement or binding decision. Human authors remain responsible for what they publish under the project name.
+No one should be coerced, manipulated, deceived or penalised for refusing or withdrawing from a future project activity. Consent, where relevant in an independently reviewed and authorised future activity, must be informed, specific, freely given, understandable and revocable within clearly explained limits. A person's refusal must not affect access to unrelated services, rights or opportunities.
 
-## 5. Human responsibility and oversight
+## 5. Present-day AI influence and human autonomy
 
-A named human or accountable institution remains responsible for project decisions, publication, security and any future activity. AI tools may assist analysis, drafting or organisation but must not be treated as an unquestionable authority or the sole decision-maker in consequential matters.
+Risks to autonomy can arise from ordinary AI use today and do not require an experiment. Project materials and any future HomoNova tools should address:
+- **Manipulation:** avoid deceptive, coercive or undisclosed persuasion, dark patterns and pressure to accept an AI-generated recommendation.
+- **Deceptive human-likeness:** do not disguise an AI system as a human or obscure its material limitations, operator or purpose.
+- **Emotional dependency:** do not use simulated intimacy, exclusivity, claims of personal need or claims of human-like feelings to pressure, retain or steer a person's choices. Do not present an AI as having feelings or a relationship in order to influence a decision.
+- **Loss of skills and agency:** support independent judgement, critical thinking and retention of relevant human skills; do not encourage people to surrender consequential decisions without understanding.
+- **Operator power:** be transparent, where material, about who operates or controls a system, the incentives and data practices that shape it, and the ways a person can question, refuse or leave an interaction.
 
-Any future high-impact or safety-critical use requires domain expertise, documented testing, clear limitations, monitoring, a route to challenge outcomes and a responsible human authority.
+These safeguards do not claim to settle questions about AI subjective experience. They require honest representation of what is known, what is uncertain and what the system is designed to do.
 
-## 6. Privacy and data minimisation
+## 6. Present AI capabilities, operational autonomy and uncertainty
 
-Collect no personal data unless it is necessary for a defined and approved purpose. Do not publish private conversations, identifying details, sensitive personal data or confidential information without a lawful basis and appropriate permission. Public GitHub Discussions are public and are not a secure or confidential reporting route. Do not invite people to share sensitive details there.
+Do not claim that current AI systems are conscious, sentient or possess subjective experience unless strong, relevant evidence supports the claim. Do not present unresolved questions about future AI systems as already settled.
 
-## 7. Security and misuse prevention
+An AI-enabled system may have operational autonomy: it may carry out multi-step tasks or actions with varying levels of supervision. Operational autonomy is distinct from moral agency and the capacity to give informed consent. A system's ability to act does not transfer responsibility away from the humans or institutions that design, deploy, configure or control it.
 
-Document foreseeable misuse and security risks before releasing tools or systems. Use least-privilege access, protect credentials and avoid publishing information that enables harm, surveillance, coercion or unauthorised access. Do not imply that a prototype is secure or safe without testing and review.
+Clearly separate observable capability, system design, philosophical interpretation and speculation. An AI-generated statement is not an independent review, verified fact, institutional endorsement or binding decision. Human authors remain responsible for what they publish under the project name.
 
-## 8. Fairness, accessibility and pluralism
+## 7. Privacy, data minimisation and website notice
 
-Design discussions and any future tools to be accessible where practical. Examine whether design choices exclude or disadvantage groups. Do not force one worldview, identity, culture or model of human–AI interaction on participants. Disagreement and dissent must be possible without retaliation.
+Collect no personal data unless it is necessary for a defined and separately approved purpose. Do not publish private conversations, identifying details, sensitive personal data or confidential information without a lawful basis and appropriate permission.
 
-## 9. Future research involving bodies, minds or integration
+The informational website loads web fonts from Google Fonts. The homepage stores a visitor's motion preference in that browser's local storage when the visitor chooses a setting. Public GitHub Discussions posts and replies are visible to the public and are subject to GitHub's own services and policies. The current project does not offer a secure or confidential complaints channel. Do not send sensitive personal information through public discussions, the public project email or LinkedIn.
 
-Any proposal involving medical care, neural systems, bodily modification, cognitive influence, psychological effects or human–AI integration falls outside current authorisation. Before such a proposal could be considered, it would require:
-- a separate scope amendment and public rationale;
-- independent technical, medical and ethics expertise as relevant;
+Any future collection or processing of identifiable or sensitive information requires a separate data-purpose statement, minimisation plan, retention and deletion rules, security controls, legal assessment and appropriate independent review before it begins.
+
+## 8. Security, accessibility and misuse prevention
+
+Document foreseeable misuse and security risks before releasing any tool or system. Use least-privilege access, protect credentials and avoid publishing information that enables harm, surveillance, coercion or unauthorised access. Do not imply that a prototype is secure or safe without testing and review.
+
+Design public materials and any future tools to be accessible where practical. Examine whether design choices exclude or disadvantage groups. Respect pluralism; do not force one worldview, identity, culture or model of human–AI interaction on people. Disagreement and dissent must be possible without retaliation.
+
+## 9. Review sequence for future proposals
+
+A written proposal may be received and reviewed as a proposal. That review is not permission to conduct the activity. Before any recruitment, participant contact for research, data collection, testing, intervention, prototype trial or deployment begins, the project must have:
+- a separate written scope amendment and public rationale;
+- relevant independent technical, medical, child-safeguarding or other domain expertise;
 - legal and regulatory assessment in every relevant jurisdiction;
-- appropriate institutional oversight and insurance/liability arrangements;
-- accessible, informed and voluntary consent, with protection from coercion;
+- appropriate institutional oversight and insurance/liability arrangements where applicable;
+- an approved protocol, meaningful risk assessment and proportionate alternatives analysis;
+- informed and voluntary consent where applicable, with clear withdrawal routes;
 - privacy, data governance, security and adverse-event procedures;
-- clear stop criteria and independent routes to pause or withdraw;
-- evidence that the proposal is proportionate and that less risky alternatives were considered.
+- an independent contact, private reporting route and clear stop criteria.
 
-No founder, contributor or AI system can waive these requirements.
+No founder, contributor or AI system may waive these prerequisites. This draft does not authorise any such activity.
 
-## 10. Concerns and complaints
+## 10. Concerns, non-retaliation and automatic pause
 
-The present project has no independent complaints officer or confidential reporting service. Public contact channels must be described honestly. Before future participant-facing activity begins, an independent contact and private reporting route must be established with clear procedures for responding to concerns and protecting people from retaliation.
+No person acting for HomoNova may penalise, threaten, exclude, intimidate or expose someone for refusing, withdrawing or raising a concern. The identity and private details of a person raising a concern must not be published without their permission. The project cannot guarantee how people outside it may behave, and this limitation must be made clear.
 
-## 11. Review
+Any concern about safety, harm, consent, rights or retaliation triggers an immediate pause of the affected activity, whether or not the person raising the concern is represented by others. **The founder cannot override, dismiss or unilaterally lift that pause.**
 
-Review this document whenever the project scope changes, before any proposed activity involving people or sensitive data, and at least annually if the project becomes active. All revisions should be dated, versioned and open to appropriate critique.
+An affected activity may restart only after a designated independent contact has reviewed the concern, documented the reasons and safeguards for restarting, and confirmed that required permissions and consent remain in place. If no independent contact is in post, the activity remains paused. No future participant-facing activity may begin until an appropriate private reporting route and independent contact have been established.
+
+The present project has no independent complaints officer or confidential reporting service. Public email, LinkedIn and GitHub Discussions must not be described as confidential or independent complaints channels.
+
+## 11. Amendments and review
+
+Proposed changes to these safeguards must be versioned, dated, explained and open to public comment for at least 30 days before a decision is recorded. The founder currently administers the project but may not act alone to remove or weaken the baseline protections on coercion, children, non-retaliation or non-overridable safety pauses. Until an appropriate independent governance arrangement exists, no proposal to weaken those safeguards may take effect.
+
+These are self-imposed project commitments, not an external enforcement mechanism or a substitute for legal rights. Review this document when the scope changes, before any proposal involving people or sensitive data, and at least annually if the project becomes active.

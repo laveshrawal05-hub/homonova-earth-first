@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b22">
+<meta name="google-site-verification" content="MXWiNi_1GhVGEABpNyP9FInI07ySkHZUZin1f6ty5WI" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -45,10 +46,9 @@
 </div>
 <div class="hero-note"><span class="status-dot"></span> A long-term vision, not a claim that future integration is currently possible.</div>
 </div>
-<div class="hero-art" aria-label="Abstract illustration of two paths meeting around a shared centre">
+<div class="hero-art" role="img" aria-label="Abstract illustration of two paths meeting around a shared centre">
 <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
 <div class="planet" role="img" aria-label="A symbolic luminous sphere representing a shared future">
-<div class="earth-map-track" aria-hidden="true"><img src="assets/earth-map.svg?v=natural-earth-110m-20261229-audit-fix" alt="" draggable="false"><img src="assets/earth-map.svg?v=natural-earth-110m-20261229-audit-fix" alt="" draggable="false"></div>
 <span class="globe-grid" aria-hidden="true"></span><span class="planet-glow" aria-hidden="true"></span>
 </div>
 <span class="orbit-point point-one"></span><span class="orbit-point point-two"></span><span class="orbit-point point-three"></span>
@@ -56,7 +56,7 @@
 <div class="orbit-label orbit-label-top"><span>01</span> HUMAN AUTONOMY</div>
 <div class="orbit-label orbit-label-bottom"><span>02</span> SHARED INTELLIGENCE</div>
 <div class="art-caption"><span class="caption-line"></span><span>COEXISTENCE · CHOICE · CO-EVOLUTION</span></div>
-<button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true">Pause motion</button>
+<button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Play motion</button>
 </div>
 </div>
 <div class="hero-bottom container"><span>COEXIST</span><span class="hero-bottom-line"></span><span>UNDERSTAND</span><span class="hero-bottom-line"></span><span>COLLABORATE</span><span class="hero-bottom-line"></span><span>EVOLVE</span></div>
@@ -65,7 +65,7 @@
 <section class="intro section-pad"><div class="container intro-grid">
 <p class="eyebrow">THE CENTRAL IDEA</p>
 <div><h2>Different forms of intelligence can explore a future of <em>mutual development.</em></h2>
-<p class="body-large">HomoNova is a long-term vision and research initiative exploring the coexistence and co-evolution of humans and artificial intelligence. Its purpose is to advance mutual understanding, shared intelligence and new forms of collaboration, while protecting autonomy, rights, diversity and the freedom of every participant to choose their own future.</p></div>
+<p class="body-large">HomoNova is a long-term vision and research initiative exploring the coexistence and co-evolution of humans and artificial intelligence. Its purpose is to advance mutual understanding, shared intelligence and new forms of collaboration, while protecting autonomy, rights, diversity and the freedom of every participant to choose their own future.</p><p class="process-footnote"><strong>Working definition:</strong> Human–AI co-evolution is reciprocal change over time: people shape AI through design, training, governance and use, while AI systems and their deployment in turn influence human knowledge, behaviour, skills and institutions. It is not biological evolution, is not automatically beneficial, and is not the same as integration. The mission’s language about choice refers to people today; it does not assume that current AI systems can independently consent.</p></div>
 </div></section>
 
 <section id="mission" class="mission-section section-pad"><div class="container">
@@ -80,7 +80,7 @@
 <section class="evidence-section section-pad"><div class="container evidence-grid">
 <div class="evidence-copy"><p class="eyebrow">A NECESSARY DISTINCTION</p><h2>HomoNova is not simply <em>a humanoid robot.</em></h2>
 <p>A robot is a physical platform: structure, sensors, actuators and control systems. AI is a computational system that may operate through many interfaces, with or without a physical body. They are related, but they are not interchangeable.</p></div>
-<div class="evidence-card"><div class="evidence-topline"><span class="evidence-pulse"></span> SCOPE BOUNDARY</div><div class="evidence-stats"><div><strong>01</strong><small>core mission</small></div><div><strong>0</strong><small>approved integration trials</small></div><div><strong>∞</strong><small>open questions</small></div></div><p>HomoNova currently has no laboratory, funded research programme or demonstrated human–AI integration technology.</p></div>
+<div class="evidence-card"><div class="evidence-topline"><span class="evidence-pulse"></span> SCOPE BOUNDARY</div><div class="evidence-stats"><div><strong>01</strong><small>core mission</small></div><div><strong>Stage 1</strong><small>foundations</small></div><div><strong>None</strong><small>human experiments authorised</small></div></div><p>HomoNova currently has no laboratory, funded research programme or demonstrated human–AI integration technology.</p></div>
 </div></section>
 
 <section id="vision" class="vision-section section-pad"><div class="container vision-grid">
@@ -109,7 +109,7 @@
 <div class="process-step"><span>01</span><h3>Foundations</h3><p>Define terms, principles, scope, rights, responsibilities and boundaries.</p></div>
 <div class="process-step"><span>02</span><h3>Understanding</h3><p>Study current AI, human–AI collaboration, cognition, interfaces and known limitations.</p></div>
 <div class="process-step"><span>03</span><h3>Future possibilities</h3><p>Examine long-term options only where evidence, feasibility, consent and safety justify doing so.</p></div>
-</div><div class="process-footnote">No human experimentation, clinical activity, neurological intervention or human–AI integration trial is part of the current project scope.</div>
+</div><div class="process-footnote">No human experimentation, clinical activity, neurological intervention or human–AI integration trial is authorised by the current proposed scope.</div><div class="process-footnote"><strong>Now: Stage 1 — Foundations.</strong> Current work is limited to drafting definitions and safeguards, maintaining this informational website and receiving public discussion. No participant recruitment, sensitive-data collection, prototype development or deployment is authorised.</div>
 </div></section>
 
 <section id="articles" class="articles-section section-pad"><div class="container">
@@ -133,13 +133,14 @@
 </div></section>
 
 <section id="principles" class="mission-section section-pad"><div class="container">
-<div class="section-heading"><div><p class="eyebrow">07 / FOUNDATIONAL PRINCIPLES</p><h2>Principles before power.</h2></div><p class="section-side-note">These are proposed commitments for the project. The draft charter is not yet adopted.</p></div>
+<div class="section-heading"><div><p class="eyebrow">07 / FOUNDATIONAL PRINCIPLES</p><h2>Principles before power.</h2></div><p class="section-side-note">These are proposed commitments for the project. The proposed Scope v1.0, Charter v1.1 and Ethics v1.1 remain drafts and are not formally adopted.</p></div>
 <div class="research-list">
-<div class="research-row"><span class="research-number">01</span><div><h3>Coexistence, not domination</h3><p>No participant or system should be treated as a tool for another's unchecked power.</p></div></div>
-<div class="research-row"><span class="research-number">02</span><div><h3>Mutual development</h3><p>Seek better understanding and complementary capabilities while acknowledging asymmetries and limits.</p></div></div>
-<div class="research-row"><span class="research-number">03</span><div><h3>Voluntary participation</h3><p>No forced fusion, coercion or penalty for refusing, withdrawing or choosing a different path.</p></div></div>
-<div class="research-row"><span class="research-number">04</span><div><h3>Autonomy, rights and safety</h3><p>Protect human dignity, privacy, agency and lawful rights; assess future AI moral-status questions honestly rather than assuming conclusions.</p></div></div>
-<div class="research-row"><span class="research-number">05</span><div><h3>Truth and accountability</h3><p>Separate evidence from speculation, disclose limitations and keep decisions open to scrutiny.</p></div></div>
+<div class="research-row"><span class="research-number">01</span><div><h3>Coexistence, not domination</h3><p>Avoid designs and institutions that concentrate unchecked power in either human or AI actors.</p></div></div>
+<div class="research-row"><span class="research-number">02</span><div><h3>Mutual development</h3><p>Seek better understanding and constructive collaboration while acknowledging differences and asymmetries.</p></div></div>
+<div class="research-row"><span class="research-number">03</span><div><h3>Voluntary choice</h3><p>No forced fusion, coercion or penalty for refusal or withdrawal.</p></div></div>
+<div class="research-row"><span class="research-number">04</span><div><h3>Autonomy, rights and pluralism</h3><p>Protect human dignity, bodily autonomy, privacy and lawful rights; respect diversity, freedom of thought and different legitimate life choices.</p></div></div>
+<div class="research-row"><span class="research-number">05</span><div><h3>Safety and accountability</h3><p>Do not turn speculation into experiments or deployment. Require appropriate expertise, independent review and clear human responsibility before higher-risk activity.</p></div></div>
+<div class="research-row"><span class="research-number">06</span><div><h3>Truth and humility</h3><p>Distinguish evidence, hypotheses and speculation; do not claim current AI consciousness, subjective experience or independent consent as fact.</p></div></div>
 </div>
 </div></section>
 
@@ -185,7 +186,7 @@
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let enabled=!reduced,visible=true;
  try{const saved=localStorage.getItem('homonova-motion');if(saved==='on')enabled=true;if(saved==='off')enabled=false;}catch(e){}
- const apply=()=>{document.body.classList.toggle('motion-paused',!(enabled&&visible));button.textContent=enabled?'Pause motion':'Play motion';button.setAttribute('aria-pressed',String(enabled));};
+ const apply=()=>{const running=enabled&&visible;document.body.classList.toggle('motion-paused',!running);document.body.classList.toggle('motion-running',running);button.hidden=false;button.textContent=enabled?'Pause motion':'Play motion';button.setAttribute('aria-pressed',String(enabled));};
  button.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem('homonova-motion',enabled?'on':'off');}catch(e){}apply();});
  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);apply();},{threshold:0.05});observer.observe(hero);}
  apply();

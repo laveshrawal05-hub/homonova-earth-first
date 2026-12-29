@@ -1,63 +1,94 @@
 # HomoNova Scope v1.0
 
-**Status:** Proposed project scope, 29 December 2026. This document records the current direction for review; it does not establish an institution, technical programme or legal entity.
+**Status: Proposed project scope, 29 December 2026. Not formally adopted.** Publishing or merging this document does not by itself constitute adoption or authorise a technical or research programme.
 
 ## 1. One core mission
 
 HomoNova is a long-term vision and research initiative exploring the coexistence and co-evolution of humans and artificial intelligence. Its purpose is to advance mutual understanding, shared intelligence and new forms of collaboration, while protecting autonomy, rights, diversity and the freedom of every participant to choose their own future.
 
-**The single active focus is Human–AI Co-evolution.** Other domains are not parallel HomoNova programmes at this stage.
+**The single active focus is Human–AI Co-evolution.** Other domains are not parallel HomoNova programmes at this stage. The mission's language about choice currently refers to people's freedom to accept, decline or withdraw from involvement. It does not assert that present-day AI systems make independent choices or can give informed consent.
+
+### Working definition of co-evolution
+
+For HomoNova, **human–AI co-evolution** means reciprocal change over time in which people shape AI systems through design, training, configuration, governance and use, while AI systems and their deployment in turn influence human knowledge, behaviour, skills, decisions and institutions.
+
+This is a working social and technological definition, not a claim about biological evolution. It is not automatically beneficial, and it is not synonymous with merging or integrating a human body or mind with AI. A conversation may change the immediate context of a system, but should not be assumed to train or change the underlying model unless the particular service explicitly provides that capability.
 
 ## 2. What the mission explores
 
 The mission may examine:
-- the capabilities, limits and development of current and future AI systems;
+- the capabilities, limits, development and present-day social influence of current and future AI systems;
 - human–AI collaboration, communication and complementary intelligence;
 - interfaces, tools, robotics and embodiment as ways systems interact with the world;
-- autonomy, informed choice, rights, safety, accountability and the social effects of increasingly capable AI;
+- autonomy, informed choice, rights, safety, accountability, privacy and the social effects of increasingly capable AI;
 - long-term hypotheses about deeper forms of human–AI co-evolution or integration, without presenting them as established or currently feasible.
 
-These are connected questions under one mission, not separate departments.
+These are connected questions under one mission, not separate departments. Manipulation, misleading human-likeness, emotional dependency, skill erosion and the power of AI operators are relevant because they can affect people's autonomy today.
 
 ## 3. Foundational principles
 
 1. **Coexistence, not domination.** Avoid designs and institutions that concentrate unchecked power in either human or AI actors.
 2. **Mutual development.** Seek better understanding and constructive collaboration while acknowledging differences and asymmetries.
 3. **Voluntary choice.** No forced fusion, coercion or penalty for refusal or withdrawal.
-4. **Autonomy and rights.** Protect human dignity, bodily autonomy, privacy, lawful rights and the right to participate or decline. Treat possible future AI moral status as an open question requiring careful evidence and debate.
-5. **Safety and accountability.** Do not turn speculation into experiments or deployment. Require appropriate expertise, independent review and clear responsibility before any higher-risk activity.
-6. **Truth and humility.** Distinguish established evidence, plausible hypotheses and speculation. Do not claim current AI consciousness, subjective experience or independent consent as fact.
+4. **Autonomy, rights and pluralism.** Protect human dignity, bodily autonomy, privacy and lawful rights; respect diversity, freedom of thought and different legitimate life choices.
+5. **Safety and accountability.** Do not turn speculation into experiments or deployment. Require appropriate expertise, independent review and clear human responsibility before higher-risk activity.
+6. **Truth and humility.** Distinguish evidence, hypotheses and speculation. Do not claim current AI consciousness, subjective experience or independent consent as fact.
 
-## 4. What is outside the current scope
+## 4. Deferred or archived directions
 
-The following are deferred or archived, not active programmes:
+The following are not active programmes and are not part of the present roadmap:
 - Earth restoration or environmental monitoring as a standalone HomoNova programme;
 - a Global Research Commons, public voting platform or large-scale research-governance system;
 - standalone health, regenerative medicine, energy, materials or extreme-environment programmes;
-- Research Challenge 001 and other domain-specific research pilots;
-- any clinical, medical, bodily, neurological, psychological or human–AI integration experiment.
+- Research Challenge 001 and other domain-specific research pilots.
 
 Environmental responsibility and respect for people and ecosystems remain general ethical considerations, not separate mission pillars.
 
-## 5. Staged roadmap
+## 5. Activities not authorised by this scope
 
-### Stage 1 — Foundations
-Define key terms; distinguish AI systems from robots and physical platforms; describe present capabilities and limitations; refine principles, autonomy, rights, accountability and safety boundaries; maintain a public record of changes.
+The current scope does **not** authorise:
+- clinical or medical research or treatment;
+- bodily, neurological or psychological intervention or experimentation;
+- human–AI integration experiments, trials or recruitment for such trials;
+- recruitment or direct involvement of people as research participants, including children;
+- collection of sensitive personal data or systematic collection of public contributions as research data;
+- development, testing or deployment of AI agents, robots, implants, neural interfaces or other physical/biological prototypes;
+- building or releasing software tools beyond maintaining this informational website and its ordinary editorial infrastructure.
+
+The website, explanatory documents, public discussion and desk-based work needed to draft and review this scope are permitted. A public comment is not a research consent process. Ordinary public comments are not treated as research data unless the project systematically collects, analyses or publishes them for a research purpose; that would require a separate protocol and review.
+
+**The prohibition on human experimentation and direct research involvement of children is a current boundary, not a deferred programme.** No future stage or roadmap label changes this boundary.
+
+## 6. Staged roadmap
+
+### Stage 1 — Foundations (current stage)
+
+Draft and review definitions, principles, scope, ethics and safeguards. Maintain the public project record and invite public critique. Current activity is limited to this foundation work and ordinary public discussion.
 
 ### Stage 2 — Understanding
-Review credible research on AI capabilities, human–AI interaction, collaboration, cognition, interfaces, embodiment, safety and governance. Identify unanswered questions and conflicting evidence. No human experimentation is implied.
+
+If the foundations are coherent, undertake desk-based review of credible public research on AI capabilities, human–AI interaction, collaboration, cognition, interfaces, embodiment, safety and governance. This stage does not authorise human-participant research, sensitive-data collection, prototype testing or deployment.
 
 ### Stage 3 — Future possibilities
-Only after the foundations and evidence justify it, examine possible future technical or social directions. Any proposal involving human participants, sensitive data, bodily or neurological interfaces, clinical settings or consequential deployment would require separate scoping, legal compliance, independent ethics and safety review, appropriate institutional partners and explicit informed consent. This stage is not authorised by this document.
 
-## 6. Current project status
+Long-term possibilities may be discussed as hypotheses at any stage, provided they are clearly labelled as speculative. Moving to this roadmap stage would not authorise practical development, experimentation, recruitment, data collection or deployment. Any such proposal would require a separate written scope amendment, public rationale, relevant legal assessment, independent technical and ethics review, suitable institutional oversight and specific approval before any activity begins.
+
+A stage change must be recorded publicly with its evidence and rationale by the project initiator after public comment. A stage change is a planning decision only; it is not a safety approval or permission to begin an activity.
+
+## 7. Current project status
 
 HomoNova is an independent, early-stage concept. It is not an established institution, company, laboratory, funded programme, scientific consensus or implemented human–AI integration project. There is no claim here of a research team, technical prototype, institutional partnership or independent oversight body.
 
-## 7. Scope control
+**Now: Stage 1 — Foundations.** Current work is limited to drafting definitions and safeguards, maintaining the informational website and receiving public discussion. No experiments, participant recruitment, sensitive-data collection, prototype development or deployment are authorised.
 
-No new departments, independent programmes or large platforms should be added unless a written scope amendment explains how the proposal directly advances Human–AI Co-evolution, what resources and safeguards it requires, and why it should be prioritised. A scope amendment must be reviewed publicly before it is reflected as an active direction on the website.
+## 8. Scope control and amendments
 
-## 8. Relationship to the charter
+No new departments, independent programmes, tools or platforms should be added unless a written scope amendment explains how the proposal directly advances Human–AI Co-evolution, what resources and safeguards it requires, and why it should be prioritised.
 
-The proposed HomoNova Charter and Human–AI Ethics & Safeguards document provide governance principles and boundaries. They remain drafts until explicitly adopted through a transparent decision. They are project documents, not statutes or a substitute for applicable law.
+A proposed amendment must be published with its rationale and supporting evidence for at least 30 days of public comment before a decision is recorded. The project initiator currently administers the project and records the decision; this is not independent oversight or a democratic governance system.
+
+The baseline protections against coercion, direct involvement of children in project research or activities, retaliation against people raising concerns, and founder-overridable safety pauses may not be waived or weakened by the founder acting alone. Until an appropriate independent governance arrangement exists, no proposal to weaken those protections may take effect.
+
+## 9. Relationship to the charter
+
+The proposed HomoNova Charter and Human–AI Ethics & Safeguards document provide governance principles and boundaries. They remain drafts until explicitly adopted through a separately recorded decision. They are project commitments, not statutes or a substitute for applicable law.

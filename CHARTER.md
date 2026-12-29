@@ -1,7 +1,7 @@
 # HomoNova Charter
 
-**Draft 1.0 — proposed 29 December 2026. NOT ADOPTED.**
-This is a proposed internal project charter, not a statute, contract, legal instrument or statement of law. It has no claim to override applicable law. It remains a draft until explicitly adopted after review.
+**Draft 1.1 — proposed 29 December 2026. NOT ADOPTED.**  
+This is a proposed internal project charter, not a statute, contract, legal instrument or statement of law. It does not override applicable law. Publication or merge does not by itself adopt this charter.
 
 ## Founding statement
 
@@ -13,27 +13,37 @@ HomoNova is an independent, early-stage vision and research initiative exploring
 
 Human–AI Co-evolution is the single core mission. The project is not a humanoid-robot product, a political authority, a government, a company, a laboratory or an established research institution.
 
+For this charter, the mission's language about choice currently refers to people. It does not assert that present-day AI systems make independent choices or can give informed consent. The working definition of co-evolution and the current project scope are set out in [HomoNova Scope](SCOPE.md).
+
 ## 2. Status and limits
 
 HomoNova is a proposal under development. It has no established institution, laboratory, funded research programme, technical integration system, formal research team or institutional oversight board. No human–AI integration technology is being tested or deployed through this project. References to possible future science or technology are exploratory and must be labelled accordingly.
 
 ## 3. Foundational principles
 
-1. **Coexistence, not domination.** Reject coercive control, subjugation and unchecked concentration of power.
-2. **Mutual development.** Promote understanding and complementary capabilities without assuming that humans and AI are identical.
-3. **Voluntary participation.** No person may be pressured or penalised for refusing, withdrawing or choosing not to use a technology.
-4. **Autonomy and rights.** Protect human dignity, privacy, bodily autonomy, lawful rights and freedom of thought and association. Future questions about AI moral status must be examined honestly and must not be presented as settled.
-5. **Safety and responsibility.** A named human or accountable institution must remain responsible for project decisions and any use of AI tools. No system may be treated as an unquestionable authority.
-6. **Truth and transparency.** Distinguish established evidence, hypotheses, design proposals and speculation. Correct material errors openly.
-7. **Diversity and pluralism.** No single identity, culture, philosophy or technical path should be imposed as the only acceptable future.
+The project uses the six principles stated in [HomoNova Scope](SCOPE.md):
+1. Coexistence, not domination.
+2. Mutual development.
+3. Voluntary choice.
+4. Autonomy, rights and pluralism.
+5. Safety and accountability.
+6. Truth and humility.
 
-## 4. Choice and non-coercion
+These principles are intended to be read consistently across the website, Scope, Charter and Human–AI Ethics & Safeguards document.
 
-The project recognises different legitimate choices: people may remain fully human and decline integration; people may use AI tools without integration; and future possibilities may be explored only if they are lawful, safe, genuinely voluntary and supported by evidence. No present-day AI system is assumed to possess the independent agency or capacity for informed consent required for such a decision.
+## 4. Choice, operational autonomy and accountability
 
-## 5. Safety boundary
+No person may be pressured or penalised for refusing, withdrawing or choosing not to use a technology. Discussion of possible futures does not create an obligation to participate.
 
-The current project scope authorises no clinical or medical activity, no bodily or neurological intervention, no psychological experimentation, no recruitment of human participants for integration trials, and no human–AI integration experiment. Discussion and literature review do not authorise experimentation. Any future proposal that could affect a person's body, mind, rights, safety or sensitive data requires separate legal and independent ethical review, suitable institutional oversight, appropriate consent and a new explicit scope decision before it can even be considered.
+**Operational autonomy is not moral agency or consent.** An AI-enabled system may perform multi-step tasks or take actions with limited supervision; that describes its operational capabilities. It does not establish consciousness, moral agency or the capacity to give informed consent. A named human or accountable institution remains responsible for decisions and actions carried out through systems they deploy or control.
+
+No present-day AI system is assumed to possess the independent agency or capacity for informed consent required for a decision about human–AI integration.
+
+## 5. Current safety boundary
+
+The current project scope authorises no clinical or medical activity, no bodily or neurological intervention, no psychological experimentation, no recruitment or direct involvement of human research participants, and no human–AI integration experiment. It does not authorise the recruitment or direct involvement of children in project research or activities.
+
+Discussion, literature review and a written proposal may be received and reviewed. That review is not permission to conduct the activity. No recruitment, data collection, testing, intervention, prototype trial or deployment may begin unless a separate scope amendment, applicable legal assessment, appropriate independent ethics and safety review, institutional permissions and all other required safeguards have been completed. Nothing in this draft itself authorises such activity.
 
 ## 6. Responsible use of AI
 
@@ -45,20 +55,30 @@ The project is currently initiated and administered by its founder. This is a sm
 
 Before any substantial research programme, sensitive data collection, consequential deployment or work affecting people, an appropriate independent governance and oversight arrangement must be established. Conflicts of interest, material decisions and corrections should be recorded publicly where doing so does not expose private or sensitive information.
 
-## 8. Money, partnerships and claims
+## 8. Concerns, non-retaliation and the right to pause
+
+No person acting for HomoNova may penalise, threaten, exclude, intimidate or expose someone for refusing, withdrawing or raising a concern. The identity and private details of a person raising a concern must not be published without their permission. The project cannot guarantee how people outside it may behave, and this limitation must be made clear.
+
+Any concern about safety, harm, consent, rights or retaliation triggers an immediate pause of the affected activity, whether or not the person raising the concern is represented by others. **The founder cannot override, dismiss or unilaterally lift that pause.**
+
+An affected activity may restart only after a designated independent contact has reviewed the concern, documented the reasons and safeguards for restarting, and confirmed that required permissions and consent remain in place. If no independent contact is in post, the activity remains paused. No future participant-facing activity may begin until an appropriate private reporting route and independent contact have been established.
+
+The current project has no independent complaints officer or confidential reporting service. Its public contact channels must not be described as such.
+
+## 9. Children
+
+The project will not recruit children or directly involve them in research, testing, interviews, surveys, data collection or other project activities under the current scope. Passive access to public website material is not direct involvement.
+
+Any future proposal to involve children would require a separate scope amendment, child-safeguarding expertise, applicable legal assessment, independent expert and ethics review, appropriate guardian permission where required, and the child's age-appropriate assent. This charter does not authorise such involvement.
+
+## 10. Money, partnerships and claims
 
 HomoNova must not imply that it has funding, staff, partners, approvals, facilities or operational capacity unless these are confirmed and documented. It will not accept, hold or administer project funds until suitable legal, financial and accountability arrangements are in place. Citing an organisation does not imply its support or endorsement.
 
-## 9. Concerns, withdrawal and privacy
+## 11. Scope, amendments and review
 
-Participation in discussions is voluntary. Public GitHub Discussions are not confidential; contributors must not post sensitive personal information. The current public contact channel is for general enquiries only and is not an independent or secure complaints mechanism. Any future activity involving participants must establish an appropriate private complaints and withdrawal process before it begins.
+The current proposed scope is defined in [HomoNova Scope v1.0](SCOPE.md). No separate programme, department, tool or platform may be presented as active unless a written scope amendment demonstrates its direct connection to Human–AI Co-evolution and is reviewed before publication.
 
-## 10. Scope and amendments
+Any proposed amendment must be versioned, dated, explained and open to public comment for at least 30 days before a decision is recorded. The founder currently records project decisions, but may not act alone to remove or weaken the baseline protections in this charter, including non-coercion, the current boundary on direct involvement of children, non-retaliation and the non-overridable pause rule. Such protections cannot be waived by a founder's private decision or by a change in website wording.
 
-The current scope is defined in [HomoNova Scope v1.0](SCOPE.md). No separate programme or department may be presented as active unless a written scope amendment demonstrates its direct connection to Human–AI Co-evolution and is reviewed before publication.
-
-Amendments to this charter must be versioned, dated, explained and made available for public critique. No amendment may silently remove the foundational protections of autonomy, non-coercion, safety and accountability.
-
-## 11. Review and adoption
-
-This draft should be reviewed alongside [Human–AI Ethics & Safeguards](HUMAN-AI-ETHICS.md). Neither document is adopted by publication alone. Adoption requires an explicit recorded decision by the project initiator after review. Any future change in governance should identify who has authority to approve amendments.
+This is a self-imposed project commitment. It has no external enforcement mechanism at this stage and does not replace formal legal or institutional protections. The draft must be reviewed alongside [Human–AI Ethics & Safeguards](HUMAN-AI-ETHICS.md). It remains NOT ADOPTED until an explicit recorded adoption decision is made.
