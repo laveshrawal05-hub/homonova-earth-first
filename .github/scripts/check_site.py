@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-SKIP_DIRS = {".git", ".github", "_site", "vendor", "node_modules"}
+SKIP_DIRS = {".git", ".github", "_site", "_archive", "vendor", "node_modules"}
 URL_ATTRIBUTES = {"href", "src"}
 
 
