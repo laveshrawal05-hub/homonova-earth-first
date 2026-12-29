@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const BASE = 'http://127.0.0.1:4173';
-const ROUTES = ['/', '/explore.html', '/play.html', '/brain.html', '/ai-review.html', '/contribute.html', '/updates.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
+const ROUTES = ['/', '/explore.html', '/play.html', '/brain.html', '/questions.html', '/ai-review.html', '/contribute.html', '/updates.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
 const errors = [];
 
 async function waitForServer() {
@@ -105,7 +105,7 @@ async function checkNoHorizontalOverflow(page, route) {
       await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
       assert(await page.locator('.site-header .brand').isVisible(), route + ' missing shared HomoNova header');
       const navLabels = await page.locator('#site-nav a').evaluateAll(links => links.map(link => link.textContent.trim()));
-      assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Explore', 'AI Review', 'Contribute', 'Updates', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
+      assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Explore', 'Questions', 'AI Review', 'Contribute', 'Elysia', 'Updates', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
       assert(await page.locator('a[href*="arena.html"]').count() === 0, route + ' still links to the removed game arena');
       assert(await page.locator('#site-nav').evaluate(el => getComputedStyle(el).display === 'flex'), route + ' desktop navigation is hidden');
       const fontFamilies = await page.locator('h1').first().evaluate(el => getComputedStyle(el).fontFamily);
