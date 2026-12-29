@@ -131,7 +131,7 @@ async function checkNoHorizontalOverflow(page, route) {
     assert(await page.locator('[data-brain-distance]').isVisible(), 'homepage brain map distance control is missing');
     await page.locator('[data-brain-distance]').fill('85');
     await page.locator('[data-brain-reset]').click();
-    assert(await page.locator('[data-brain-distance]').inputValue() === '45', 'brain map reset did not restore distance');
+    assert(await page.locator('[data-brain-distance]').inputValue() === '25', 'brain map reset did not restore distance');
     await page.locator('[data-brain-toggle]').click();
     assert(await page.locator('[data-brain-toggle]').getAttribute('aria-pressed') === 'false', 'brain map motion did not pause');
     await page.locator('[data-brain-map]').focus();
@@ -204,7 +204,15 @@ async function checkNoHorizontalOverflow(page, route) {
     await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
     await page.screenshot({ path: 'test-artifacts/home-hero-mobile.png' });
     await page.goto(BASE + '/brain.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-brain-map]').scrollIntoViewIfNeeded();
     await page.screenshot({ path: 'test-artifacts/brain-map-mobile.png' });
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(BASE + '/play.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#findings').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: 'test-artifacts/play-quiz-desktop.png' });
+    await page.goto(BASE + '/arena.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#games').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: 'test-artifacts/game-arena-desktop.png' });
 
     assert.deepEqual(errors, [], 'browser runtime errors: ' + errors.join(' | '));
     console.log('Browser smoke tests passed: homepage, shared layout, 4 responsive widths, menu, Earth map, satellite/station, brain map, reduced motion, quiz, tutor comparison, drawing download, RPS and Connect Four.');

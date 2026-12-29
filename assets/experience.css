@@ -69,7 +69,7 @@
 @keyframes station-glint{0%,100%{opacity:.5}50%{opacity:1}}
 @keyframes satellite-orbit{from{transform:translate(-50%,-50%) rotate(34deg)}to{transform:translate(-50%,-50%) rotate(394deg)}}
 .space-orbit{position:absolute;z-index:4;left:50%;top:50%;width:500px;height:222px;border:1px solid rgba(147,218,194,.2);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotate(-18deg)}
-.space-orbit-station{animation:station-orbit 34s linear infinite}.space-orbit-station .spacecraft{left:50%;top:0;transform:translate(-50%,-50%) rotate(-14deg)}
+.space-orbit-station{animation:station-orbit 34s linear infinite}.space-orbit-station .spacecraft{width:142px;height:64px;left:50%;top:0;transform:translate(-50%,-50%) rotate(-14deg)}
 .space-orbit-satellite{width:560px;height:295px;border-color:rgba(119,195,217,.16);transform:translate(-50%,-50%) rotate(34deg);animation:satellite-orbit 48s linear infinite}.space-orbit-satellite .spacecraft{left:50%;top:100%;transform:translate(-50%,-50%) rotate(14deg)}
 .spacecraft{position:absolute;top:50%;left:0;display:block;width:110px;height:54px;transform:translate(-50%,-50%) rotate(-14deg);filter:drop-shadow(0 0 12px rgba(141,231,225,.4))}
 .spacecraft-small{width:72px;height:40px;filter:drop-shadow(0 0 9px rgba(141,231,225,.4))}
@@ -86,7 +86,7 @@ body.motion-paused .space-orbit,body.motion-paused .hero-satellite-glint{animati
 @media(max-width:700px){
  .hero-art .space-orbit-station{width:340px;height:155px}
  .hero-art .space-orbit-satellite{width:380px;height:200px}
- .hero-art .space-orbit-station .spacecraft{width:88px;height:46px;left:50%;top:0;transform:translate(-50%,-50%) rotate(-14deg)}
+ .hero-art .space-orbit-station .spacecraft{width:100px;height:46px;left:50%;top:0;transform:translate(-50%,-50%) rotate(-14deg)}
  .hero-art .space-orbit-satellite .spacecraft{width:60px;height:34px;left:50%;top:100%;transform:translate(-50%,-50%) rotate(14deg)}
  .experience-hero{padding:52px 0 34px}
  .experience-hero h1{font-size:clamp(42px,11vw,60px)}

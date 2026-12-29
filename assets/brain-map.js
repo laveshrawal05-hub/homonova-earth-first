@@ -73,8 +73,8 @@
   ctx.setTransform(d,0,0,d,0,0);
  }
  function project(){
-  const w=canvas.clientWidth,h=canvas.clientHeight,sep=slider?Number(slider.value)/100:.45;
-  const gap=.28+sep*.92,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const w=canvas.clientWidth,h=canvas.clientHeight,connection=slider?Number(slider.value)/100:.25;
+  const gap=1.2-connection*.92,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   const scale=Math.min(w/3.7,h/2.25);
   for(const n of nodes){
    const offset=n.type===0?-gap/2:gap/2;
@@ -135,14 +135,14 @@
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;render(false);if(play){play.textContent='Play motion';play.setAttribute('aria-pressed','false')}}
  if(play)play.addEventListener('click',()=>{running=!running;if(running)start();else stop();setStatus(running?'Network motion is playing.':'Motion paused. You can still rotate the map and change separation.')});
  if(slider)slider.addEventListener('input',()=>{render(false);setStatus(Number(slider.value)>68?'The two networks are close enough to show optional links.':'The networks remain visually distinct; this is a conceptual control, not a real integration process.')});
- if(reset)reset.addEventListener('click',()=>{yaw=-.38;pitch=.12;if(slider)slider.value='45';particles=[];render(false);setStatus('View reset.')});
+ if(reset)reset.addEventListener('click',()=>{yaw=-.38;pitch=.12;if(slider)slider.value='25';particles=[];render(false);setStatus('View reset.')});
  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};dragDistance=0;canvas.setPointerCapture(e.pointerId)});
  canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;dragDistance+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.008;pitch=Math.max(-.9,Math.min(.9,pitch+dy*.006));drag={x:e.clientX,y:e.clientY};if(!running)render(false)});
  canvas.addEventListener('pointerup',()=>{if(drag&&dragDistance<7){sendSignal();if(!running)render(false);setStatus('Signal sent through the illustrated network. This is an animation, not real brain activity.')}drag=null});
  canvas.addEventListener('pointercancel',()=>{drag=null});
  canvas.tabIndex=0;
  canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();yaw+=(e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0)*.12;pitch+=(e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0)*.1;pitch=Math.max(-.9,Math.min(.9,pitch));if(!running)render(false);setStatus('Map rotated with keyboard controls.')}else if(e.key==='Enter'||e.key===' '){e.preventDefault();sendSignal();if(!running)render(false);setStatus('Signal sent through the illustrated network.')}});
- if(slider)slider.value='45';
+ if(slider)slider.value='25';
  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible&&running)start();else stop()},{threshold:.08});observer.observe(canvas)}
  if('ResizeObserver'in window)new ResizeObserver(()=>render(false)).observe(canvas);else window.addEventListener('resize',()=>render(false));
  render(false);if(running)start();else{if(play){play.textContent='Play motion';play.setAttribute('aria-pressed','false')}setStatus('Reduced-motion preference detected. Motion starts only if you choose Play.')}
