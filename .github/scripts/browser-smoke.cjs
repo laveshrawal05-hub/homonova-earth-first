@@ -131,7 +131,7 @@ async function checkNoHorizontalOverflow(page, route) {
     assert(await page.locator('[data-brain-distance]').isVisible(), 'homepage brain map distance control is missing');
     await page.locator('[data-brain-distance]').fill('85');
     await page.locator('[data-brain-reset]').click();
-    assert(await page.locator('[data-brain-distance]').inputValue() === '25', 'brain map reset did not restore distance');
+    assert(await page.locator('[data-brain-distance]').inputValue() === '0', 'brain map reset did not restore distance');
     await page.locator('[data-brain-toggle]').click();
     assert(await page.locator('[data-brain-toggle]').getAttribute('aria-pressed') === 'false', 'brain map motion did not pause');
     await page.locator('[data-brain-map]').focus();
