@@ -28,6 +28,7 @@ The project does not assume that present-day AI systems are conscious, have subj
 ## Start here
 
 - Homepage: https://laveshrawal05-hub.github.io/homonova-earth-first/
+- Explore: https://laveshrawal05-hub.github.io/homonova-earth-first/explore.html — source-linked learning examples; the drawing interaction is rule-based, not a trained AI system.
 - Contribution guide: https://laveshrawal05-hub.github.io/homonova-earth-first/contribute.html
 - Project updates and contribution register: https://laveshrawal05-hub.github.io/homonova-earth-first/updates.html
 - Public contribution register data (JSON): https://laveshrawal05-hub.github.io/homonova-earth-first/contributions.json
