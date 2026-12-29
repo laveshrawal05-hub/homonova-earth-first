@@ -1,10 +1,11 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const BASE = 'http://127.0.0.1:4173';
-const ROUTES = ['/', '/play.html', '/brain.html', '/arena.html', '/ai-review.html', '/contribute.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/404.html'];
+const ROUTES = ['/', '/play.html', '/brain.html', '/arena.html', '/ai-review.html', '/contribute.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
 const errors = [];
 
 async function waitForServer() {
@@ -86,6 +87,9 @@ async function checkNoHorizontalOverflow(page, route) {
 }
 
 (async () => {
+  // Mirror the GitHub Pages repository prefix locally so 404.html's absolute asset paths resolve.
+  const pagesAlias = path.join(process.cwd(), 'homonova-earth-first');
+  if (!fs.existsSync(pagesAlias)) fs.symlinkSync(process.cwd(), pagesAlias, 'dir');
   const server = spawn('python3', ['-m', 'http.server', '4173', '--bind', '127.0.0.1'], {
     stdio: 'ignore'
   });
@@ -100,7 +104,7 @@ async function checkNoHorizontalOverflow(page, route) {
     for (const route of ROUTES) {
       await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
       assert(await page.locator('.site-header .brand').isVisible(), route + ' missing shared HomoNova header');
-      const navLabels = await page.locator('#site-nav a').evaluateAll(links => links.map(link => link.textContent.trim().replace(/\\s+/g, ' ')));
+      const navLabels = await page.locator('#site-nav a').evaluateAll(links => links.map(link => link.textContent.trim()));
       assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Play', 'AI Review', 'Contribute', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
       assert(await page.locator('#site-nav').evaluate(el => getComputedStyle(el).display === 'flex'), route + ' desktop navigation is hidden');
       const fontFamilies = await page.locator('h1').first().evaluate(el => getComputedStyle(el).fontFamily);
@@ -245,6 +249,8 @@ async function checkNoHorizontalOverflow(page, route) {
   } finally {
     if (browser) await browser.close();
     server.kill('SIGTERM');
+    const pagesAlias = path.join(process.cwd(), 'homonova-earth-first');
+    try { if (fs.existsSync(pagesAlias)) fs.unlinkSync(pagesAlias); } catch {}
   }
 })().catch(error => {
   console.error(error);
