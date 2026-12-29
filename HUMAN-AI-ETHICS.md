@@ -93,3 +93,14 @@ The present project has no independent complaints officer or confidential report
 Proposed changes to these safeguards must be versioned, dated, explained and open to public comment for at least 30 days before a decision is recorded. The founder currently administers the project but may not act alone to remove or weaken the baseline protections on coercion, children, non-retaliation or non-overridable safety pauses. Until an appropriate independent governance arrangement exists, no proposal to weaken those safeguards may take effect.
 
 These are self-imposed project commitments, not an external enforcement mechanism or a substitute for legal rights. Review this document at least every six months, when the scope changes, and before any proposal involving people or sensitive data.
+
+
+## Proposed Elysia direction — conceptual prototype only (30 December 2026)
+
+Elysia is proposed as a conceptual and digital sandbox within HomoNova’s single mission of Human–AI Co-evolution, not as a separate mission or an authorised settlement. Its purpose is to explore whether principles of freedom, dignity, mutual aid, pluralism and ecological responsibility can improve coexistence on Earth. The first deliverable would be a written charter and transparent scenario simulations, with assumptions, failure cases and limitations published for criticism.
+
+A foundational proposal is that a person’s basic dignity and access to essential support should not depend solely on economic productivity or willingness to work. People should be free to pursue peaceful lives, relationships, learning, recreation and movement while respecting the rights and safety of others and the ecological foundations of life. Communities should make reasonable efforts to support those unable to secure essentials; assistance must not create ownership, coercive control or retaliation. Cooperation should be enabled and invited, not extracted.
+
+For future AI systems, these are conditional ethical questions: current AI consciousness, subjective experience and independent consent are not established. If future systems demonstrate morally relevant interests, their welfare, autonomy and possible rights should be examined with evidence and care. Speculative social, embodied or family arrangements are not claims about present capabilities.
+
+This direction does not amend the current scope or authorise recruitment, human-participant research, sensitive-data collection, physical construction, prototypes, AI-agent deployment or a real-world pilot. Any such proposal requires a separately versioned scope amendment, at least 30 days of public comment, appropriate legal and independent technical/ethics review, resources and specific approval before activity begins. The existing safety boundaries remain in force.
