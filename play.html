@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play | HomoNova</title>
+<meta name="description" content="Does AI help people grow, or make them shrink? Guess real study results, draw with a simple program and see what people and AI already do together.">
+<link rel="canonical" href="https://laveshrawal05-hub.github.io/homonova-earth-first/play.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Manrope:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f7f1;--card:#fff;--ink:#102b31;--muted:#506965;--line:#cfdcd3;--people:#a4500c;--ai:#00677a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#071b22;--card:#0e3036;--ink:#eef6ee;--muted:#a9c2bb;--line:#24505a;--people:#ffb257;--ai:#6fe3f2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.2;margin:0 0 12px}
+h1{font-size:clamp(2rem,6vw,3.2rem)}
+h3{font-size:1.15rem}
+a{color:var(--ai)}
+:focus-visible{outline:3px solid var(--people);outline-offset:3px}
+header,main,footer{width:min(780px,100% - 32px);margin:auto}
+header,nav,.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+header{justify-content:space-between;padding:16px 0}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section.first{border:0;padding-top:16px}
+button{font:700 1rem "DM Sans",system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid var(--ai);background:transparent;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed="true"]{opacity:1;background:var(--ai);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+.muted{color:var(--muted)}
+.bar{height:14px;border-radius:7px;background:var(--ai)}
+canvas{display:block;width:100%;height:340px;background:var(--card);border:1px solid var(--line);border-radius:14px;touch-action:none;margin:14px 0}
+.video{position:relative;aspect-ratio:16/9;display:grid;place-items:center}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{padding:28px 0;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><a href="./"><strong>HomoNova</strong></a><nav aria-label="Main"><a href="./">Home</a><a href="articles/">Articles</a><a href="contribute.html">Contribute</a><a href="brain.html">3D brain</a><a href="arena.html">Play with AI</a></nav></header>
+<main>
+<section class="first" aria-labelledby="g">
+<h1 id="g">Does AI help you grow, or make you shrink?</h1>
+<p>Four real findings. Guess first, then see what researchers saw.</p>
+<div class="card">
+<p class="muted" id="count"></p>
+<h2 id="q"></h2>
+<div class="row" id="opts"><button type="button">Grew</button><button type="button">Shrank</button><button type="button">It depends</button></div>
+<div id="ans" role="status"></div>
+<button type="button" id="next" hidden></button>
+</div>
+</section>
+
+<section aria-labelledby="t">
+<h2 id="t">Choose the tutor</h2>
+<p>Students practise maths with AI, then sit an exam without it. Which AI would you give them?</p>
+<div class="row"><button type="button" class="tut" aria-pressed="false" data-p="48" data-e="17% lower than students who never had AI">Plain chat</button><button type="button" class="tut" aria-pressed="false" data-p="127" data-e="about the same as students who never had AI">Tutor that gives hints</button></div>
+<div id="tout" role="status"></div>
+</section>
+
+<section aria-labelledby="d">
+<h2 id="d">Draw together</h2>
+<p>Draw a line and let go. A simple program, not real AI, carries it on. Or let it start and you finish.</p>
+<canvas id="pad" aria-label="Shared drawing area"></canvas>
+<div class="row"><button type="button" id="lead">Let it start</button><button type="button" id="clear">Clear</button><button type="button" id="save">Save picture</button></div>
+<p class="muted">The artist <a href="https://sougwen.com/work/memory-drawing-operations">Sougwen Chung</a> does this for real, drawing with a robot arm trained on two decades of her own drawings.</p>
+</section>
+
+<section aria-labelledby="w">
+<h2 id="w">What people and AI already do together</h2>
+<div class="card"><h3>Telling farmers when the monsoon may arrive</h3><p>In 2025, India’s agriculture ministry sent AI-based monsoon forecasts by SMS to about 3.8 crore farmers, up to four weeks ahead. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2166074">Read the government release</a></p></div>
+<div class="card"><h3>Predicting the shapes of proteins</h3><p>Work on AlphaFold was recognised in the 2024 Nobel Prize in Chemistry. <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/the-thinking-game/">Watch The Thinking Game</a>, the company’s own story.</p></div>
+<div class="card"><h3>The match that changed how people play Go</h3>
+<div class="video" id="vid"><button type="button" id="play">Play the AlphaGo film</button></div>
+<p class="muted">Nothing loads from YouTube until you press play. <a href="https://www.youtube.com/watch?v=WXuK6gekU1Y">Open on YouTube</a></p></div>
+</section>
+
+<section aria-labelledby="c">
+<h2 id="c">An open question</h2>
+<p>Find one real case where AI made people better at something, not only faster. <a href="https://github.com/laveshrawal05-hub/homonova-earth-first/discussions">Post it with your source</a>.</p>
+<p>Want a real task? Look for Galaxy Zoo on <a href="https://www.zooniverse.org/">Zooniverse</a>, where volunteers and machine learning sort galaxies together.</p>
+<p class="muted">What changed: December 2026, first version of this page. This is an invitation to think and discuss, not a recurring research programme.</p>
+</section>
+</main>
+<footer class="muted">Your guesses and drawings stay in this browser; this page does not submit or store them. The site requests web fonts from Google Fonts when online. The YouTube player contacts YouTube only after you choose to play the film. HomoNova is an independent, early-stage concept; these examples are not HomoNova research.</footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cards=[
+{q:'Professional Go players met superhuman AI. Did the quality of their own moves grow or shrink?',a:0,t:'They grew. In 5.8 million moves from 1950 to 2021, decisions improved and new moves became more common after AlphaGo. Caution: the judge of move quality was also an AI.',s:[['PNAS study','https://doi.org/10.1073/pnas.2214840120']]},
+{q:'Students practised maths with a plain GPT-4 chat. Then it was taken away. What happened to their own skill?',a:1,t:'It shrank. Practice scores rose 48%, but exam scores without AI were 17% lower than for students who never had it.',s:[['PNAS study','https://doi.org/10.1073/pnas.2422633122']]},
+{q:'Customer-support agents got an AI assistant. During major outages, were they still faster than before adoption?',a:0,t:'They grew in this setting. During major outages, previously AI-exposed agents handled chats faster (estimated 15–25% shorter chat duration). The authors caution that outage estimates are noisy and may reflect differences in the chats handled. This was one company.',s:[['QJE study','https://doi.org/10.1093/qje/qjae044']]},
+{q:'After doctors used AI to spot polyps during colonoscopy, what happened when they worked without it?',a:2,t:'It depends on the study and outcome. A 2025 observational study in Poland found the detection rate in standard, non-AI colonoscopies fell from 28.4% before AI introduction to 22.4% after exposure. A 2026 prospective trial in Norway found a temporary gain during AI use for inexperienced endoscopists, but no significant lasting change after AI was removed; experienced endoscopists showed no significant effect. These findings do not establish a general effect across professions.',s:[['Poland observational study','https://pubmed.ncbi.nlm.nih.gov/40816301/'],['Norway prospective trial','https://pubmed.ncbi.nlm.nih.gov/42235541/']]}
+];
+let i=0,score=0;
+const opts=[...$('opts').children];
+function show(){
+ $('count').textContent=`Finding ${i+1} of ${cards.length}`;
+ $('q').textContent=cards[i].q;$('ans').textContent='';$('next').hidden=true;
+ opts.forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false')});
+}
+opts.forEach((b,k)=>b.onclick=()=>{
+ const card=cards[i],p=document.createElement('p'),last=i===cards.length-1;
+ if(k===card.a)score++;
+ opts.forEach(o=>o.disabled=true);b.setAttribute('aria-pressed','true');
+ p.textContent=(k===card.a?'You guessed it. ':'Not this time. ')+card.t+' '; 
+ card.s.forEach(([name,url])=>{const a=document.createElement('a');a.href=url;a.textContent=name;p.append(a,' ')});
+ $('ans').append(p);
+ if(last)$('ans').append(`You guessed ${score} of ${cards.length}. The pattern so far: how AI is used matters.`);
+ $('next').hidden=false;$('next').textContent=last?'Play again':'Next finding';
+});
+$('next').onclick=()=>{if(++i>=cards.length){i=0;score=0}show()};
+show();
+
+const tutors=[...document.querySelectorAll('.tut')];
+tutors.forEach(b=>b.onclick=()=>{
+ tutors.forEach(o=>o.setAttribute('aria-pressed',o===b));
+ $('tout').innerHTML=`<p>Practice scores with AI: ${b.dataset.p}% higher</p><div class="bar" style="width:${b.dataset.p/127*100}%"></div><p>Exam without AI: ${b.dataset.e}.</p>`;
+});
+
+const c=$('pad'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pts=[],down=false,timer=0;
+const color=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function size(){
+ const d=devicePixelRatio||1;c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);
+ x.setTransform(d,0,0,d,0,0);x.lineWidth=4;x.lineCap=x.lineJoin='round';
+}
+const line=(a,b,col)=>{x.strokeStyle=col;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()};
+const clamp=(v,max)=>Math.max(4,Math.min(max-4,v));
+function grow(p,h,turn,steps){
+ if(steps<=0)return;
+ h+=turn+(Math.random()-.5)*.25;
+ let qx=p.x+Math.cos(h)*6,qy=p.y+Math.sin(h)*6;
+ if(qx<4||qx>c.clientWidth-4)h=Math.PI-h;
+ if(qy<4||qy>c.clientHeight-4)h=-h;
+ const q={x:clamp(qx,c.clientWidth),y:clamp(qy,c.clientHeight)};
+ line(p,q,color('--ai'));
+ if(still)grow(q,h,turn,steps-1);else timer=setTimeout(grow,16,q,h,turn,steps-1);
+}
+function reply(){
+ if(pts.length<6)return;
+ const tail=pts.slice(-12),heads=tail.slice(1).map((p,k)=>Math.atan2(p.y-tail[k].y,p.x-tail[k].x));
+ let turn=0;
+ for(let k=1;k<heads.length;k++){const d=heads[k]-heads[k-1];turn+=Math.atan2(Math.sin(d),Math.cos(d))}
+ grow(pts[pts.length-1],heads[heads.length-1],Math.max(-.2,Math.min(.2,turn/(heads.length-1))),50);
+}
+c.onpointerdown=e=>{clearTimeout(timer);down=true;c.setPointerCapture(e.pointerId);pts=[{x:e.offsetX,y:e.offsetY}]};
+c.onpointermove=e=>{if(!down)return;const p={x:e.offsetX,y:e.offsetY};line(pts[pts.length-1],p,color('--people'));pts.push(p)};
+c.onpointerup=()=>{if(down){down=false;reply()}};
+c.onpointercancel=()=>{down=false};
+$('lead').onclick=()=>{clearTimeout(timer);grow({x:30+Math.random()*c.clientWidth*.3,y:c.clientHeight*(.3+Math.random()*.4)},Math.random()-.5,(Math.random()-.5)*.2,40)};
+$('clear').onclick=()=>{clearTimeout(timer);x.clearRect(0,0,c.clientWidth,c.clientHeight)};
+$('save').onclick=()=>{
+ const o=document.createElement('canvas'),g=o.getContext('2d'),a=document.createElement('a');
+ o.width=c.width;o.height=c.height;g.fillStyle=color('--card');g.fillRect(0,0,o.width,o.height);g.drawImage(c,0,0);
+ a.download='drawn-together.png';a.href=o.toDataURL('image/png');a.click();
+};
+addEventListener('resize',()=>{if(Math.round(c.clientWidth*(devicePixelRatio||1))!==c.width)size()});
+size();
+
+$('play').onclick=()=>{
+ const f=document.createElement('iframe');
+ f.src='https://www.youtube-nocookie.com/embed/WXuK6gekU1Y?autoplay=1';
+ f.title='AlphaGo, the film';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;
+ $('vid').replaceChildren(f);
+};
+})();
+</script>
+</body>
+</html>
