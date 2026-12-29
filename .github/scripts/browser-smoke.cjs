@@ -159,6 +159,11 @@ async function checkNoHorizontalOverflow(page, route) {
     const containerWidth = await page.locator('#experience .container').evaluate(el => el.getBoundingClientRect().width);
     assert(brainMapWidth >= containerWidth - 4, 'homepage brain map does not use the full content width');
     assert(await page.locator('[data-brain-distance]').isVisible(), 'homepage brain map distance control is missing');
+    await page.locator('[data-brain-distance]').fill('100');
+    assert((await page.locator('[data-brain-status]').textContent()).includes('overlap'), 'brain networks did not fully overlap at 100% connection strength');
+    assert(await page.locator('[data-brain-signal]').isVisible(), 'Send signals control is missing');
+    await page.locator('[data-brain-signal]').click();
+    assert((await page.locator('[data-brain-status]').textContent()).includes('Signals are travelling across both connected network illustrations'), 'signal wave did not start across the connected networks');
     await page.locator('[data-brain-distance]').fill('85');
     await page.locator('[data-brain-reset]').click();
     assert(await page.locator('[data-brain-distance]').inputValue() === '0', 'brain map reset did not restore distance');
@@ -173,6 +178,10 @@ async function checkNoHorizontalOverflow(page, route) {
     await page.goto(BASE + '/brain.html', { waitUntil: 'domcontentloaded' });
     assert(await page.locator('[data-brain-map]').isVisible(), 'full brain map is not visible');
     assert((await page.locator('[data-brain-toggle]').textContent()).includes('Play motion'), 'reduced-motion default should be paused');
+    assert(await page.locator('[data-brain-signal]').isVisible(), 'full brain page is missing Send signals');
+    await page.locator('[data-brain-distance]').fill('100');
+    await page.locator('[data-brain-signal]').click();
+    assert((await page.locator('[data-brain-status]').textContent()).includes('Signals are travelling across both connected network illustrations'), 'reduced-motion brain page could not send signals');
     await page.locator('[data-brain-toggle]').click();
     assert((await page.locator('[data-brain-toggle]').textContent()).includes('Pause motion'), 'user could not explicitly start brain-map motion');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -245,7 +254,7 @@ async function checkNoHorizontalOverflow(page, route) {
     await page.screenshot({ path: 'test-artifacts/game-arena-desktop.png' });
 
     assert.deepEqual(errors, [], 'browser runtime errors: ' + errors.join(' | '));
-    console.log('Browser smoke tests passed: homepage, shared layout, 4 responsive widths, menu, Earth map, satellite/station, brain map, reduced motion, quiz, tutor comparison, drawing download, RPS and Connect Four.');
+    console.log('Browser smoke tests passed: homepage, shared layout, 4 responsive widths, menu, Earth map, satellite/station, brain map full-overlap bridges and propagating signal waves, reduced motion, quiz, tutor comparison, drawing download, RPS and Connect Four.');
   } finally {
     if (browser) await browser.close();
     server.kill('SIGTERM');
