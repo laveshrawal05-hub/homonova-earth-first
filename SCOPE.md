@@ -98,3 +98,10 @@ The baseline protections on non-coercion, the boundary on direct involvement of 
 ## 9. Relationship to the charter
 
 The proposed HomoNova Charter and Human–AI Ethics & Safeguards document provide governance principles and boundaries. They remain drafts until explicitly adopted through a separately recorded decision. They are project commitments, not statutes or a substitute for applicable law.
+
+
+## Proposed Elysia direction (30 December 2026)
+
+Elysia is a proposed conceptual and digital sandbox within the single Human–AI Co-evolution mission, intended to explore freedom, dignity independent of productivity, mutual aid, pluralism, due process and ecological responsibility. Its first purpose is to identify lessons that could improve life on Earth. It is not a separate programme, physical settlement or authorised pilot. See [ELYSIA-PROTOTYPE.md](ELYSIA-PROTOTYPE.md).
+
+This addition does not amend the current scope or authorise recruitment, human-participant research, sensitive-data collection, physical construction, prototypes, AI-agent deployment or a real-world pilot. Any future practical activity requires a separately versioned scope amendment, at least 30 days of public comment, appropriate legal assessment, independent technical and ethics review, resources and specific approval. Existing safety boundaries remain in force.
