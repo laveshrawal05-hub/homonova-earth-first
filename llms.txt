@@ -29,7 +29,8 @@ The project does not assume that present-day AI systems are conscious, have subj
 
 - Homepage: https://laveshrawal05-hub.github.io/homonova-earth-first/
 - Contribution guide: https://laveshrawal05-hub.github.io/homonova-earth-first/contribute.html
-- Project updates: https://laveshrawal05-hub.github.io/homonova-earth-first/updates.html
+- Project updates and contribution register: https://laveshrawal05-hub.github.io/homonova-earth-first/updates.html
+- Public contribution register data (JSON): https://laveshrawal05-hub.github.io/homonova-earth-first/contributions.json
 - Articles: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/
 - AI review guide: https://laveshrawal05-hub.github.io/homonova-earth-first/ai-review.html
 - Public GitHub Discussions: https://github.com/laveshrawal05-hub/homonova-earth-first/discussions
@@ -40,4 +41,4 @@ The project does not assume that present-day AI systems are conscious, have subj
 
 ## Participation
 
-Public GitHub Discussions are the contribution channel and require a GitHub account. Posts and replies are public. The Project Updates page is a maintainer-updated log of selected site changes and documented outcomes; it is not an automated tracker or a promise of response time. Do not post sensitive personal information.
+Public GitHub Discussions are the contribution channel and require a GitHub account. Posts and replies are public. The Project Updates page includes a maintainer-updated contribution register backed by contributions.json. Each entry records a unique ID, title, submission date, last status-update date, status, summary, public discussion URL, outcome and optional resulting-change URL. Public credit fields are shown only when the contributor explicitly opts in to a public name or GitHub handle. Statuses are Submitted, In discussion, Under review, Incorporated, Deferred and Not adopted. The register is manually maintained, is not automatically synchronised with GitHub and carries no response-time promise. Incorporated means a documentation or website change only. Do not post sensitive personal information.
