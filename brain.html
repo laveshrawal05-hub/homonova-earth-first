@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive brain-shaped network visual | HomoNova</title>
+<meta name="description" content="Explore a 3D-style, brain-shaped network illustration beside an abstract AI network. This is visual art, not neuroscience or an AI model.">
+<meta name="theme-color" content="#050d1c">
+<link rel="canonical" href="https://laveshrawal05-hub.github.io/homonova-earth-first/brain.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#050d1c;color:#eef6ff;font:16px/1.6 system-ui,sans-serif}
+header,main{width:min(980px,100% - 28px);margin:auto}
+header{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0}
+a{color:#6fe3f2}
+h1{font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.2;margin:6px 0}
+:focus-visible{outline:3px solid #ffb257;outline-offset:3px}
+.controls{padding:14px 0}
+.controls label{display:inline-flex;align-items:center;gap:8px}
+.note{margin:14px auto}
+canvas{display:block;width:100%;height:min(68vh,600px);touch-action:pan-y;cursor:grab}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+button{font:700 1rem system-ui,sans-serif;min-height:44px;padding:8px 18px;border-radius:9px;border:2px solid #6fe3f2;background:none;color:inherit;cursor:pointer}
+input{width:min(240px,45vw);accent-color:#ffb257;vertical-align:middle}
+.note{color:#a9bcd8;max-width:65ch}
+</style>
+</head>
+<body>
+<header><a href="./">HomoNova</a><a href="play.html">Play</a><a href="arena.html">Play with AI</a></header>
+<main>
+<h1>Two networks. Different forms. One visual space.</h1>
+<p>Orange is a brain-shaped network illustration. Blue is an abstract layered network. Drag to rotate the perspective, use the slider to bring the forms closer or farther apart, and send a visual signal between connected points.</p>
+<canvas id="c" role="img" aria-label="Interactive perspective illustration: an orange brain-shaped network and a blue layered abstract network" aria-describedby="visual-note"></canvas>
+<div class="row controls"><label for="mix">Visual separation <input id="mix" type="range" min="0" max="100" value="30" aria-label="Visual separation, from apart to together"> <span id="mix-value" aria-live="polite">Mostly apart</span></label><button type="button" id="fire">Send a signal</button><button type="button" id="run">Play animation</button></div>
+<p class="note" id="visual-note">This is an artistic, 3D-style perspective illustration rendered on a 2D canvas—not a brain scan, neuroscience model or AI system. The animation does not represent real thoughts or information passing between a human brain and AI. Keyboard users can operate the slider and buttons; dragging the visual is optional.</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),R=Math.random,N=[],E=[];
+let P=[],yaw=.5,pitch=.15,drag=null,moved=0,live=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0;
+const add=(x,y,z,t)=>N.push({x,y,z,t,e:0,cool:0,n:[]});
+const sphere=()=>{const y=R()*2-1,a=R()*6.283,s=Math.sqrt(1-y*y);return[s*Math.cos(a),y,s*Math.sin(a)]};
+for(let i=0;i<750;i++){ /* folded hemispheres */
+ const[x,y,z]=sphere(),w=1+.1*Math.sin(9*x+4*z)*Math.sin(9*y+5*z);
+ let h=y*.75*w;if(h<-.3)h=-.3+(h+.3)*.35;
+ add(x*.85*w+Math.sign(x)*.06,h,z*1.15*w,0);
+}
+for(let i=0;i<140;i++){const[x,y,z]=sphere();add(x*.45,y*.22-.52,z*.32-.72,0)} /* cerebellum */
+for(let i=0;i<45;i++)add((R()-.5)*.2,-.45-R()*.6,(R()-.5)*.2-.2,0); /* stem */
+for(let l=0;l<7;l++)for(let j=0;j<7;j++)for(let k=0;k<7;k++){ /* layered AI net */
+ const y=-.7+j*.233,z=-.9+k*.3;if((y/.75)**2+z*z<=1.1)add(-.9+l*.3,y,z,1);
+}
+const dist=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2,seen=new Set();
+function link(i,j,bridge){
+ const k=Math.min(i,j)*1e4+Math.max(i,j);if(seen.has(k))return;seen.add(k);
+ E.push([i,j,bridge]);N[i].n.push([j,bridge]);N[j].n.push([i,bridge]);
+}
+N.forEach((a,i)=>{
+ const near=N.map((b,j)=>[j,dist(a,b),b.t]).filter(v=>v[0]!==i);
+ near.filter(v=>v[2]===a.t).sort((p,q)=>p[1]-q[1]).slice(0,3).forEach(v=>link(i,v[0],0));
+ if(a.t&&i%3===0){const other=near.filter(v=>!v[2]).sort((p,q)=>p[1]-q[1]);if(other.length)link(i,other[0][0],1)}
+});
+const sprite=col=>{const s=document.createElement('canvas');s.width=s.height=32;const x=s.getContext('2d'),r=x.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(.25,col);r.addColorStop(1,'transparent');x.fillStyle=r;x.fillRect(0,0,32,32);return s};
+const SP=[sprite('#ff9a3c'),sprite('#35c8ff')],SPARK=sprite('#dff3ff');
+function fire(i){
+ const a=N[i];if(a.cool>0)return;a.e=1;a.cool=45;
+ for(const[j,bridge]of a.n)if((!bridge||$('mix').value>60)&&R()<.75&&P.length<700)P.push({a:i,b:j,p:0});
+}
+const burst=()=>{for(let k=0;k<5;k++){const i=R()*N.length|0;N[i].cool=0;fire(i)}};
+function draw(advance=false){
+ const m=$('mix').value/100,W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio||1,2);
+ if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
+ g.setTransform(d,0,0,d,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#050d1c';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
+ if(advance&&live){if(!drag)yaw+=.004;if(R()<.07)fire(R()*N.length|0)}
+ const S=Math.min(W/(2.8+2.6*(1-m)),H/2.5),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ for(const n of N){
+  const X=n.x*cy+n.z*sy,Z=n.z*cy-n.x*sy,Y=n.y*cp-Z*sp,f=4/(4+n.y*sp+Z*cp);
+  n.X=W/2+(X*f+(n.t?1:-1)*(1-m)*1.25)*S;n.Y=H/2-Y*f*S;n.f=f;if(advance){n.e*=.93;n.cool=Math.max(0,n.cool-1)}
+ }
+ const lines=(test,style)=>{g.strokeStyle=style;g.beginPath();for(const[i,j,b]of E)if(test(i,b)){g.moveTo(N[i].X,N[i].Y);g.lineTo(N[j].X,N[j].Y)}g.stroke()};
+ lines((i,b)=>!b&&!N[i].t,'rgba(255,150,70,.15)');
+ lines((i,b)=>!b&&N[i].t,'rgba(70,190,255,.15)');
+ if(m>.6)lines((i,b)=>b,`rgba(225,240,255,${(m-.6)*.4})`);
+ for(const n of N){const r=(3.2+n.e*9)*n.f;g.globalAlpha=Math.min(1,.4*n.f+n.e);g.drawImage(SP[n.t],n.X-r,n.Y-r,r*2,r*2)}
+ g.globalAlpha=1;
+ const old=P;P=[];
+ for(const q of old){
+  if(advance)q.p+=.09;if(q.p>=1){if(advance)fire(q.b);else P.push(q);continue}
+  const a=N[q.a],b=N[q.b];g.drawImage(SPARK,a.X+(b.X-a.X)*q.p-4,a.Y+(b.Y-a.Y)*q.p-4,8,8);P.push(q);
+ }
+}
+function tick(){draw(true);if(live)raf=requestAnimationFrame(tick)}
+function refresh(){if(!live)draw(false)}
+$('mix').addEventListener('input',e=>{$('mix-value').textContent=e.target.value<35?'Mostly apart':e.target.value>70?'Closely connected':'Partly connected';refresh()});
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.008;pitch=Math.max(-1,Math.min(1,pitch+dy*.006));drag=[e.clientX,e.clientY];refresh()};
+c.onpointerup=e=>{
+ if(drag&&moved<8){let best=0,bd=1e9;N.forEach((n,i)=>{const q=(n.X-e.offsetX)**2+(n.Y-e.offsetY)**2;if(q<bd){bd=q;best=i}});N[best].cool=0;fire(best)}
+ drag=null;refresh();
+};
+c.onpointercancel=()=>{drag=null;refresh()};
+$('fire').onclick=()=>{burst();refresh()};
+$('run').textContent=live?'Pause animation':'Play animation';
+$('run').onclick=()=>{live=!live;$('run').textContent=live?'Pause animation':'Play animation';if(live){cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);draw(false)}};
+addEventListener('resize',refresh);
+$('mix-value').textContent='Mostly apart';
+draw(false);if(live)raf=requestAnimationFrame(tick);burst();refresh();
+})();
+</script>
+</body>
+</html>

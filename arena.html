@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play with small AI game programs | HomoNova</title>
+<meta name="description" content="Try a local pattern-based rock-paper-scissors opponent and a four-in-a-row game with a small search algorithm. No large AI model or data upload is used.">
+<meta name="theme-color" content="#071b22">
+<link rel="canonical" href="https://laveshrawal05-hub.github.io/homonova-earth-first/arena.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--bg:#f5f7f1;--ink:#102b31;--line:#cfdcd3;--people:#a4500c;--ai:#00677a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#071b22;--ink:#eef6ee;--line:#3b6a74;--people:#ffb257;--ai:#6fe3f2}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+header,main{width:min(620px,100% - 32px);margin:auto}
+header{display:flex;gap:18px;flex-wrap:wrap;padding:16px 0}
+a{color:var(--ai)}
+h1,h2{line-height:1.2}
+section{padding:24px 0;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:700 1rem system-ui,sans-serif;min-height:44px;padding:8px 18px;border-radius:9px;border:2px solid var(--ai);background:none;color:inherit;cursor:pointer}
+#board{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:440px;margin:14px 0}
+#board button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line)}
+#board .you{background:var(--people)}
+#board .ai{background:var(--ai)}
+#board .hint{border:3px dashed var(--people)}
+</style>
+</head>
+<body>
+<header><a href="./">HomoNova</a><a href="play.html">Play</a><a href="brain.html">3D brain</a></header>
+<main>
+<h1>Play with an AI</h1>
+<p>These are small game algorithms running on your device—not ChatGPT, a large AI model or a HomoNova prototype. The games do not send or save your moves; the rock-paper-scissors opponent keeps simple move counts only in this page session.</p>
+<section>
+<h2>Can it guess your next move?</h2>
+<p>It chooses before seeing your current move. After each round, it updates simple frequency counts from your earlier moves and tries to counter the most common pattern. It cannot read minds.</p>
+<div class="row" id="rps"><button type="button">Rock</button><button type="button">Paper</button><button type="button">Scissors</button></div>
+<p id="rout" role="status" aria-live="polite">Play a few rounds. It adapts its guess from this session's move counts.</p>
+</section>
+<section>
+<h2>Four in a row</h2>
+<p>You are orange. Line up four. Stuck? Ask for a hint, then decide for yourself.</p>
+<p id="say" role="status" aria-live="polite">Your turn.</p>
+<div id="board" role="group" aria-label="Four in a row board. Choose a column to drop your orange piece."></div>
+<div class="row"><button type="button" id="hint">Give me a hint</button><button type="button" id="new">New game</button></div>
+<p>The opponent uses a small depth-limited game-tree search, not a trained AI model. After a few games, ask yourself: did you start playing differently because of its hints?</p>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),names=['rock','paper','scissors'];
+const hist=[],memory={};let you=0,bot=0,draws=0,guessed=0;
+[...$('rps').children].forEach((btn,move)=>btn.onclick=()=>{
+ const keys=['b'+hist.slice(-2).join(''),'a'+hist.slice(-1).join(''),'all'];
+ const seen=keys.map(k=>memory[k]).find(Boolean);
+ const guess=seen?seen.indexOf(Math.max(...seen)):Math.random()*3|0,ai=(guess+1)%3,result=(move-ai+3)%3;
+ if(guess===move)guessed++;
+ if(result===1)you++;else if(result===2)bot++;else draws++;
+ keys.forEach(k=>(memory[k]=memory[k]||[0,0,0])[move]++);hist.push(move);
+ $('rout').textContent=`AI chose ${names[ai]}. ${['Draw.','You win the round.','AI wins the round.'][result]} You ${you}, AI ${bot}, draws ${draws}. It guessed your move in ${Math.round(100*guessed/hist.length)}% of rounds (pure chance is about 33%).`;
+});
+
+const b=Array(42).fill(0),lines=[],cells=[];
+for(let r=0;r<6;r++)for(let c=0;c<7;c++)for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){
+ const l=[0,1,2,3].map(k=>[r+dr*k,c+dc*k]);
+ if(l.every(([y,x])=>y<6&&x>=0&&x<7))lines.push(l.map(([y,x])=>y*7+x));
+}
+const win=p=>lines.some(l=>l.every(i=>b[i]===p));
+const drop=c=>{for(let i=c;i<42;i+=7)if(!b[i])return i;return -1};
+function score(p){
+ let s=0;
+ for(const l of lines){
+  let mine=0,theirs=0;for(const i of l){if(b[i]===p)mine++;else if(b[i])theirs++}
+  if(!theirs)s+=[0,1,8,40,1e5][mine];if(!mine)s-=[0,1,8,40,1e5][theirs];
+ }
+ return s;
+}
+function search(p,depth,alpha,beta){
+ let best=[-Infinity,-1];
+ for(const c of[3,2,4,1,5,0,6]){
+  const i=drop(c);if(i<0)continue;
+  b[i]=p;const v=win(p)?1e7+depth:depth?-search(3-p,depth-1,-beta,-alpha)[0]:score(p);b[i]=0;
+  if(v>best[0])best=[v,c];
+  alpha=Math.max(alpha,v);if(alpha>=beta)break;
+ }
+ return best[1]<0?[0,-1]:best;
+}
+let over=false,busy=false,hints=0,game=0;
+const say=t=>$('say').textContent=t;
+for(let r=5;r>=0;r--)for(let c=0;c<7;c++){
+ const el=document.createElement('button');el.type='button';el.onclick=()=>turn(c);$('board').append(el);cells[r*7+c]=el;
+}
+function paint(hint=-1){
+ cells.forEach((el,i)=>{
+  el.className=b[i]===1?'you':b[i]===2?'ai':i===hint?'hint':'';
+  el.setAttribute('aria-label',`Column ${i%7+1}, row ${(i/7|0)+1}, ${['empty','yours','AI'][b[i]]}`);
+ });
+}
+function finished(p){
+ const text=win(p)?(p===1?'You won.':'The AI won.'):b.every(Boolean)?'A draw.':'';
+ if(text){over=true;say(`${text} Hints used: ${hints}.`)}
+ return over;
+}
+function turn(c){
+ const i=drop(c);if(over||busy||i<0)return;
+ b[i]=1;paint();if(finished(1))return;
+ busy=true;say('AI is thinking…');const current=game;
+ setTimeout(()=>{
+  if(current!==game)return;
+  b[drop(search(2,4,-Infinity,Infinity)[1])]=2;busy=false;paint();if(!finished(2))say('Your turn.');
+ },250);
+}
+$('hint').onclick=()=>{
+ if(over||busy)return;hints++;
+ const c=search(1,4,-Infinity,Infinity)[1];paint(drop(c));say(`Hint: look at column ${c+1}. Can you see why?`);
+};
+$('new').onclick=()=>{game++;b.fill(0);over=busy=false;hints=0;paint();say('Your turn.')};
+paint();
+})();
+</script>
+</body>
+</html>
