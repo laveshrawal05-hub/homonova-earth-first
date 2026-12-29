@@ -1,0 +1,43 @@
+# HomoNova — Human–AI Co-evolution
+
+> An independent, early-stage public vision exploring how humans and artificial intelligence might coexist, learn and develop together.
+
+## Core mission
+
+Human–AI co-evolution: reciprocal change over time as people shape AI through design, training, configuration, governance and use, while AI systems and their deployment influence human knowledge, behaviour, skills, decisions and institutions.
+
+The project examines this relationship while protecting autonomy, rights, diversity, accountability and voluntary choice.
+
+## Current stage and scope
+
+Stage 1 is limited to foundations and public discussion:
+- Clarifying concepts, definitions, assumptions and scope.
+- Examining present-day AI capabilities, limitations and failure modes.
+- Exploring human–AI collaboration, interfaces, robotics and embodiment.
+- Discussing autonomy, rights, safety, privacy and accountability.
+- Publishing concept notes and inviting evidence-led public criticism.
+
+## Important boundaries
+
+HomoNova is an independent, early-stage vision. It is not an established institution, company, laboratory, funded research programme or scientific consensus.
+
+No human-participant research, clinical or bodily experiments, neurological or psychological trials, human–AI integration trials, recruitment, sensitive-data collection, prototypes or agent deployment are authorised in the current stage.
+
+The project does not assume that present-day AI systems are conscious, have subjective experience or can independently consent. Future integration concepts are hypotheses, not demonstrated capabilities. The proposed Charter and Human–AI Ethics documents remain drafts, not adopted rules.
+
+## Start here
+
+- Homepage: https://laveshrawal05-hub.github.io/homonova-earth-first/
+- Contribution guide: https://laveshrawal05-hub.github.io/homonova-earth-first/contribute.html
+- Project updates: https://laveshrawal05-hub.github.io/homonova-earth-first/updates.html
+- Articles: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/
+- AI review guide: https://laveshrawal05-hub.github.io/homonova-earth-first/ai-review.html
+- Public GitHub Discussions: https://github.com/laveshrawal05-hub/homonova-earth-first/discussions
+- Repository and source documents: https://github.com/laveshrawal05-hub/homonova-earth-first
+- Scope v1.0: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/SCOPE.md
+- Proposed Charter: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/CHARTER.md
+- Human–AI Ethics & Safeguards: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/HUMAN-AI-ETHICS.md
+
+## Participation
+
+Public GitHub Discussions are the contribution channel and require a GitHub account. Posts and replies are public. The Project Updates page is a maintainer-updated log of selected site changes and documented outcomes; it is not an automated tracker or a promise of response time. Do not post sensitive personal information.
