@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
@@ -17,6 +18,55 @@ async function waitForServer() {
   throw new Error('Local preview server did not start.');
 }
 
+async function checkNoLayoutOverlaps(page, route, width) {
+  const overlaps = await page.evaluate(() => {
+    const containers = [...document.querySelectorAll('body *')].filter(parent => {
+      const display = getComputedStyle(parent).display;
+      return (display === 'grid' || display === 'inline-grid' || display === 'flex' || display === 'inline-flex')
+        && parent.children.length > 1;
+    });
+    const found = [];
+    for (const parent of containers) {
+      const children = [...parent.children].filter(child => {
+        const style = getComputedStyle(child);
+        if (style.display === 'none' || style.visibility === 'hidden' || style.position === 'absolute' || style.position === 'fixed') return false;
+        const r = child.getBoundingClientRect();
+        return r.width > 2 && r.height > 2;
+      });
+      for (let i = 0; i < children.length; i++) {
+        for (let j = i + 1; j < children.length; j++) {
+          const a = children[i].getBoundingClientRect(), b = children[j].getBoundingClientRect();
+          const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (overlapX > 3 && overlapY > 3) {
+            found.push({
+              parent: parent.className?.baseVal || parent.className || parent.tagName.toLowerCase(),
+              first: children[i].className?.baseVal || children[i].className || children[i].tagName.toLowerCase(),
+              second: children[j].className?.baseVal || children[j].className || children[j].tagName.toLowerCase(),
+              overlap: [Math.round(overlapX), Math.round(overlapY)]
+            });
+          }
+        }
+      }
+    }
+    return found.slice(0, 10);
+  });
+  assert.deepEqual(overlaps, [], route + ' has overlapping grid/flex items at ' + width + 'px: ' + JSON.stringify(overlaps));
+}
+
+async function checkHeroDecorations(page, width) {
+  const overlaps = await page.evaluate(() => {
+    const copy = document.querySelector('.hero-copy')?.getBoundingClientRect();
+    if (!copy) return [];
+    return [...document.querySelectorAll('.hero-art .spacecraft')].filter(el => {
+      const r = el.getBoundingClientRect();
+      return Math.min(copy.right, r.right) - Math.max(copy.left, r.left) > 2
+        && Math.min(copy.bottom, r.bottom) - Math.max(copy.top, r.top) > 2;
+    }).map(el => el.className.baseVal);
+  });
+  assert.deepEqual(overlaps, [], 'hero spacecraft overlaps headline/copy at ' + width + 'px: ' + overlaps.join(', '));
+}
+
 async function checkNoHorizontalOverflow(page, route) {
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -30,6 +80,8 @@ async function checkNoHorizontalOverflow(page, route) {
       metrics.document <= metrics.viewport + 1 && metrics.body <= metrics.viewport + 1,
       route + ' overflows at ' + width + 'px: ' + JSON.stringify(metrics)
     );
+    await checkNoLayoutOverlaps(page, route, width);
+    if (route === '/') await checkHeroDecorations(page, width);
   }
 }
 
@@ -59,6 +111,7 @@ async function checkNoHorizontalOverflow(page, route) {
     await page.goto(BASE + '/play.html', { waitUntil: 'domcontentloaded' });
     await page.locator('.menu-toggle').click();
     assert(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open')), 'mobile menu did not open');
+    await checkNoLayoutOverlaps(page, '/play.html (open menu)', 390);
     await page.keyboard.press('Escape');
     assert(!(await page.locator('#site-nav').evaluate(el => el.classList.contains('is-open'))), 'Escape did not close mobile menu');
     const headerFlow = await page.evaluate(() => {
@@ -139,6 +192,19 @@ async function checkNoHorizontalOverflow(page, route) {
     assert((await page.locator('#connect-hint-status').textContent()).includes('Suggestion'), 'Connect Four hint did not appear');
     await page.getByRole('button', { name: 'New game' }).click();
     assert(await page.locator('#connect-board button.you').count() === 0, 'Connect Four reset failed');
+
+    // Save visual snapshots for human review alongside the automated checks.
+    fs.mkdirSync('test-artifacts', { recursive: true });
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await page.screenshot({ path: 'test-artifacts/home-hero-desktop.png' });
+    await page.locator('#experience').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: 'test-artifacts/home-brain-map-desktop.png' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await page.screenshot({ path: 'test-artifacts/home-hero-mobile.png' });
+    await page.goto(BASE + '/brain.html', { waitUntil: 'domcontentloaded' });
+    await page.screenshot({ path: 'test-artifacts/brain-map-mobile.png' });
 
     assert.deepEqual(errors, [], 'browser runtime errors: ' + errors.join(' | '));
     console.log('Browser smoke tests passed: homepage, shared layout, 4 responsive widths, menu, Earth map, satellite/station, brain map, reduced motion, quiz, tutor comparison, drawing download, RPS and Connect Four.');

@@ -26,3 +26,11 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run browser smoke tests
         run: npm run test:browser
+      - name: Upload visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homonova-visual-review
+          path: test-artifacts/*.png
+          if-no-files-found: warn
+          retention-days: 7
