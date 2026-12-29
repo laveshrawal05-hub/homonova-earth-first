@@ -56,6 +56,7 @@
 <div class="orbit-label orbit-label-top"><span>01</span> HUMAN AUTONOMY</div>
 <div class="orbit-label orbit-label-bottom"><span>02</span> SHARED INTELLIGENCE</div>
 <div class="art-caption"><span class="caption-line"></span><span>COEXISTENCE · CHOICE · CO-EVOLUTION</span></div>
+<button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true">Pause motion</button>
 </div>
 </div>
 <div class="hero-bottom container"><span>COEXIST</span><span class="hero-bottom-line"></span><span>UNDERSTAND</span><span class="hero-bottom-line"></span><span>COLLABORATE</span><span class="hero-bottom-line"></span><span>EVOLVE</span></div>
@@ -176,4 +177,21 @@
  });
 })();
 </script>
+<script>
+(() => {
+ const button=document.querySelector('#motion-toggle'),hero=document.querySelector('.hero');
+ if(!button||!hero)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let enabled=!reduced,visible=true;
+ try{const saved=localStorage.getItem('homonova-motion');if(saved==='on')enabled=true;if(saved==='off')enabled=false;}catch(e){}
+ const apply=()=>{document.body.classList.toggle('motion-paused',!(enabled&&visible));button.textContent=enabled?'Pause motion':'Play motion';button.setAttribute('aria-pressed',String(enabled));};
+ button.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem('homonova-motion',enabled?'on':'off');}catch(e){}apply();});
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);apply();},{threshold:0.05});observer.observe(hero);}
+ apply();
+})();
+</script>
+<style>
+body.motion-paused .hero-art *,
+body.motion-paused .vision-visual * { animation-play-state: paused !important; }
+</style>
 </body></html>
