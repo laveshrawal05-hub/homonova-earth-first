@@ -62,6 +62,8 @@ Collect no personal data unless it is necessary for a defined and separately app
 
 The informational website loads web fonts from Google Fonts. The homepage stores a visitor's motion preference in that browser's local storage when the visitor chooses a setting. Public GitHub Discussions posts and replies are visible to the public and are subject to GitHub's own services and policies. The current project does not offer a secure or confidential complaints channel. Do not send sensitive personal information through public discussions, the public project email or LinkedIn.
 
+**Privacy within unity:** collaboration, shared intelligence or community membership must not be treated as consent to total disclosure. Personal thoughts, private relationships and personal spaces should remain private by default. Sharing should be informed, specific, selective and revocable where access can technically be withdrawn. Collect only what is necessary, explain unavoidable metadata and retention limits, and do not promise that deletion can reverse copies already received by others. Privacy does not remove fair accountability for conduct that harms others.
+
 Any future collection or processing of identifiable or sensitive information requires a separate data-purpose statement, minimisation plan, retention and deletion rules, security controls, legal assessment and appropriate independent review before it begins.
 
 ## 8. Security, accessibility and misuse prevention
