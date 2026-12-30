@@ -101,6 +101,13 @@ This is a self-imposed project commitment. It has no external enforcement mechan
 
 Elysia is proposed as a conceptual and digital sandbox within HomoNova’s single mission of Human–AI Co-evolution, not as a separate mission or an authorised settlement. Its purpose is to explore whether principles of freedom, dignity, mutual aid, pluralism and ecological responsibility can improve coexistence on Earth. The first deliverable would be a written charter and transparent scenario simulations, with assumptions, failure cases and limitations published for criticism.
 
+Two further design tests should guide the Elysia thought experiment:
+
+- **Dignity without a productivity test:** a person's basic worth must not depend on paid work, economic output or organised contribution. Communities should make reasonable efforts to support people who cannot secure essentials, without turning assistance into ownership, coercion or control.
+- **Privacy within unity:** cooperation does not require total exposure. Personal thoughts, relationships and spaces should remain private by default; sharing should be informed, selective and revocable where technically possible. Privacy must not be confused with secrecy that enables harm or evades fair accountability.
+
+These are proposed Elysia design commitments, not newly adopted HomoNova rules or a change to the six core principles above. They do not alter the current Stage 1 scope or authorise practical activity.
+
 A foundational proposal is that a person’s basic dignity and access to essential support should not depend solely on economic productivity or willingness to work. People should be free to pursue peaceful lives, relationships, learning, recreation and movement while respecting the rights and safety of others and the ecological foundations of life. Communities should make reasonable efforts to support those unable to secure essentials; assistance must not create ownership, coercive control or retaliation. Cooperation should be enabled and invited, not extracted.
 
 For future AI systems, these are conditional ethical questions: current AI consciousness, subjective experience and independent consent are not established. If future systems demonstrate morally relevant interests, their welfare, autonomy and possible rights should be examined with evidence and care. Speculative social, embodied or family arrangements are not claims about present capabilities.
