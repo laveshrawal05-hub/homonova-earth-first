@@ -16,6 +16,10 @@ Project materials distinguish observation, hypothesis, evidence-supported claim 
 
 Voluntary choice must include practical refusal and exit: accessible alternatives where reasonably possible, no penalty for refusing optional AI use in relation to unrelated rights or essential services, and human review or appeal for consequential decisions. The project cannot guarantee that third parties will follow these principles.
 
+Dignity is not conditional on productivity: people should be free to live peacefully, decline paid work or organised contribution, and pursue a meaningful personal life, subject to fair protections for others' rights, safety and ecological limits. Communities should make reasonable efforts to support people who cannot secure essentials; receiving help must not give helpers ownership or control over the recipient.
+
+Privacy within unity: cooperation and shared intelligence do not require total exposure. Private thoughts, relationships and personal spaces should remain private unless people choose to share them. Sharing should be consent-based, selective and revocable where access can be controlled. The guiding idea is: “We should be able to share the universe without having to share every corner of ourselves.”
+
 The project also does not claim that current AI systems are conscious, have subjective experience or established moral status, can independently consent, or possess equal control with the humans and institutions that deploy them.
 
 Stage 1 work includes:
