@@ -1,4 +1,4 @@
-# HomoNova Scope v1.0
+# HomoNova Scope v1.1
 
 **Status: Proposed project scope v1.1, 30 December 2026. NOT FORMALLY ADOPTED.** Publishing or merging this document does not by itself constitute adoption or authorise a technical or research programme.
 

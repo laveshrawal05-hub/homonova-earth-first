@@ -23,8 +23,8 @@ HomoNova is a proposal under development. It has no established institution, lab
 
 The project uses the six principles stated in [HomoNova Scope](SCOPE.md):
 1. Coexistence, not domination.
-2. Mutual development.
-3. Voluntary choice.
+2. Mutual development without assumed symmetry.
+3. Voluntary choice and meaningful exit.
 4. Autonomy, rights and pluralism.
 5. Safety and accountability.
 6. Truth and humility.
