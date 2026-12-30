@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const BASE = 'http://127.0.0.1:4173';
-const ROUTES = ['/', '/explore.html', '/play.html', '/brain.html', '/ai-review.html', '/contribute.html', '/updates.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
+const ROUTES = ['/', '/explore.html', '/play.html', '/brain.html', '/questions.html', '/ai-review.html', '/contribute.html', '/updates.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
 const errors = [];
 
 async function waitForServer() {
@@ -105,7 +105,7 @@ async function checkNoHorizontalOverflow(page, route) {
       await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
       assert(await page.locator('.site-header .brand').isVisible(), route + ' missing shared HomoNova header');
       const navLabels = await page.locator('#site-nav a').evaluateAll(links => links.map(link => link.textContent.trim()));
-      assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Explore', 'AI Review', 'Contribute', 'Updates', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
+      assert.deepEqual(navLabels, ['Mission', 'Principles', 'Articles', 'Explore', 'Questions', 'AI Review', 'Contribute', 'Elysia', 'Updates', 'Discussion ↗'], route + ' navigation tabs differ from the shared site navigation');
       assert(await page.locator('a[href*="arena.html"]').count() === 0, route + ' still links to the removed game arena');
       assert(await page.locator('#site-nav').evaluate(el => getComputedStyle(el).display === 'flex'), route + ' desktop navigation is hidden');
       const fontFamilies = await page.locator('h1').first().evaluate(el => getComputedStyle(el).fontFamily);
@@ -190,9 +190,9 @@ async function checkNoHorizontalOverflow(page, route) {
 
     // The public project log distinguishes a shipped website change from research approval.
     await page.goto(BASE + '/updates.html', { waitUntil: 'domcontentloaded' });
-    assert(await page.locator('.update-record').count() === 4, 'project changelog should show all four documented site changes');
+    assert(await page.locator('.update-record').count() === 5, 'project changelog should show all five documented entries');
     assert(await page.locator('a[href*="/pull/12"]').count() >= 1, 'scope and discovery update should link to its source pull request');
-    assert((await page.locator('.update-status').first().textContent()).includes('Merged & deployed'), 'project update deployment status is missing');
+    assert(await page.locator('.update-status').evaluateAll(items => items.some(item => item.textContent.includes('Merged & deployed'))), 'project changelog must identify merged and deployed entries');
     assert(await page.locator('a[href*="/pull/9"]').count() >= 1, 'project update should link to its source pull request');
     assert(await page.locator('a[href*="/pull/11"]').count() >= 1, 'contribution register milestone should link to its source pull request');
     assert((await page.locator('body').textContent()).includes('not synchronised automatically'), 'project log should explain its manual maintenance boundary');

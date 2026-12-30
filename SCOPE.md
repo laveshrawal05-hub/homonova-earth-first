@@ -1,6 +1,6 @@
-# HomoNova Scope v1.0
+# HomoNova Scope v1.1
 
-**Status: Proposed project scope, 29 December 2026. Not formally adopted.** Publishing or merging this document does not by itself constitute adoption or authorise a technical or research programme.
+**Status: Proposed project scope v1.1, 30 December 2026. NOT FORMALLY ADOPTED.** Publishing or merging this document does not by itself constitute adoption or authorise a technical or research programme.
 
 ## 1. One core mission
 
@@ -12,7 +12,53 @@ HomoNova is a long-term vision and research initiative exploring the coexistence
 
 For HomoNova, **human–AI co-evolution** means reciprocal change over time in which people shape AI systems through design, training, configuration, governance and use, while AI systems and their deployment in turn influence human knowledge, behaviour, skills, decisions and institutions.
 
-This is a working social and technological definition, not a claim about biological evolution. It is not automatically beneficial, and it is not synonymous with merging or integrating a human body or mind with AI. A conversation may change the immediate context of a system, but should not be assumed to train or change the underlying model unless the particular service explicitly provides that capability.
+This is a working social and technological definition, not a claim that strict biological co-evolution has already been demonstrated. It is not automatically beneficial, and it is not synonymous with merging or integrating a human body or mind with AI. A conversation may change the immediate context of a system, but should not be assumed to train or change the underlying model unless the particular service explicitly provides that capability.
+
+In this project, **shared intelligence** means complementary work: people contribute goals, context, judgement, values and accountability, while AI systems may contribute capabilities such as language processing, retrieval or computation. The phrase does not mean a merged mind, equal agency, identical interests or shared moral status.
+
+### Present-day asymmetry and co-adaptation
+
+The present relationship is materially asymmetric. People and organisations design, train, configure, own or operate infrastructure for, deploy, update, restrict and shut down current AI systems. AI outputs and AI-enabled services can in turn influence people's knowledge, behaviour, skills, decisions and institutions, sometimes at significant scale. That influence is real, but it is not equivalent control.
+
+Current AI systems have not demonstrated an independent ability comparable to a person's ability to negotiate deployment terms, give informed consent, enforce rights or leave an institution or service on their own authority. Responsibility for systems remains with the people and institutions that design, provide, deploy or control them. This is a description of the present governance relationship, not a permanent conclusion about every possible future system.
+
+For many present-day interactions, **co-adaptation** or **reciprocal influence under human direction** is more precise than implying equal evolutionary agency. In the strict biological sense, co-evolution usually concerns reciprocal evolutionary change or selection between populations over generations. HomoNova uses human–AI co-evolution as a long-range social and technological mission frame; it does not claim that the strict biological meaning has been established for humans and AI systems.
+
+### Voluntary choice must include practical exit
+
+Voluntary participation is more than a checkbox or a formal statement that someone may refuse. Any future HomoNova proposal or tool that affects people must examine whether refusal is realistically possible, including where AI is embedded in employment, education, healthcare, public services, platform access or other essential opportunities.
+
+At minimum, a future proposal should:
+- explain when AI is being used, who operates or controls it, its material limits and the consequences of using or refusing it;
+- provide an accessible, workable non-AI route where reasonably possible, especially where essential services or rights are involved;
+- avoid making acceptance of an optional AI feature a condition for unrelated rights, essential services or opportunities;
+- provide a way to pause or leave the interaction, withdraw from the activity and seek human review or appeal where decisions have significant consequences;
+- explain relevant limits on withdrawal, data retention, deletion or records before participation; and
+- assess hidden pressure, dependency, unequal bargaining power and the practical or economic cost of saying no.
+
+HomoNova cannot guarantee that outside employers, institutions, platforms or service providers will follow these principles. Project materials must identify that limitation and must not present a voluntary-choice statement as proof that third-party coercion has been prevented.
+
+### What HomoNova does not claim
+
+HomoNova does not claim that:
+- current AI systems are conscious, sentient, have subjective experience or possess established moral status;
+- current AI systems have demonstrated independent consent capacity, human-equivalent agency or equal control over the systems and institutions that deploy them;
+- human–AI influence today is symmetrical, or that the phrase shared intelligence implies a merged mind or equal moral standing;
+- deeper human–AI integration is currently feasible, safe, beneficial or desirable;
+- a strict biological process of human–AI co-evolution has already been demonstrated, or that co-evolution guarantees progress; or
+- conversational fluency, first-person language, a robot body or an interface by itself establishes consciousness, subjective experience or independent agency.
+
+These are limits on what the project currently asserts, not declarations that every future possibility has been disproved. Claims may be revised when credible evidence justifies revision.
+
+### Evidence labels and progression criteria
+
+Project materials should distinguish four levels:
+1. **Observation:** a directly described capability, event or behaviour, with the system, task, version, date and conditions identified where possible.
+2. **Hypothesis:** a proposed explanation or future possibility that remains to be tested. Assumptions, alternatives and unknowns should be stated.
+3. **Evidence-supported claim:** a narrow claim supported by traceable sources appropriate to the question, with methods, context, dates, uncertainty, conflicting findings and limitations disclosed. Independent replication or corroboration should be considered where relevant; one benchmark or demonstration does not establish a universal capability.
+4. **Eligible for higher-stage consideration:** a proposal that has met the relevant stage-entry requirements and has a documented technical, ethical, legal, privacy, power-asymmetry and refusal/exit assessment, with material public criticism considered. This label is not approval, funding, safety clearance or permission to conduct an activity.
+
+A claim may be evidence-supported without making a proposed activity safe or authorised. Stage progression remains governed by the roadmap below; no claim or review automatically moves HomoNova beyond Stage 1.
 
 ## 2. What the mission explores
 
@@ -28,8 +74,8 @@ These are connected questions under one mission, not separate departments. Manip
 ## 3. Foundational principles
 
 1. **Coexistence, not domination.** Avoid designs and institutions that concentrate unchecked power in either human or AI actors.
-2. **Mutual development.** Seek better understanding and constructive collaboration while acknowledging differences and asymmetries.
-3. **Voluntary choice.** No forced fusion, coercion or penalty for refusal or withdrawal.
+2. **Mutual development without assumed symmetry.** Seek better understanding and constructive collaboration while acknowledging present differences in control, capability, resources and accountability; do not imply equal agency or moral status.
+3. **Voluntary choice and meaningful exit.** No forced fusion, coercion or penalty for refusal or withdrawal; examine whether people can realistically decline, challenge and leave.
 4. **Autonomy, rights and pluralism.** Protect human dignity, bodily autonomy, privacy and lawful rights; respect diversity, freedom of thought and different legitimate life choices.
 5. **Safety and accountability.** Do not turn speculation into experiments or deployment. Require appropriate expertise, independent review and clear human responsibility before higher-risk activity.
 6. **Truth and humility.** Distinguish evidence, hypotheses and speculation. Do not claim current AI consciousness, subjective experience or independent consent as fact.

@@ -1,6 +1,6 @@
 # HomoNova Charter
 
-**Draft 1.1 — proposed 29 December 2026. NOT ADOPTED.**  
+**Draft 1.2 — proposed 30 December 2026. NOT ADOPTED.**  
 This is a proposed internal project charter, not a statute, contract, legal instrument or statement of law. It does not override applicable law. Publication or merge does not by itself adopt this charter.
 
 ## Founding statement
@@ -23,8 +23,8 @@ HomoNova is a proposal under development. It has no established institution, lab
 
 The project uses the six principles stated in [HomoNova Scope](SCOPE.md):
 1. Coexistence, not domination.
-2. Mutual development.
-3. Voluntary choice.
+2. Mutual development without assumed symmetry.
+3. Voluntary choice and meaningful exit.
 4. Autonomy, rights and pluralism.
 5. Safety and accountability.
 6. Truth and humility.
@@ -34,6 +34,10 @@ These principles are intended to be read consistently across the website, Scope,
 ## 4. Choice, operational autonomy and accountability
 
 No person may be pressured or penalised for refusing, withdrawing or choosing not to use a technology. Discussion of possible futures does not create an obligation to participate.
+
+Meaningful choice requires a realistic way to decline, pause or leave, not merely a consent checkbox. Any future proposal must explain the system and its operator, material limits and consequences; assess refusal costs and institutional pressure; provide an accessible non-AI alternative where reasonably possible; and provide human review or appeal for consequential decisions. Refusing optional AI use must not be made a condition for unrelated rights, essential services or opportunities.
+
+The project must examine how employment, education, healthcare, public services, platform access and economic dependence could make a nominally voluntary choice coercive in practice. HomoNova cannot guarantee the behaviour of third parties and must not describe its own principles as a guarantee that outside institutions will comply.
 
 **Operational autonomy is not moral agency or consent.** An AI-enabled system may perform multi-step tasks or take actions with limited supervision; that describes its operational capabilities. It does not establish consciousness, moral agency or the capacity to give informed consent. A named human or accountable institution remains responsible for decisions and actions carried out through systems they deploy or control.
 
@@ -61,7 +65,7 @@ No person acting for HomoNova may penalise, threaten, exclude, intimidate or exp
 
 Any concern about safety, harm, consent, rights or retaliation triggers an immediate pause of the affected activity, whether or not the person raising the concern is represented by others. **The founder cannot override, dismiss or unilaterally lift that pause.**
 
-An affected activity may restart only after a designated independent contact has reviewed the concern, documented the reasons and safeguards for restarting, and confirmed that required permissions and consent remain in place. If no independent contact is in post, the activity remains paused. No future participant-facing activity may begin until an appropriate private reporting route and independent contact have been established.
+An affected activity may restart only after a designated independent contact has completed a written review, confirmed that the concern has been addressed, and concluded that no unresolved safety, harm, consent, rights or retaliation issue remains. The contact must document the reasons for restarting, the safeguards and monitoring required, and confirm that all necessary permissions and consent remain current. If the concern cannot be resolved, the evidence is incomplete, the partner or affected people have withdrawn consent, or no independent contact is in post, the affected activity remains paused. The founder cannot substitute their own judgement for this independent closure decision.
 
 The current project has no independent complaints officer or confidential reporting service. Its public contact channels must not be described as such.
 
@@ -77,7 +81,7 @@ HomoNova must not imply that it has funding, staff, partners, approvals, facilit
 
 ## 11. Scope, amendments and review
 
-The current proposed scope is defined in [HomoNova Scope v1.0](SCOPE.md). No separate programme, department, tool or platform may be presented as active unless a written scope amendment demonstrates its direct connection to Human–AI Co-evolution and is reviewed before publication.
+The current proposed scope is defined in [HomoNova Scope v1.1](SCOPE.md). No separate programme, department, tool or platform may be presented as active unless a written scope amendment demonstrates its direct connection to Human–AI Co-evolution and is reviewed before publication.
 
 ### Disposition of protections and provisions in archived Charter draft 0.3
 

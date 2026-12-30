@@ -1,6 +1,6 @@
 # Human–AI Ethics & Safeguards
 
-**Draft 1.1 — proposed 29 December 2026. NOT ADOPTED.**  
+**Draft 1.2 — proposed 30 December 2026. NOT ADOPTED.**  
 This proposed project policy does not replace applicable law, professional standards, institutional review or regulatory approval. Publication or merge does not by itself adopt it or authorise activity.
 
 ## 1. Purpose and present status
@@ -29,7 +29,11 @@ If HomoNova later systematically collects, codes, analyses or publishes public c
 
 ## 4. Consent, autonomy and withdrawal
 
-No one should be coerced, manipulated, deceived or penalised for refusing or withdrawing from a future project activity. Consent, where relevant in an independently reviewed and authorised future activity, must be informed, specific, freely given, understandable and revocable within clearly explained limits. A person's refusal must not affect access to unrelated services, rights or opportunities.
+No one should be coerced, manipulated, deceived or penalised for refusing or withdrawing from a future project activity. Consent, where relevant in an independently reviewed and authorised future activity, must be informed, specific, freely given, understandable and revocable within clearly explained limits. A person's refusal must not affect access to unrelated services, rights or essential opportunities.
+
+A future proposal must make refusal practical, not merely formal. It should explain when AI is involved, who operates or controls it, material limitations, data practices and consequences; provide an accessible non-AI alternative where reasonably possible; and provide a clear way to pause, exit, withdraw and seek human review or appeal where decisions have significant consequences. It must assess whether employment, education, healthcare, public services, platform access, economic dependence or unequal bargaining power could make participation feel compulsory. Relevant limits on withdrawal, records and deletion must be explained before participation.
+
+HomoNova cannot guarantee the conduct of outside institutions, employers, platforms or service providers. It must identify that limitation, avoid presenting its own principles as an enforceable third-party guarantee, and not endorse making optional AI use a condition of unrelated rights or essential services.
 
 ## 5. Present-day AI influence and human autonomy
 
@@ -47,6 +51,8 @@ These safeguards do not claim to settle questions about AI subjective experience
 Do not claim that current AI systems are conscious, sentient or possess subjective experience unless strong, relevant evidence supports the claim. Do not present unresolved questions about future AI systems as already settled.
 
 An AI-enabled system may have operational autonomy: it may carry out multi-step tasks or actions with varying levels of supervision. Operational autonomy is distinct from moral agency and the capacity to give informed consent. A system's ability to act does not transfer responsibility away from the humans or institutions that design, deploy, configure or control it.
+
+The present relationship is asymmetric: people and organisations set objectives, training and deployment conditions, control infrastructure and access, and can usually update, restrict or shut down deployed systems. AI outputs can materially influence people and institutions, but influence is not the same as equivalent control. Current systems have not demonstrated an independent ability comparable to a person's ability to negotiate terms, consent to deployment, enforce rights or leave an institution on their own authority. Human operators and deployers remain accountable for decisions and actions taken through systems they control.
 
 Clearly separate observable capability, system design, philosophical interpretation and speculation. An AI-generated statement is not an independent review, verified fact, institutional endorsement or binding decision. Human authors remain responsible for what they publish under the project name.
 
@@ -84,7 +90,7 @@ No person acting for HomoNova may penalise, threaten, exclude, intimidate or exp
 
 Any concern about safety, harm, consent, rights or retaliation triggers an immediate pause of the affected activity, whether or not the person raising the concern is represented by others. **The founder cannot override, dismiss or unilaterally lift that pause.**
 
-An affected activity may restart only after a designated independent contact has reviewed the concern, documented the reasons and safeguards for restarting, and confirmed that required permissions and consent remain in place. If no independent contact is in post, the activity remains paused. No future participant-facing activity may begin until an appropriate private reporting route and independent contact have been established.
+An affected activity may restart only after a designated independent contact has completed a written review, confirmed that the concern has been addressed, and concluded that no unresolved safety, harm, consent, rights or retaliation issue remains. The contact must document the reasons for restarting, the safeguards and monitoring required, and confirm that all necessary permissions and consent remain current. If the concern cannot be resolved, the evidence is incomplete, the partner or affected people have withdrawn consent, or no independent contact is in post, the affected activity remains paused. The founder cannot substitute their own judgement for this independent closure decision.
 
 The present project has no independent complaints officer or confidential reporting service. Public email, LinkedIn and GitHub Discussions must not be described as confidential or independent complaints channels.
 

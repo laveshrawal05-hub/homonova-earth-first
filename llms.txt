@@ -6,11 +6,19 @@
 
 Human–AI co-evolution: reciprocal change over time as people shape AI through design, training, configuration, governance and use, while AI systems and their deployment influence human knowledge, behaviour, skills, decisions and institutions.
 
-The project examines this relationship while protecting autonomy, rights, diversity, accountability and voluntary choice.
+The project examines this relationship while protecting autonomy, rights, diversity, accountability and voluntary choice. The present relationship is asymmetric: people and organisations control system design, training, infrastructure, deployment and shutdown, while AI outputs can influence people and institutions. Many present interactions are more precisely described as co-adaptation or reciprocal influence under human direction. “Shared intelligence” means complementary capabilities, not a merged mind or equal agency.
 
 ## Current stage and scope
 
-Stage 1 is limited to foundations and public discussion:
+Stage 1 is limited to foundations and public discussion. It does not authorise experiments, participant recruitment, sensitive-data collection, prototypes or deployment.
+
+Project materials distinguish observation, hypothesis, evidence-supported claim and eligibility for higher-stage consideration. Evidence for a narrow capability does not by itself establish safety, general capability or permission to act. No claim or review automatically moves HomoNova beyond Stage 1.
+
+Voluntary choice must include practical refusal and exit: accessible alternatives where reasonably possible, no penalty for refusing optional AI use in relation to unrelated rights or essential services, and human review or appeal for consequential decisions. The project cannot guarantee that third parties will follow these principles.
+
+The project also does not claim that current AI systems are conscious, have subjective experience or established moral status, can independently consent, or possess equal control with the humans and institutions that deploy them.
+
+Stage 1 work includes:
 - Clarifying concepts, definitions, assumptions and scope.
 - Examining present-day AI capabilities, limitations and failure modes.
 - Exploring human–AI collaboration, interfaces, robotics and embodiment.
@@ -41,7 +49,7 @@ The project does not assume that present-day AI systems are conscious, have subj
 - AI review guide: https://laveshrawal05-hub.github.io/homonova-earth-first/ai-review.html
 - Public GitHub Discussions: https://github.com/laveshrawal05-hub/homonova-earth-first/discussions
 - Repository and source documents: https://github.com/laveshrawal05-hub/homonova-earth-first
-- Scope v1.0: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/SCOPE.md
+- Scope v1.1: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/SCOPE.md
 - Proposed Charter: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/CHARTER.md
 - Human–AI Ethics & Safeguards: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/HUMAN-AI-ETHICS.md
 
