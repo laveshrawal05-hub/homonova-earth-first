@@ -2,7 +2,9 @@
 
 HomoNova is an independent, early-stage vision and research initiative exploring the coexistence and co-evolution of humans and artificial intelligence.
 
-**Core mission:** advance mutual understanding, shared intelligence and new forms of collaboration, while protecting autonomy, rights, diversity and the freedom of every participant to choose their own future.
+**Core mission:** explore Human–AI Co-evolution while protecting autonomy, rights, diversity, accountability and voluntary choice. “Shared intelligence” means complementary human judgement and AI-supported capabilities, not a merged mind or equal present-day agency.
+
+The present relationship is asymmetric: people and organisations currently control most system design, deployment, infrastructure, access and shutdown decisions, while AI systems can still materially influence human behaviour and institutions. Many present interactions are better described as co-adaptation or reciprocal influence under human direction. The use of “co-evolution” is a long-range social and technological mission frame, not a claim that strict biological co-evolution has already been demonstrated.
 
 ## Current scope
 
@@ -13,11 +15,11 @@ The single active focus is **Human–AI Co-evolution**. The project examines:
 - autonomy, rights, safety, accountability and unresolved questions about future AI systems;
 - long-term hypotheses about deeper co-evolution, without presenting them as established technology.
 
-This is a concept and public discussion project. It is not an established institution, company, laboratory, funded research programme, scientific consensus or implemented human–AI integration project. No human–AI integration technology is being tested or deployed through HomoNova. The concept notes are not peer-reviewed papers.
+This is a concept and public discussion project at Stage 1 — Foundations. It is not an established institution, company, laboratory, funded research programme, scientific consensus or implemented human–AI integration project. No human–AI integration technology is being tested or deployed through HomoNova. The concept notes are not peer-reviewed papers. The project does not claim current AI consciousness, subjective experience, independent consent capacity, equal agency or the feasibility or desirability of future integration.
 
 ## Scope and governance documents
 
-- [HomoNova Scope v1.0](SCOPE.md) — current mission, scope boundaries and roadmap.
+- [HomoNova Scope v1.1](SCOPE.md) — current mission, asymmetry, meaningful exit, non-claims, evidence labels, scope boundaries and roadmap.
 - [Proposed HomoNova Charter](CHARTER.md) — draft foundational commitments; not adopted.
 - [Human–AI Ethics & Safeguards](HUMAN-AI-ETHICS.md) — proposed safety and ethics boundaries; not adopted.
 
