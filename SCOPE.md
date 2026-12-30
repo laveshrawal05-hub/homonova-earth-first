@@ -80,6 +80,14 @@ These are connected questions under one mission, not separate departments. Manip
 5. **Safety and accountability.** Do not turn speculation into experiments or deployment. Require appropriate expertise, independent review and clear human responsibility before higher-risk activity.
 6. **Truth and humility.** Distinguish evidence, hypotheses and speculation. Do not claim current AI consciousness, subjective experience or independent consent as fact.
 
+### Proposed Elysia design considerations
+
+Elysia is a conceptual and digital sandbox within the single Human–AI Co-evolution mission. Its proposed design tests include:
+- **Dignity without a productivity test:** peaceful non-participation in paid work or organised contribution must not, by itself, make a person less deserving of dignity. Communities should make reasonable efforts to support people who cannot secure essentials, without coercive dependency or control.
+- **Privacy within unity:** shared work and community life should not require total disclosure. Private thoughts, relationships and personal spaces remain private by default; sharing should be informed, selective and revocable where technically possible.
+
+These considerations are proposals for the Elysia thought experiment, not an expansion of the six core principles, a new programme or authorisation for a real-world pilot. They must be examined alongside the rights, safety, accountability and ecological limits already described in this scope.
+
 ## 4. Deferred or archived directions
 
 The following are not active programmes and are not part of the present roadmap:
