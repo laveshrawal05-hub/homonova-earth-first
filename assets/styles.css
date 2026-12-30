@@ -2042,17 +2042,6 @@ body.motion-running .cosmic-asteroid { animation-play-state: running !important;
 .site-nav a { white-space: nowrap; }
 .site-nav .nav-cta { padding: 10px 13px; }
 
-.hero-update-link {
-  display: inline-flex;
-  margin: 17px 0 0 7px;
-  padding-bottom: 3px;
-  border-bottom: 1px solid rgba(190,229,202,.42);
-  color: #c6e5d0;
-  font-size: 11px;
-  font-weight: 700;
-}
-.hero-update-link:hover { color: #fff; }
-
 .community-section {
   overflow: hidden;
   background: radial-gradient(ellipse at 85% 15%, rgba(51,112,100,.3), transparent 42%), #071b22;
