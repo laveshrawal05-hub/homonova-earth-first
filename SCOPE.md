@@ -1,6 +1,6 @@
 # HomoNova Scope v1.1
 
-**Status: Proposed project scope v1.1, 30 December 2026. NOT FORMALLY ADOPTED.** Publishing or merging this document does not by itself constitute adoption or authorise a technical or research programme.
+**Status: Proposed project scope v1.2, 1 January 2027. NOT FORMALLY ADOPTED.** Publishing or merging this document does not by itself constitute adoption or authorise a technical or research programme.
 
 ## 1. One core mission
 
@@ -67,7 +67,10 @@ The mission may examine:
 - human–AI collaboration, communication and complementary intelligence;
 - interfaces, tools, robotics and embodiment as ways systems interact with the world;
 - autonomy, informed choice, rights, safety, accountability, privacy and the social effects of increasingly capable AI;
-- long-term hypotheses about deeper forms of human–AI co-evolution or integration, without presenting them as established or currently feasible.
+- long-term hypotheses about deeper forms of human–AI co-evolution or integration, without presenting them as established or currently feasible;
+- how sensing, action, context and feedback may ground learning in physical or digital environments, without equating measurable processing with subjective experience;
+- plural, optional forms of embodiment, including software-only, robotic, human-compatible, biohybrid and biologically inspired forms; and
+- long-range hypotheses about regenerative biology, self-repair, sensory extension and cognitive assistance, labelled as speculative and subject to separate technical, ethical and legal assessment.
 
 These are connected questions under one mission, not separate departments. Manipulation, misleading human-likeness, emotional dependency, skill erosion and the power of AI operators are relevant because they can affect people's autonomy today.
 
@@ -79,6 +82,14 @@ These are connected questions under one mission, not separate departments. Manip
 4. **Autonomy, rights and pluralism.** Protect human dignity, bodily autonomy, privacy and lawful rights; respect diversity, freedom of thought and different legitimate life choices.
 5. **Safety and accountability.** Do not turn speculation into experiments or deployment. Require appropriate expertise, independent review and clear human responsibility before higher-risk activity.
 6. **Truth and humility.** Distinguish evidence, hypotheses and speculation. Do not claim current AI consciousness, subjective experience or independent consent as fact.
+
+### Three non-negotiable orientation commitments
+
+These commitments guide how the six principles are interpreted. They do not create additional missions or authorise new activities.
+
+1. **Earth and living ecosystems come first.** Human and technological development must respect ecological limits and protect the living systems that sustain life. This is a cross-cutting constraint—not permission to launch a separate environmental programme or conduct fieldwork.
+2. **Dignity and freedom for every intelligence.** Human dignity and rights apply now. If future artificial or other non-human systems provide credible evidence of morally relevant interests, their welfare, autonomy and possible rights should be examined seriously. This does not assert that current AI systems have consciousness, subjective experience or independent consent capacity.
+3. **Evolution by choice, never by force.** No person should be compelled to fuse with AI, accept augmentation, change identity or adopt a particular body. No future form of intelligence should be forced into an embodiment or role; where credible independent interests and choice capacities exist, meaningful refusal and exit must be examined. Current systems are not assumed to possess such consent capacity.
 
 ### Proposed Elysia design considerations
 
@@ -96,7 +107,7 @@ The following are not active programmes and are not part of the present roadmap:
 - standalone health, regenerative medicine, energy, materials or extreme-environment programmes;
 - Research Challenge 001 and other domain-specific research pilots.
 
-Environmental responsibility and respect for people and ecosystems remain general ethical considerations, not separate mission pillars.
+Earth-first stewardship is a non-negotiable, cross-cutting constraint on the mission. It does not reinstate a standalone environmental research programme, authorise fieldwork or create a parallel mission.
 
 ## 5. Activities not authorised by this scope
 
