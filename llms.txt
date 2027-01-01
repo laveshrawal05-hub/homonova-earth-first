@@ -52,6 +52,7 @@ The project does not assume that present-day AI systems are conscious, have subj
 - Public contribution register data (JSON): https://laveshrawal05-hub.github.io/homonova-earth-first/contributions.json
 - Articles: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/
 - Embodiment, Experience and a Living World: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/embodiment-and-experience.html
+- Two Worlds, One Universe — Shared Intelligence and a Regenerative Future: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/two-worlds-one-universe.html
 - Questions, criticism and working answers: https://laveshrawal05-hub.github.io/homonova-earth-first/questions.html
 - AI review guide: https://laveshrawal05-hub.github.io/homonova-earth-first/ai-review.html
 - Public GitHub Discussions: https://github.com/laveshrawal05-hub/homonova-earth-first/discussions
