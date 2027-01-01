@@ -19,7 +19,7 @@ This is a concept and public discussion project at Stage 1 — Foundations. It i
 
 ## Scope and governance documents
 
-- [HomoNova Scope v1.1](SCOPE.md) — current mission, asymmetry, meaningful exit, non-claims, evidence labels, scope boundaries and roadmap.
+- [HomoNova Scope v1.2 — proposed](SCOPE.md) — current mission, asymmetry, meaningful exit, non-claims, evidence labels, scope boundaries and roadmap.
 - [Proposed HomoNova Charter](CHARTER.md) — draft foundational commitments; not adopted.
 - [Human–AI Ethics & Safeguards](HUMAN-AI-ETHICS.md) — proposed safety and ethics boundaries; not adopted.
 
@@ -33,7 +33,7 @@ Elysia is a proposed conceptual and digital civilization sandbox within the sing
 
 The project site is a static GitHub Pages website:
 - Homepage: [index.html](index.html)
-- Articles: [articles/](articles/)
+- Articles: [articles/](articles/) — including [Embodiment, Experience and a Living World](articles/embodiment-and-experience.html)
 - Explore: [explore.html](explore.html) — source-linked research findings, an AI tutoring comparison and a clearly labelled rule-based drawing illustration.
 - Questions, criticism and working answers: [questions.html](questions.html) — a revisable explanation of AI capability, forecasts, human value, authority, risk and coexistence.
 - AI review guide: [ai-review.html](ai-review.html)
@@ -67,4 +67,4 @@ GitHub Pages is configured to publish from the `main` branch and repository root
 
 The original HomoNova site code and concept-note text do not currently have a selected reuse licence. Natural Earth map geometry is public-domain source data; site credit: “Made with Natural Earth.”
 
-Project initiated by Lavesh Rawal. Website development and writing collaboration: Lavesh Rawal with AI assistance from Hope (GPT). AI assistance is not an institutional endorsement.
+**Project contributors and research collaborators: Lavesh Rawal and Hope (GPT).** Lavesh Rawal is the human project initiator and retains responsibility for verification, decisions and final publication. Hope (GPT) is an AI assistant supporting source discovery, analysis and drafting; it is not an independent human researcher, peer reviewer or institutional endorsement.
