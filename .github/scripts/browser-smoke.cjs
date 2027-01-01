@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const BASE = 'http://127.0.0.1:4173';
-const ROUTES = ['/', '/explore.html', '/play.html', '/brain.html', '/questions.html', '/ai-review.html', '/contribute.html', '/updates.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/homonova-earth-first/404.html'];
+const ROUTES = ['/', '/explore.html', '/play.html', '/brain.html', '/questions.html', '/ai-review.html', '/contribute.html', '/updates.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/articles/embodiment-and-experience.html', '/homonova-earth-first/404.html'];
 const errors = [];
 
 async function waitForServer() {
@@ -190,11 +190,12 @@ async function checkNoHorizontalOverflow(page, route) {
 
     // The public project log distinguishes a shipped website change from research approval.
     await page.goto(BASE + '/updates.html', { waitUntil: 'domcontentloaded' });
-    assert(await page.locator('.update-record').count() === 5, 'project changelog should show all five documented entries');
+    assert(await page.locator('.update-record').count() === 6, 'project changelog should show all six documented entries');
     assert(await page.locator('a[href*="/pull/12"]').count() >= 1, 'scope and discovery update should link to its source pull request');
     assert(await page.locator('.update-status').evaluateAll(items => items.some(item => item.textContent.includes('Merged & deployed'))), 'project changelog must identify merged and deployed entries');
     assert(await page.locator('a[href*="/pull/9"]').count() >= 1, 'project update should link to its source pull request');
     assert(await page.locator('a[href*="/pull/11"]').count() >= 1, 'contribution register milestone should link to its source pull request');
+    assert(await page.locator('a[href*="/pull/16"]').count() >= 1, 'Earth-first embodiment update should link to its source pull request');
     assert((await page.locator('body').textContent()).includes('not synchronised automatically'), 'project log should explain its manual maintenance boundary');
     assert(await page.locator('a[href="llms.txt"]').count() === 1, 'project updates should link to the plain-text project brief');
     await page.waitForFunction(() => document.querySelector('#contribution-list')?.getAttribute('aria-busy') === 'false');

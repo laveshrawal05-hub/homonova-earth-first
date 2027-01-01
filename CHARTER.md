@@ -1,6 +1,6 @@
 # HomoNova Charter
 
-**Draft 1.2 — proposed 30 December 2026. NOT ADOPTED.**  
+**Draft 1.3 — proposed 1 January 2027. NOT ADOPTED.**  
 This is a proposed internal project charter, not a statute, contract, legal instrument or statement of law. It does not override applicable law. Publication or merge does not by itself adopt this charter.
 
 ## Founding statement
@@ -31,9 +31,15 @@ The project uses the six principles stated in [HomoNova Scope](SCOPE.md):
 
 These principles are intended to be read consistently across the website, Scope, Charter and Human–AI Ethics & Safeguards document.
 
+### Three non-negotiable orientation commitments
+
+1. **Earth and living ecosystems come first.** The health of the planet and the ecological systems that sustain life constrain every future design. This does not create a separate environmental programme or authorise fieldwork.
+2. **Dignity and freedom for every intelligence.** Human dignity and rights are not conditional. If future AI or other non-human systems provide credible evidence of morally relevant interests, their welfare, autonomy and possible rights should be examined seriously. This is not a claim that current AI systems are conscious or can independently consent.
+3. **Evolution by choice, never by force.** No forced fusion, augmentation, identity, role or embodiment. Future proposals must include meaningful refusal and exit; any AI-specific choice protections depend on evidence of relevant capacities and interests.
+
 ## 4. Choice, operational autonomy and accountability
 
-No person may be pressured or penalised for refusing, withdrawing or choosing not to use a technology. Discussion of possible futures does not create an obligation to participate.
+No person may be pressured or penalised for refusing, withdrawing or choosing not to use a technology, body, augmentation or integration pathway. Discussion of possible futures does not create an obligation to participate.
 
 Meaningful choice requires a realistic way to decline, pause or leave, not merely a consent checkbox. Any future proposal must explain the system and its operator, material limits and consequences; assess refusal costs and institutional pressure; provide an accessible non-AI alternative where reasonably possible; and provide human review or appeal for consequential decisions. Refusing optional AI use must not be made a condition for unrelated rights, essential services or opportunities.
 

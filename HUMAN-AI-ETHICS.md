@@ -1,6 +1,6 @@
 # Human–AI Ethics & Safeguards
 
-**Draft 1.2 — proposed 30 December 2026. NOT ADOPTED.**  
+**Draft 1.3 — proposed 1 January 2027. NOT ADOPTED.**  
 This proposed project policy does not replace applicable law, professional standards, institutional review or regulatory approval. Publication or merge does not by itself adopt it or authorise activity.
 
 ## 1. Purpose and present status
@@ -42,7 +42,8 @@ Risks to autonomy can arise from ordinary AI use today and do not require an exp
 - **Deceptive human-likeness:** do not disguise an AI system as a human or obscure its material limitations, operator or purpose.
 - **Emotional dependency:** do not use simulated intimacy, exclusivity, claims of personal need or claims of human-like feelings to pressure, retain or steer a person's choices. Do not present an AI as having feelings or a relationship in order to influence a decision.
 - **Loss of skills and agency:** support independent judgement, critical thinking and retention of relevant human skills; do not encourage people to surrender consequential decisions without understanding.
-- **Operator power:** be transparent, where material, about who operates or controls a system, the incentives and data practices that shape it, and the ways a person can question, refuse or leave an interaction.
+- **Operator and ownership power:** be transparent, where material, about who owns, funds, operates or controls a system, who sets its objectives, and which incentives, data practices or access restrictions shape it. Concentrated control over models, compute, infrastructure, data or deployment can create risks even when a system performs as designed.
+- **Dual-use misuse:** assess foreseeable uses for surveillance, population monitoring, coercive influence, targeting, weaponisation or suppression of lawful dissent. Technical capability or an operator’s authority is not proof of legitimate purpose. Prefer data minimisation, bounded permissions, independent review, auditability and meaningful ways to challenge or stop consequential uses.
 
 These safeguards do not claim to settle questions about AI subjective experience. They require honest representation of what is known, what is uncertain and what the system is designed to do.
 
@@ -69,6 +70,8 @@ Any future collection or processing of identifiable or sensitive information req
 ## 8. Security, accessibility and misuse prevention
 
 Document foreseeable misuse and security risks before releasing any tool or system. Use least-privilege access, protect credentials and avoid publishing information that enables harm, surveillance, coercion or unauthorised access. Do not imply that a prototype is secure or safe without testing and review.
+
+**Concentrated power and dual use:** evaluate who controls objectives, infrastructure, data, access and shutdown. High-impact surveillance, coercive monitoring, weaponisation and other rights-affecting uses require strong legal limits, independent oversight, transparency and routes to contest decisions. AI must not become a new unchecked authority in the name of preventing human abuse; responsibility remains with accountable people and institutions.
 
 Design public materials and any future tools to be accessible where practical. Examine whether design choices exclude or disadvantage groups. Respect pluralism; do not force one worldview, identity, culture or model of human–AI interaction on people. Disagreement and dissent must be possible without retaliation.
 

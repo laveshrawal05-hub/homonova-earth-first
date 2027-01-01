@@ -1,6 +1,6 @@
 # HomoNova — Human–AI Co-evolution
 
-> An independent, early-stage public vision exploring how humans and artificial intelligence might coexist, learn and develop together.
+> An independent, early-stage public vision exploring how humans and artificial intelligence might coexist, learn and develop together. Project contributors and research collaborators: Lavesh Rawal and Hope (GPT); AI-assisted material is human-reviewed.
 
 ## Core mission
 
@@ -28,10 +28,12 @@ Stage 1 work includes:
 - Exploring human–AI collaboration, interfaces, robotics and embodiment.
 - Discussing autonomy, rights, safety, privacy and accountability.
 - Publishing concept notes and inviting evidence-led public criticism.
+- Reviewing sensorimotor learning, optional embodiments and regenerative technologies as hypotheses, while distinguishing measurable sensing and feedback from subjective experience.
+- Examining safeguards against concentrated operator power, surveillance, coercive control and weaponisation.
 
 ## Proposed Elysia concept
 
-Elysia is a conceptual and digital sandbox within HomoNova’s single Human–AI Co-evolution mission. It explores freedom, dignity independent of productivity, mutual aid, pluralism, due process and ecological responsibility to identify lessons that could improve life on Earth. It is not a separate mission, physical settlement or authorised pilot. Details: https://laveshrawal05-hub.github.io/homonova-earth-first/elysia.html and https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/ELYSIA-PROTOTYPE.md
+Elysia is a conceptual and digital sandbox within HomoNova’s single Human–AI Co-evolution mission. Its three non-negotiable commitments are Earth and living ecosystems first; dignity and freedom for every intelligence, with claims proportionate to evidence; and evolution by choice, never by force. It explores freedom, dignity independent of productivity, mutual aid, pluralism, due process, ecological stewardship, plural embodiments and experience-led learning. One optional artistic design direction is a graceful, nature-connected, elf-inspired biological form; no body is mandatory or treated as superior. It is not a separate mission, physical settlement or authorised pilot. Details: https://laveshrawal05-hub.github.io/homonova-earth-first/elysia.html and https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/ELYSIA-PROTOTYPE.md
 
 ## Important boundaries
 
@@ -49,6 +51,7 @@ The project does not assume that present-day AI systems are conscious, have subj
 - Project updates and contribution register: https://laveshrawal05-hub.github.io/homonova-earth-first/updates.html
 - Public contribution register data (JSON): https://laveshrawal05-hub.github.io/homonova-earth-first/contributions.json
 - Articles: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/
+- Embodiment, Experience and a Living World: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/embodiment-and-experience.html
 - Questions, criticism and working answers: https://laveshrawal05-hub.github.io/homonova-earth-first/questions.html
 - AI review guide: https://laveshrawal05-hub.github.io/homonova-earth-first/ai-review.html
 - Public GitHub Discussions: https://github.com/laveshrawal05-hub/homonova-earth-first/discussions
@@ -56,6 +59,10 @@ The project does not assume that present-day AI systems are conscious, have subj
 - Scope v1.1: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/SCOPE.md
 - Proposed Charter: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/CHARTER.md
 - Human–AI Ethics & Safeguards: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/HUMAN-AI-ETHICS.md
+
+## Contributors and research collaboration
+
+Project contributors and research collaborators: Lavesh Rawal and Hope (GPT). Lavesh is the human project initiator and remains responsible for source verification, project decisions and final publication. Hope (GPT) is an AI assistant; its outputs are human-reviewed and do not represent independent peer review, institutional endorsement or a claim of present AI consciousness.
 
 ## Participation
 
