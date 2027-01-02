@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const BASE = 'http://127.0.0.1:4173';
-const ROUTES = ['/', '/explore.html', '/play.html', '/brain.html', '/questions.html', '/ai-review.html', '/contribute.html', '/updates.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/articles/embodiment-and-experience.html', '/homonova-earth-first/404.html'];
+const ROUTES = ['/', '/explore.html', '/play.html', '/brain.html', '/questions.html', '/ai-review.html', '/contribute.html', '/updates.html', '/elysia.html', '/articles/', '/articles/homonova-embodiment.html', '/articles/ai-robot-distinction.html', '/articles/embodiment-and-experience.html', '/articles/human-ai-nature-exploration.html', '/homonova-earth-first/404.html'];
 const errors = [];
 
 async function waitForServer() {
@@ -184,18 +184,29 @@ async function checkNoHorizontalOverflow(page, route) {
     assert((await page.locator('#copy-status').textContent()).toLowerCase().includes('template'), 'idea template copy feedback is missing');
     await page.locator('[data-template-choice="challenge"]').click();
     assert((await page.locator('#idea-template').inputValue()).includes('Challenge an assumption'), 'critique template did not load');
+    const challengeTemplate = await page.locator('#idea-template').inputValue();
+    assert(challengeTemplate.includes('Questions that remain open:\nAttribution preference'), 'critique template must separate attribution with a real newline');
+    assert(!challengeTemplate.includes(String.fromCharCode(92) + 'nAttribution preference'), 'critique template must not copy literal backslash-n text');
     await page.locator('[data-template-choice="improve"]').click();
     assert((await page.locator('#idea-template').inputValue()).includes('Improve a project document'), 'document-improvement template did not load');
-    assert(await page.locator('a[href*="/discussions/new/choose"]').count() === 3, 'each contribution path should link to GitHub Discussions');
+    assert(await page.locator('a[href*="/discussions"]').count() >= 4, 'contribution guidance should link to the public Discussions area');
+    const contributionCopy = await page.locator('body').textContent();
+    assert(contributionCopy.includes('GitHub displays the posting account’s username'), 'contribution page must explain visible GitHub identity');
+    assert(contributionCopy.includes('does not make a GitHub Discussion anonymous'), 'contribution page must not imply anonymous submissions');
+    assert(contributionCopy.includes('Hope can help analyse it. Lavesh remains responsible.'), 'human-in-the-loop review process is missing');
+    assert(contributionCopy.includes('Open submissions are being prepared'), 'contribution page must show the category readiness gate');
 
     // The public project log distinguishes a shipped website change from research approval.
     await page.goto(BASE + '/updates.html', { waitUntil: 'domcontentloaded' });
-    assert(await page.locator('.update-record').count() === 7, 'project changelog should show all seven documented entries');
+    assert(await page.locator('.update-record').count() === 8, 'project changelog should show all eight documented entries');
     assert(await page.locator('a[href*="/pull/12"]').count() >= 1, 'scope and discovery update should link to its source pull request');
     assert(await page.locator('.update-status').evaluateAll(items => items.some(item => item.textContent.includes('Merged & deployed'))), 'project changelog must identify merged and deployed entries');
     assert(await page.locator('a[href*="/pull/9"]').count() >= 1, 'project update should link to its source pull request');
     assert(await page.locator('a[href*="/pull/11"]').count() >= 1, 'contribution register milestone should link to its source pull request');
     assert(await page.locator('a[href*="/pull/16"]').count() >= 1, 'Earth-first embodiment update should link to its source pull request');
+    assert(await page.locator('a[href*="/pull/17"]').count() >= 1, 'Two Worlds update should link to its merged source pull request');
+    assert(await page.locator('a[href*="/pull/18"]').count() >= 1, 'nature exploration update should link to its merged source pull request');
+    assert(await page.locator('.update-status').evaluateAll(items => items.filter(item => item.textContent.includes('Draft PR')).length === 0), 'merged PRs must not remain labelled as drafts');
     assert((await page.locator('body').textContent()).includes('not synchronised automatically'), 'project log should explain its manual maintenance boundary');
     assert(await page.locator('a[href="llms.txt"]').count() === 1, 'project updates should link to the plain-text project brief');
     await page.waitForFunction(() => document.querySelector('#contribution-list')?.getAttribute('aria-busy') === 'false');
@@ -251,6 +262,11 @@ async function checkNoHorizontalOverflow(page, route) {
     await page.locator('[data-brain-toggle]').click();
     assert((await page.locator('[data-brain-toggle]').textContent()).includes('Pause motion'), 'user could not explicitly start brain-map motion');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+
+    await page.goto(BASE + '/elysia.html', { waitUntil: 'domcontentloaded' });
+    assert((await page.title()).includes('Elysia'), 'Elysia page title is missing');
+    await page.goto(BASE + '/articles/human-ai-nature-exploration.html', { waitUntil: 'domcontentloaded' });
+    assert((await page.title()).toLowerCase().includes('nature'), 'Human–AI nature exploration article title is missing');
 
     // Explore quiz: answer all four findings, advance, reset and verify evidence links.
     await page.goto(BASE + '/explore.html', { waitUntil: 'domcontentloaded' });
