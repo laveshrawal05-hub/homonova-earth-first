@@ -33,7 +33,7 @@ Elysia is a proposed conceptual and digital civilization sandbox within the sing
 
 The project site is a static GitHub Pages website:
 - Homepage: [index.html](index.html)
-- Articles: [articles/](articles/) — including [Embodiment, Experience and a Living World](articles/embodiment-and-experience.html)
+- Articles: [articles/](articles/) — including [Embodiment, Experience and a Living World](articles/embodiment-and-experience.html) and [Explore Together: Human–AI Nature Learning](articles/human-ai-nature-exploration.html)
 - Explore: [explore.html](explore.html) — source-linked research findings, an AI tutoring comparison and a clearly labelled rule-based drawing illustration.
 - Questions, criticism and working answers: [questions.html](questions.html) — a revisable explanation of AI capability, forecasts, human value, authority, risk and coexistence.
 - AI review guide: [ai-review.html](ai-review.html)
