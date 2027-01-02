@@ -34,6 +34,7 @@ Where someone cannot secure essential resources, the community should make reaso
 8. **Due process:** restrictions must be necessary, proportionate, explainable, reviewable and open to appeal; safety measures must not become tools of arbitrary control.
 9. **Freedom of embodiment:** no single physical form is mandatory or superior. People may decline enhancement or integration; future AI embodiment questions should be considered in light of credible evidence, safety and meaningful choice.
 10. **Opportunity for exploration:** learning, creativity, sensory interaction and environmental exploration are valuable activities, not merely productivity inputs. They must remain compatible with safety, privacy, consent and ecological limits.
+11. **Shared exploration and ecological learning:** people should be able to explore natural places with AI-supported access to relevant knowledge about species, habitats, geology, weather and ecological relationships. AI should make reliable information easier to understand in context, explain uncertainty and support conservation-aware choices. People retain control of the journey, observation and decisions; local communities and knowledge holders must be respected, sensitive ecological locations protected, and wildlife must not be disturbed for data collection or entertainment.
 
 ## 5. Embodiment, experience and future forms
 
@@ -68,9 +69,11 @@ Current AI consciousness, subjective experience, personal desires and independen
 The first prototype should remain digital and documentary:
 - draft and publicly challenge the charter;
 - review credible public research on human–AI interaction, embodiment, regenerative biology, sensory feedback, environmental design and governance;
+- model illustrative, fully digital shared-exploration scenarios for coastal and island ecosystems, forests and waterfalls, and mountain environments, showing what people observe, what AI can explain, where information may be uncertain, and how safety, privacy and conservation shape decisions;
+- use present-day species-identification, sound-recognition and trusted environmental-education tools only as examples of component capabilities, not as evidence that a complete HomoNova companion system exists;
 - model scenarios involving resource scarcity, non-participation, disability, conflict, safety, access, embodiment choice and exit;
 - publish assumptions, trade-offs, failure cases and outcome measures;
-- evaluate dignity, access to essentials, autonomy, safety, fairness, ecological impact and power concentration; and
+- evaluate dignity, access to essentials, autonomy, safety, fairness, ecological impact, knowledge accuracy, accessibility, privacy and power concentration; and
 - identify voluntary practices that existing Earth communities could adapt.
 
 A good prototype must be able to reveal failure and change. It must not demand loyalty, uniformity or participation.
