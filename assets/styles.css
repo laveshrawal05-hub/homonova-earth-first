@@ -2368,3 +2368,15 @@ body.motion-running .cosmic-asteroid { animation-play-state: running !important;
 
 /* Respect the native hidden state for the optional empty-register filter. */
 .register-controls label[hidden] { display: none !important; }
+
+
+/* Elysia: keep long Earth-first evidence labels readable on narrow screens. */
+@media (max-width: 700px) {
+  .elysia-page .evidence-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .elysia-page .evidence-stats > div {
+    min-width: 0;
+  }
+}

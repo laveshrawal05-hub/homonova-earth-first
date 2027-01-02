@@ -59,7 +59,7 @@ The project does not assume that present-day AI systems are conscious, have subj
 - AI review guide: https://laveshrawal05-hub.github.io/homonova-earth-first/ai-review.html
 - Public GitHub Discussions: https://github.com/laveshrawal05-hub/homonova-earth-first/discussions
 - Repository and source documents: https://github.com/laveshrawal05-hub/homonova-earth-first
-- Scope v1.1: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/SCOPE.md
+- Proposed Scope v1.2 (not formally adopted): https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/SCOPE.md
 - Proposed Charter: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/CHARTER.md
 - Human–AI Ethics & Safeguards: https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/HUMAN-AI-ETHICS.md
 
@@ -69,4 +69,8 @@ Project contributors and research collaborators: Lavesh Rawal and Hope (GPT). La
 
 ## Participation
 
-Public GitHub Discussions are the contribution channel and require a GitHub account. Posts and replies are public. The Project Updates page includes a maintainer-updated contribution register backed by contributions.json. Each entry records a unique ID, title, submission date, last status-update date, status, summary, public discussion URL, outcome and optional resulting-change URL. Public credit fields are shown only when the contributor explicitly opts in to a public name or GitHub handle. Statuses are Submitted, In discussion, Under review, Incorporated, Deferred and Not adopted. The register is manually maintained, is not automatically synchronised with GitHub and carries no response-time promise. Incorporated means a documentation or website change only. Do not post sensitive personal information.
+Public GitHub Discussions are the intended contribution channel and require a GitHub account. Posts and replies are public, and GitHub displays the posting account’s username; choosing “no public attribution” only suppresses credit in the separate HomoNova register and does not make a Discussion anonymous. The repository must provide member-postable Ideas & Proposals and Questions & Critique categories before open submissions are announced; Announcements is maintainer-managed and must not be used for ordinary community submissions.
+
+The project uses periodic checks of publicly accessible Discussions. When content is successfully retrieved, Hope (GPT) can assist the human project initiator by organising the feedback, distinguishing claims from hypotheses, identifying open questions and gathering sources. Monitoring is not real-time and may miss deleted, restricted, inaccessible or unsurfaced posts, replies or edits. Lavesh reviews the original material and remains responsible for public replies, decisions and any resulting changes. No AI reply or proposal acceptance is posted automatically, and no response time is promised.
+
+The Project Updates page includes a manually maintained contribution register backed by contributions.json. Each entry records a unique ID, title, submission date, last status-update date, status, summary, public discussion URL, outcome and optional resulting-change URL. Public credit fields are shown only when the contributor explicitly opts in to a public name or GitHub handle. Statuses are Submitted, In discussion, Under review, Incorporated, Deferred and Not adopted. Incorporated means a documentation or website change only. Do not post sensitive personal information. The register is not automatically synchronised with GitHub.
