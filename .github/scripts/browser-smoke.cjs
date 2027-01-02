@@ -75,7 +75,23 @@ async function checkNoHorizontalOverflow(page, route) {
     const metrics = await page.evaluate(() => ({
       viewport: window.innerWidth,
       document: document.documentElement.scrollWidth,
-      body: document.body.scrollWidth
+      body: document.body.scrollWidth,
+      overflowers: [...document.body.querySelectorAll('*')].map(node => {
+        const r = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return {
+          tag: node.tagName.toLowerCase(),
+          className: typeof node.className === 'string' ? node.className : '',
+          id: node.id || '',
+          left: Math.round(r.left),
+          right: Math.round(r.right),
+          width: Math.round(r.width),
+          position: style.position,
+          display: style.display,
+          text: (node.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 70)
+        };
+      }).filter(item => item.width > 0 && (item.right > window.innerWidth + 1 || item.left < -window.innerWidth))
+        .sort((a, b) => b.right - a.right).slice(0, 12)
     }));
     assert(
       metrics.document <= metrics.viewport + 1 && metrics.body <= metrics.viewport + 1,
