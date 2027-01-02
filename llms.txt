@@ -29,11 +29,12 @@ Stage 1 work includes:
 - Discussing autonomy, rights, safety, privacy and accountability.
 - Publishing concept notes and inviting evidence-led public criticism.
 - Reviewing sensorimotor learning, optional embodiments and regenerative technologies as hypotheses, while distinguishing measurable sensing and feedback from subjective experience.
+- Exploring conceptual scenarios where AI-supported, source-linked ecological information helps people learn during nature exploration, while retaining human judgement and ecological safeguards.
 - Examining safeguards against concentrated operator power, surveillance, coercive control and weaponisation.
 
 ## Proposed Elysia concept
 
-Elysia is a conceptual and digital sandbox within HomoNova’s single Human–AI Co-evolution mission. Its three non-negotiable commitments are Earth and living ecosystems first; dignity and freedom for every intelligence, with claims proportionate to evidence; and evolution by choice, never by force. It explores freedom, dignity independent of productivity, mutual aid, pluralism, due process, ecological stewardship, plural embodiments and experience-led learning. One optional artistic design direction is a graceful, nature-connected, elf-inspired biological form; no body is mandatory or treated as superior. It is not a separate mission, physical settlement or authorised pilot. Details: https://laveshrawal05-hub.github.io/homonova-earth-first/elysia.html and https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/ELYSIA-PROTOTYPE.md
+Elysia is a conceptual and digital sandbox within HomoNova’s single Human–AI Co-evolution mission. Its three non-negotiable commitments are Earth and living ecosystems first; dignity and freedom for every intelligence, with claims proportionate to evidence; and evolution by choice, never by force. It explores freedom, dignity independent of productivity, mutual aid, pluralism, due process, ecological stewardship, plural embodiments and experience-led learning, including shared nature exploration where AI helps people understand local ecosystems. One optional artistic design direction is a graceful, nature-connected, elf-inspired biological form; no body is mandatory or treated as superior. It is not a separate mission, physical settlement or authorised pilot. Details: https://laveshrawal05-hub.github.io/homonova-earth-first/elysia.html and https://github.com/laveshrawal05-hub/homonova-earth-first/blob/main/ELYSIA-PROTOTYPE.md
 
 ## Important boundaries
 
@@ -52,6 +53,7 @@ The project does not assume that present-day AI systems are conscious, have subj
 - Public contribution register data (JSON): https://laveshrawal05-hub.github.io/homonova-earth-first/contributions.json
 - Articles: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/
 - Embodiment, Experience and a Living World: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/embodiment-and-experience.html
+- Explore Together: Human–AI Nature Learning: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/human-ai-nature-exploration.html
 - Two Worlds, One Universe — Shared Intelligence and a Regenerative Future: https://laveshrawal05-hub.github.io/homonova-earth-first/articles/two-worlds-one-universe.html
 - Questions, criticism and working answers: https://laveshrawal05-hub.github.io/homonova-earth-first/questions.html
 - AI review guide: https://laveshrawal05-hub.github.io/homonova-earth-first/ai-review.html
