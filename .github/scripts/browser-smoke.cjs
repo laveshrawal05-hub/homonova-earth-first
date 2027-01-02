@@ -186,7 +186,13 @@ async function checkNoHorizontalOverflow(page, route) {
     assert((await page.locator('#idea-template').inputValue()).includes('Challenge an assumption'), 'critique template did not load');
     const challengeTemplate = await page.locator('#idea-template').inputValue();
     assert(challengeTemplate.includes('Questions that remain open:\nAttribution preference'), 'critique template must separate attribution with a real newline');
-    assert(!challengeTemplate.includes(String.fromCharCode(92) + 'nAttribution preference'), 'critique template must not copy literal backslash-n text');
+    assert(challengeTemplate.includes('No public attribution:\nPublic credit label') === false, 'template credit labels must be on a separate line without an extra colon');
+    assert(challengeTemplate.includes('No public attribution\nPublic credit label'), 'critique template must separate the public credit label with a real newline');
+    assert(!challengeTemplate.includes(String.fromCharCode(92) + 'nPublic credit label'), 'critique template must not copy literal backslash-n before the credit label');
+    await page.locator('[data-template-choice="improve"]').click();
+    const improveTemplate = await page.locator('#idea-template').inputValue();
+    assert(improveTemplate.includes('No public attribution\nPublic credit label'), 'edit template must separate the public credit label with a real newline');
+    assert(!improveTemplate.includes(String.fromCharCode(92) + 'nPublic credit label'), 'edit template must not copy literal backslash-n before the credit label');
     await page.locator('[data-template-choice="improve"]').click();
     assert((await page.locator('#idea-template').inputValue()).includes('Improve a project document'), 'document-improvement template did not load');
     assert(await page.locator('a[href*="/discussions"]').count() >= 4, 'contribution guidance should link to the public Discussions area');
